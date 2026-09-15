@@ -1,0 +1,104 @@
+{
+  "DD Review Checklist": {
+    "row_count": 32,
+    "columns": {
+      "VENDOR DUE DILIGENCE REVIEW CHECKLIST": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      },
+      "Unnamed: 1": {
+        "type": "text",
+        "unique_count": 26,
+        "top_values": {
+          "PART A: PROCUREMENT DOCUMENT REVIEW": 1,
+          "S/N": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1
+        }
+      },
+      "Unnamed: 2": {
+        "type": "text",
+        "unique_count": 25,
+        "top_values": {
+          "BELOW DOCUMENTS SHOULD BE SUBMITTED (FOR LOCAL VENDORS ONLY)": 1,
+          " Company profile detailing the products and services offered   ": 1,
+          "Company physical location and address of your business   ": 1,
+          " A copy of a business license": 1,
+          "TRA Tax certificate (TIN and VAT) ": 1,
+          "\u00a0TRA Current Tax clearance certificate ": 1,
+          "Firm structure and number of employees  ": 1,
+          "Anti-bribery & corruption policy   - If expired resubmit ": 1,
+          "Audited financial statements for the last three (3) years   ": 1,
+          "Evidence of similar work done at least 3 served in the last 36 Months": 1
+        }
+      },
+      "Unnamed: 3": {
+        "type": "text",
+        "unique_count": 14,
+        "top_values": {
+          "Resubmit if not shared before or there is material change": 6,
+          "For local vendors only": 6,
+          "Resubmit if expired": 5,
+          "Submit if not shared before": 2,
+          "Submit only if last submission is invalid": 2,
+          "Resubmit if any of the document is not valid": 2,
+          "BANK's Comments": 1,
+          "Resubmit if not shared before include 2025": 1,
+          "Resubmit if not shared before": 1,
+          "Submit valid certificate": 1
+        }
+      },
+      "Unnamed: 4": {
+        "type": "text",
+        "unique_count": 22,
+        "top_values": {
+          "Submitted": 5,
+          "Passport": 2,
+          "SUB ITEMS": 1,
+          "Company profile": 1,
+          "Self Undertaking": 1,
+          "Udyam & COI": 1,
+          "GST": 1,
+          "TIN VAT Certificate": 1,
+          "PF": 1,
+          "Financials": 1
+        }
+      },
+      "Unnamed: 5": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "Submitted": 20,
+          "Not Appicable": 8,
+          "SUBMISSION STATUS FOR VEMDOR": 1,
+          "Not Submitted": 1
+        }
+      },
+      "Unnamed: 6": {
+        "type": "text",
+        "unique_count": 16,
+        "top_values": {
+          "Submitted": 6,
+          "Not Applicable": 6,
+          "Details provided and complete": 4,
+          "Valid ID": 2,
+          "REVIEW STATUS FOR VENDOR": 1,
+          "Valid Ceritificate": 1,
+          "Invalid Certificate expired": 1,
+          "Verified and Attached": 1,
+          "Fully submitted (3 Years)": 1,
+          "Fully submitted": 1
+        }
+      }
+    }
+  }
+}

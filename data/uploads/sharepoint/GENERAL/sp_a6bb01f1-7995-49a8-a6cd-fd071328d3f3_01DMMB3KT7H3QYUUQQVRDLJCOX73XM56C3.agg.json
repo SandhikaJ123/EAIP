@@ -1,0 +1,1940 @@
+{
+  "Sheet5": {
+    "row_count": 13,
+    "columns": {
+      "Unnamed: 0": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "Check": 2,
+          "Sum of Revenue Amount (INR)": 1,
+          "Row Labels": 1,
+          "Revenue": 1,
+          "AFDA": 1,
+          "COGS": 1,
+          "Grand Total": 1,
+          "Gross Revenue": 1,
+          "Cost of Sales": 1
+        }
+      },
+      "Unnamed: 1": {
+        "type": "text",
+        "unique_count": 10,
+        "top_values": {
+          "Column Labels": 1,
+          "2025-01-01 00:00:00": 1,
+          "66949852.49099372": 1,
+          "-4442912.880623705": 1,
+          "-2945050.8400000003": 1,
+          "59561888.770370014": 1,
+          "62506990.7404502": 1,
+          "2945050.57": 1,
+          "-51.13008018583059": 1,
+          "-0.27000000048428774": 1
+        }
+      },
+      "Unnamed: 2": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "2025-02-01 00:00:00": 1,
+          "73539719.09129024": 1,
+          "-3625191.7727758638": 1,
+          "-1982856.07": 1,
+          "67931671.24851438": 1,
+          "69914380.2117186": 1,
+          "1982856.07": 1,
+          "147.10679577291012": 1,
+          "0": 1
+        }
+      },
+      "Unnamed: 3": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "2025-03-01 00:00:00": 1,
+          "67429643.95893325": 1,
+          "-4638518.2118672": 1,
+          "-6870158.84": 1,
+          "55920966.90706605": 1,
+          "62791267.4095926": 1,
+          "6870158.84": 1,
+          "-141.66252654790878": 1,
+          "0": 1
+        }
+      },
+      "Unnamed: 4": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "2025-04-01 00:00:00": 1,
+          "78943059.48913": 1,
+          "-3146883.0537540675": 1,
+          "-4040572.56": 1,
+          "71755603.87537594": 1,
+          "75796203.2374305": 1,
+          "4040573.19": 1,
+          "-26.802054554224014": 1,
+          "0.6299999998882413": 1
+        }
+      },
+      "Unnamed: 5": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "2025-05-01 00:00:00": 1,
+          "83261404.96469241": 1,
+          "-5324165.578586408": 1,
+          "-3856930.12": 1,
+          "74080309.266106": 1,
+          "77937285.7052659": 1,
+          "3856930.12": 1,
+          "-46.319159895181656": 1,
+          "0": 1
+        }
+      },
+      "Unnamed: 6": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "2025-06-01 00:00:00": 1,
+          "87090317.34670085": 1,
+          "1990452.0516442365": 1,
+          "-4324087.06": 1,
+          "84756682.33834508": 1,
+          "89080865.6567019": 1,
+          "4324087.06": 1,
+          "-96.25835680961609": 1,
+          "0": 1
+        }
+      },
+      "Unnamed: 7": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "Grand Total": 1,
+          "457213997.3417405": 1,
+          "-19187219.445963006": 1,
+          "-24019655.49": 1,
+          "414007122.40577745": 1,
+          "438026992.9611597": 1,
+          "24019655.849999998": 1,
+          "-215.06538221985102": 1,
+          "0.35999999940395355": 1
+        }
+      }
+    }
+  },
+  "Summary": {
+    "row_count": 115,
+    "columns": {
+      "Unnamed: 0": {
+        "type": "text",
+        "unique_count": 63,
+        "top_values": {
+          "Central Bank of India": 2,
+          "Federal Bank": 2,
+          "Federal Home Loan Bank - Atlanta": 2,
+          "Federal Home Loan Bank - Indianapolis": 2,
+          "Highpoint Funds": 2,
+          "Jana Small Finance Bank Ltd": 2,
+          "Karnataka Bank Ltd": 2,
+          "Karnataka Grahmin Bank": 2,
+          "Kotak Mahindra Bank Ltd": 2,
+          "Kothari Safe Deposit Lockers": 2
+        }
+      },
+      "Unnamed: 1": {
+        "type": "text",
+        "unique_count": 57,
+        "top_values": {
+          "Central Bank of India": 2,
+          "Federal Bank": 2,
+          "Federal Home Loan Bank - Atlanta": 2,
+          "Federal Home Loan Bank - Indianapolis": 2,
+          "Highpoint Funds": 2,
+          "Jana Small Finance Bank Ltd": 2,
+          "Karnataka Bank Ltd": 2,
+          "Karnataka Grahmin Bank": 2,
+          "Kotak Mahindra Bank Ltd": 2,
+          "Northern Arc Capital Ltd": 2
+        }
+      },
+      "Unnamed: 2": {
+        "type": "number",
+        "sum": 14447520.76816972,
+        "max": 7222748.88408486,
+        "min": -594.46,
+        "avg": 2407920.1280282866,
+        "max_row_label": "Grand Total"
+      },
+      "Unnamed: 3": {
+        "type": "number",
+        "sum": 17513130.681324076,
+        "max": 8755553.340662038,
+        "min": 2024.0,
+        "avg": 2918855.1135540125,
+        "max_row_label": "Grand Total"
+      },
+      "Unnamed: 4": {
+        "type": "text",
+        "unique_count": 8,
+        "top_values": {
+          "2025": 1,
+          "Qtr1": 1,
+          "Jan": 1,
+          "43715.72630088452": 1,
+          "213333.2637087917": 1,
+          "344469.7573496218": 1,
+          "89070.69041681015": 1,
+          "690589.437776108": 1
+        }
+      },
+      "Unnamed: 5": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "Feb": 1,
+          "71158.8166726775": 1,
+          "282366.8811366674": 1,
+          "426785.9740533106": 1,
+          "780311.6718626554": 1
+        }
+      },
+      "Unnamed: 6": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "Mar": 1,
+          "100542.36551039017": 1,
+          "226052.16072121818": 1,
+          "319232.12112987996": 1,
+          "645826.6473614883": 1
+        }
+      },
+      "Unnamed: 7": {
+        "type": "text",
+        "unique_count": 6,
+        "top_values": {
+          "Qtr1 Total": 1,
+          "215416.90848395217": 1,
+          "721752.3055666772": 1,
+          "1090487.8525328124": 1,
+          "89070.69041681015": 1,
+          "2116727.757000252": 1
+        }
+      },
+      "Unnamed: 8": {
+        "type": "text",
+        "unique_count": 8,
+        "top_values": {
+          "Qtr2": 1,
+          "360391.97896660864": 1,
+          "841156.9249297642": 1,
+          "1482270.6857663863": 1,
+          "9575.751316644157": 1,
+          "2693395.3409794034": 1,
+          "1010568.9863526002": 1,
+          "-3.4374521381687373": 1
+        }
+      },
+      "Unnamed: 9": {
+        "type": "text",
+        "unique_count": 7,
+        "top_values": {
+          "Qtr3": 1,
+          "Jul": 1,
+          "307888.1290957799": 1,
+          "298656.2428188892": 1,
+          "643888.7989483004": 1,
+          "11558.020678234006": 1,
+          "1261991.1915412035": 1
+        }
+      },
+      "Unnamed: 10": {
+        "type": "text",
+        "unique_count": 6,
+        "top_values": {
+          "Aug": 1,
+          "285186.5619319268": 1,
+          "230420.4942636909": 1,
+          "508292.4240736029": 1,
+          "14689.162904738032": 1,
+          "1038588.6431739586": 1
+        }
+      },
+      "Unnamed: 11": {
+        "type": "text",
+        "unique_count": 8,
+        "top_values": {
+          "Sep": 1,
+          "336606.7344223081": 1,
+          "233412.4212172322": 1,
+          "440246.39326092164": 1,
+          "300": 1,
+          "1010565.548900462": 1,
+          "899467": 1,
+          "0.24585669685620815": 1
+        }
+      },
+      "Unnamed: 12": {
+        "type": "text",
+        "unique_count": 6,
+        "top_values": {
+          "Qtr3 Total": 1,
+          "929681.4254500149": 1,
+          "762489.1582998123": 1,
+          "1592427.616282825": 1,
+          "26547.183582972037": 1,
+          "3311145.383615624": 1
+        }
+      },
+      "Unnamed: 13": {
+        "type": "text",
+        "unique_count": 7,
+        "top_values": {
+          "Qtr4": 1,
+          "Oct": 1,
+          "45332.16243869574": 1,
+          "266966.5055210128": 1,
+          "571947.101899942": 1,
+          "300": 1,
+          "884545.7698596506": 1
+        }
+      },
+      "Unnamed: 14": {
+        "type": "text",
+        "unique_count": 6,
+        "top_values": {
+          "Nov": 1,
+          "38787.09637667821": 1,
+          "260123.69712715282": 1,
+          "599956.4523528658": 1,
+          "600": 1,
+          "899467.2458566969": 1
+        }
+      },
+      "Unnamed: 15": {
+        "type": "text",
+        "unique_count": 6,
+        "top_values": {
+          "Dec": 1,
+          "81936.50455156181": 1,
+          "335166.02080727543": 1,
+          "541891.1511402271": 1,
+          "300": 1,
+          "959293.6764990643": 1
+        }
+      },
+      "Unnamed: 16": {
+        "type": "text",
+        "unique_count": 6,
+        "top_values": {
+          "Qtr4 Total": 1,
+          "166055.76336693577": 1,
+          "862256.2234554411": 1,
+          "1713794.705393035": 1,
+          "1200": 1,
+          "2743306.692215412": 1
+        }
+      },
+      "Unnamed: 17": {
+        "type": "text",
+        "unique_count": 6,
+        "top_values": {
+          "2025 Total": 1,
+          "1671546.0762675114": 1,
+          "3187654.612251695": 1,
+          "5878980.859975059": 1,
+          "126393.62531642633": 1,
+          "10864575.17381069": 1
+        }
+      },
+      "Unnamed: 18": {
+        "type": "text",
+        "unique_count": 7,
+        "top_values": {
+          "2026": 1,
+          "Qtr1": 1,
+          "Jan": 1,
+          "108513.6832827685": 1,
+          "333655.1936204618": 1,
+          "434009.3546764014": 1,
+          "876178.2315796318": 1
+        }
+      },
+      "Unnamed: 19": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "Feb": 1,
+          "140848.4542035764": 1,
+          "264694.7911661964": 1,
+          "646559.5120237699": 1,
+          "1052102.7573935427": 1
+        }
+      },
+      "Unnamed: 20": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "Mar": 1,
+          "25997.455981923456": 1,
+          "277590.8942794991": 1,
+          "531824.3301060436": 1,
+          "835412.6803674661": 1
+        }
+      },
+      "Unnamed: 21": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "Qtr1 Total": 1,
+          "275359.59346826834": 1,
+          "875940.8790661573": 1,
+          "1612393.1968062147": 1,
+          "2763693.6693406403": 1
+        }
+      },
+      "Unnamed: 22": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "2026 Total": 1,
+          "275359.59346826834": 1,
+          "875940.8790661573": 1,
+          "1612393.1968062147": 1,
+          "2763693.6693406403": 1
+        }
+      },
+      "Unnamed: 23": {
+        "type": "text",
+        "unique_count": 6,
+        "top_values": {
+          "Grand Total": 1,
+          "3888630.176403011": 1,
+          "8906311.618352998": 1,
+          "16633189.888213819": 1,
+          "178439.38492840333": 1,
+          "29606571.067898232": 1
+        }
+      }
+    }
+  },
+  "Ledger": {
+    "row_count": 55,
+    "columns": {
+      "Unnamed: 0": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      },
+      "Unnamed: 1": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      },
+      "Unnamed: 2": {
+        "type": "text",
+        "unique_count": 15,
+        "top_values": {
+          "License": 2,
+          "Ledger Type": 1,
+          "Third Party License Revenue": 1,
+          "Transaction Based Fees": 1,
+          "Maintenance": 1,
+          "Third Party Maintenance Revenue": 1,
+          "PS - POC": 1,
+          "PS - T&M": 1,
+          "Third Party PS Revenue": 1,
+          "Third Party Hardware Revenue": 1
+        }
+      },
+      "Unnamed: 3": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "Revenue": 10,
+          "COGS": 6,
+          "Rev/AFDA": 1,
+          "AFDA": 1
+        }
+      },
+      "Unnamed: 4": {
+        "type": "text",
+        "unique_count": 16,
+        "top_values": {
+          "License": 2,
+          "Revenue as per Books": 1,
+          "Third Party License Revenue": 1,
+          "Transaction Based Fees": 1,
+          "Maintenance": 1,
+          "Third Party Maintenance Revenue": 1,
+          "PS - POC": 1,
+          "PS - T&M": 1,
+          "Third Party PS Revenue": 1,
+          "Third Party Hardware Revenue": 1
+        }
+      },
+      "Unnamed: 5": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "Maintenance": 6,
+          "License": 4,
+          "PS": 4,
+          "Hardware": 2,
+          "Revenue as per CSI": 1
+        }
+      },
+      "Unnamed: 6": {
+        "type": "text",
+        "unique_count": 54,
+        "top_values": {
+          "Customer Name": 1,
+          "Abu Dhabi Commercial Bank": 1,
+          "AL Masraf": 1,
+          "Andhra Bank": 1,
+          "Axis Bank Ltd": 1,
+          "Canara Bank": 1,
+          "Catholic Syrian Bank Ltd": 1,
+          "C-Edge Technologies Ltd": 1,
+          "Central Bank of India": 1,
+          "Chaitanya Godavari Grameena Bank": 1
+        }
+      },
+      "Unnamed: 7": {
+        "type": "text",
+        "unique_count": 13,
+        "top_values": {
+          "Booking Type": 1,
+          "Invoiced": 1,
+          "AR AFDA Booking": 1,
+          "AR AFDA Reversal": 1,
+          "WIP AFDA Booking": 1,
+          "WIP AFDA Reversal": 1,
+          "Bad bebts": 1,
+          "COGS Provision": 1,
+          "DR Booking": 1,
+          "Moved to DR Acc": 1
+        }
+      }
+    }
+  },
+  "Data Conso": {
+    "row_count": 25695,
+    "columns": {
+      "Entity": {
+        "type": "text",
+        "unique_count": 3,
+        "top_values": {
+          "India": 24269,
+          "US": 1377,
+          "US INC": 49
+        }
+      },
+      "Country": {
+        "type": "text",
+        "unique_count": 7,
+        "top_values": {
+          "India": 23441,
+          "US": 1169,
+          "0423-01": 183,
+          "Purchase Order-1": 55,
+          "US INC": 49,
+          "KSD/IT/WO/001": 26,
+          "UAE": 25
+        }
+      },
+      "Date": {
+        "type": "date",
+        "min_date": "2022-12-01",
+        "max_date": "2027-05-24"
+      },
+      "Month": {
+        "type": "date",
+        "min_date": "2023-01-01",
+        "max_date": "2026-04-01"
+      },
+      "USD Rate": {
+        "type": "number",
+        "sum": 2135014.42166,
+        "max": 93.4063,
+        "min": 81.79508,
+        "avg": 85.90915908820216,
+        "max_row_label": "India"
+      },
+      "Customer Name": {
+        "type": "text",
+        "unique_count": 132,
+        "top_values": {
+          "Union Bank of India": 4283,
+          "UCO Bank": 3247,
+          "Central Bank of India": 2222,
+          "Tractors & Farm Equipment Limited": 1721,
+          "Indian Bank": 1307,
+          "Punjab & Sind Bank": 1286,
+          "Tamilnad Mercantile Bank Ltd": 1215,
+          "Indian Overseas Bank": 1005,
+          "Karnataka Bank Ltd": 831,
+          "Canara Bank": 730
+        }
+      },
+      "Customer Name - Report": {
+        "type": "text",
+        "unique_count": 64,
+        "top_values": {
+          "Union Bank of India": 4141,
+          "UCO Bank": 3285,
+          "Central Bank of India": 2292,
+          "Tractors & Farm Equipment Limited": 1627,
+          "Tamilnad Mercantile Bank Ltd": 1339,
+          "Punjab & Sind Bank": 1318,
+          "Indian Bank": 1309,
+          "Indian Overseas Bank": 1024,
+          "TAFE": 906,
+          "Canara Bank": 864
+        }
+      },
+      "Po Number ": {
+        "type": "text",
+        "unique_count": 1010,
+        "top_values": {
+          "DIT/LAS/274": 1044,
+          "2010023902-3": 475,
+          "CO/IDA-CLASS/2020-21/64": 470,
+          "PBGB/HO/DIT/3508/2023-24": 357,
+          "2010023902-2": 332,
+          "ITD.PO.Cor.18/2021-22-2": 321,
+          "ITD.PO.Cor.18/2021-22-1": 300,
+          "PO:CO/MSME/240:2019-20-1": 287,
+          "DIT/BPR&BTD/LAPS/5629/2019-20-1": 282,
+          "PO:CO/MSME/240:2019-20-2": 275
+        }
+      },
+      "PO Date": {
+        "type": "text",
+        "unique_count": 548,
+        "top_values": {
+          "2021-07-29 00:00:00": 1303,
+          "2020-04-13 00:00:00": 709,
+          "2025-01-22 00:00:00": 663,
+          "2020-02-19 00:00:00": 547,
+          "2019-06-29 00:00:00": 521,
+          "2021-12-28 00:00:00": 519,
+          "2022-01-31 00:00:00": 439,
+          "2020-01-09 00:00:00": 401,
+          "2020-09-30 00:00:00": 342,
+          "2024-01-22 00:00:00": 291
+        }
+      },
+      "Ledger Type": {
+        "type": "text",
+        "unique_count": 25,
+        "top_values": {
+          "PS - POC": 12130,
+          "Transaction Based Fees": 4478,
+          "PS - T&M": 2626,
+          "Maintenance": 1990,
+          "License": 1272,
+          "Transaction Based Fees Pur": 1086,
+          "AR AFDA Booking": 214,
+          "AR AFDA Reversal": 196,
+          "WIP AFDA Booking": 139,
+          "Third Party Maintenance Revenue": 128
+        }
+      },
+      "Rev/AFDA": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "AFDA": 14134,
+          "Revenue": 9305,
+          "COGS": 1413,
+          "Projected Revenue": 843
+        }
+      },
+      "Revenue as per Books": {
+        "type": "text",
+        "unique_count": 17,
+        "top_values": {
+          "PS - POC": 12235,
+          "Transaction Based Fees": 4545,
+          "PS - T&M": 2904,
+          "Maintenance": 2524,
+          "License": 1315,
+          "Transaction Based Fees Pur": 1086,
+          "PS": 628,
+          "Third Party Maintenance Revenue": 124,
+          "Third Party License Revenue": 118,
+          "Third Party License Pur": 79
+        }
+      },
+      "Revenue as per CSI": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "PS": 15790,
+          "Maintenance": 8354,
+          "License": 1519,
+          "Hardware": 31
+        }
+      },
+      "Revenue Amount (INR)": {
+        "type": "number",
+        "sum": 2614411221.2567863,
+        "max": 56637448.9882,
+        "min": -56637448.9882,
+        "avg": 105526.18451086928,
+        "max_row_label": "US"
+      },
+      "Revenue Amount (USD)": {
+        "type": "number",
+        "sum": 30342252.998049393,
+        "max": 646798.0,
+        "min": -646798.0,
+        "avg": 1220.9179542109043,
+        "max_row_label": "US"
+      },
+      "Revenue Amount (USD) - 1000": {
+        "type": "number",
+        "sum": 30342.252998049393,
+        "max": 646.798,
+        "min": -646.798,
+        "avg": 1.2209179542109043,
+        "max_row_label": "US"
+      },
+      "Entry": {
+        "type": "text",
+        "unique_count": 25,
+        "top_values": {
+          "WIP AFDA Booking": 5381,
+          "WIP AFDA Reversal": 5079,
+          "WIP Booking": 3338,
+          "Invoiced": 2139,
+          "WIP Knock off": 1964,
+          "DR Booking": 1072,
+          "Purchase": 923,
+          "AR AFDA Booking": 639,
+          "AR AFDA Reversal": 606,
+          "WIP AFDA booking": 346
+        }
+      },
+      "Projected Revenue": {
+        "type": "text",
+        "unique_count": 198,
+        "top_values": {
+          "-": 392,
+          "4101125": 35,
+          "93900": 24,
+          "300000": 19,
+          "400000": 16,
+          "142500": 14,
+          "50000": 14,
+          "2000000": 14,
+          "720000": 13,
+          "12500": 13
+        }
+      },
+      "Contract Period": {
+        "type": "text",
+        "unique_count": 352,
+        "top_values": {
+          "0": 35,
+          "Karza - Jan-24": 8,
+          "PS": 7,
+          "-1": 5,
+          "Signzy - Jan-24": 5,
+          "Scoreme Solutions - Jan-24": 5,
+          "IDFY - Jan-24": 3,
+          "Authbridge - Jan-24": 3,
+          "--300000": 2,
+          "--265500": 2
+        }
+      },
+      "Contract End Date": {
+        "type": "text",
+        "unique_count": 2,
+        "top_values": {
+          "Wrongly Lic transferred to POC": 5,
+          "Wrongly POC transferred to Lic": 2
+        }
+      },
+      "Ledger AS PER BPC": {
+        "type": "text",
+        "unique_count": 2,
+        "top_values": {
+          "-": 32,
+          "5000_10 - Proprietary License Revenue": 4
+        }
+      },
+      "Unnamed: 21": {
+        "type": "text",
+        "unique_count": 21,
+        "top_values": {
+          "PS - POC": 66,
+          "Transfer entries from POC to Lic": 10,
+          "Maintenance": 2,
+          "Transfer entries from Lic to POC": 2,
+          "Transfer entries from Lic to POC - CE": 2,
+          "21805.5": 1,
+          "3437632.975490195": 1,
+          "503254.61916666705": 1,
+          "32000": 1,
+          "4438508.169617613": 1
+        }
+      },
+      "Unnamed: 22": {
+        "type": "number",
+        "sum": -28622127.2508037,
+        "max": 8989.0,
+        "min": -7424335.81278057,
+        "avg": -1590118.1806002057,
+        "max_row_label": "India"
+      },
+      "Unnamed: 23": {
+        "type": "text",
+        "unique_count": 1,
+        "top_values": {
+          "Transaction Based Fees": 48
+        }
+      },
+      "Unnamed: 24": {
+        "type": "text",
+        "unique_count": 1,
+        "top_values": {
+          "COGS": 48
+        }
+      },
+      "Unnamed: 25": {
+        "type": "text",
+        "unique_count": 1,
+        "top_values": {
+          "Transaction Based Fees": 48
+        }
+      },
+      "Unnamed: 26": {
+        "type": "text",
+        "unique_count": 1,
+        "top_values": {
+          "Maintenance": 48
+        }
+      },
+      "Unnamed: 27": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      },
+      "Unnamed: 28": {
+        "type": "text",
+        "unique_count": 1,
+        "top_values": {
+          "Matched": 1
+        }
+      }
+    }
+  },
+  "Sheet1": {
+    "row_count": 33,
+    "columns": {
+      "Entity": {
+        "type": "text",
+        "unique_count": 32,
+        "top_values": {
+          "Rev/AFDA": 1,
+          "Sum of Revenue Amount (USD)": 1,
+          "Row Labels": 1,
+          "Al Masraf": 1,
+          "Central Bank of India": 1,
+          "Dhanlaxmi Bank": 1,
+          "Federal Bank Ltd": 1,
+          "Federal Home Loan Bank - Indianapolis": 1,
+          "Indian Overseas Bank": 1,
+          "Jammu & Kashmir Bank Ltd": 1
+        }
+      },
+      "(All)": {
+        "type": "text",
+        "unique_count": 12,
+        "top_values": {
+          "0": 2,
+          "(All)": 1,
+          "Column Labels": 1,
+          "License": 1,
+          "13210.245769761828": 1,
+          "42490.05528369063": 1,
+          "-4711.026546405927": 1,
+          "2296.2579231879354": 1,
+          "-33274.93561686736": 1,
+          "3486.8591685562787": 1
+        }
+      },
+      "Unnamed: 2": {
+        "type": "text",
+        "unique_count": 24,
+        "top_values": {
+          "Maintenance": 1,
+          "11882.5": 1,
+          "-5085.500369671645": 1,
+          "78.70185524583974": 1,
+          "623.6463937374288": 1,
+          "37588.833333333336": 1,
+          "5692.6359471504065": 1,
+          "56220.73163528435": 1,
+          "1980.9090873217872": 1,
+          "13672.518204669306": 1
+        }
+      },
+      "Unnamed: 3": {
+        "type": "text",
+        "unique_count": 25,
+        "top_values": {
+          "PS": 1,
+          "672": 1,
+          "35264.2380294693": 1,
+          "13777.090678913628": 1,
+          "9793.339022796956": 1,
+          "31255.660722672525": 1,
+          "9604.236872121286": 1,
+          "117319.39607508606": 1,
+          "8745.545914079055": 1,
+          "-682.1371069118859": 1
+        }
+      },
+      "Unnamed: 4": {
+        "type": "text",
+        "unique_count": 30,
+        "top_values": {
+          "Grand Total": 1,
+          "12554.5": 1,
+          "30178.737659797654": 1,
+          "27066.038303921297": 1,
+          "10416.985416534384": 1,
+          "111334.5493396965": 1,
+          "15296.872819271692": 1,
+          "168829.1011639645": 1,
+          "8745.545914079055": 1,
+          "1298.7719804099013": 1
+        }
+      }
+    }
+  },
+  "Sheet2": {
+    "row_count": 18,
+    "columns": {
+      "Month": {
+        "type": "text",
+        "unique_count": 15,
+        "top_values": {
+          "License": 2,
+          "Maintenance": 2,
+          "Sum of Revenue Amount (USD)": 1,
+          "Row Labels": 1,
+          "Third Party License Pur": 1,
+          "Third Party License Revenue": 1,
+          "Third Party Maintenance Pur": 1,
+          "Third Party Maintenance Revenue": 1,
+          "Transaction Based Fees": 1,
+          "Transaction Based Fees Pur": 1
+        }
+      },
+      "(All)": {
+        "type": "text",
+        "unique_count": 10,
+        "top_values": {
+          "10791.563309969462": 2,
+          "-141489.82770700773": 2,
+          "Column Labels": 1,
+          "AFDA": 1,
+          "3866.3208691490836": 1,
+          "4229.505932683342": 1,
+          "-1710": 1,
+          "1346.8149364657418": 1,
+          "-1.687538997430238e-14": 1,
+          "-126831.94352788919": 1
+        }
+      },
+      "Unnamed: 2": {
+        "type": "text",
+        "unique_count": 7,
+        "top_values": {
+          "-1892.3830619562063": 2,
+          "-3875.541585524744": 2,
+          "COGS": 1,
+          "-16595.000230177193": 1,
+          "-313.4156903763451": 1,
+          "-16281.584539800848": 1,
+          "-22362.924877658144": 1
+        }
+      },
+      "Unnamed: 3": {
+        "type": "text",
+        "unique_count": 12,
+        "top_values": {
+          "Revenue": 1,
+          "137245.9516422614": 1,
+          "136945.9516422614": 1,
+          "300": 1,
+          "282142.43441978155": 1,
+          "259693.0367346147": 1,
+          "5770.605890609091": 1,
+          "16678.79179455775": 1,
+          "465488.41249467543": 1,
+          "164897.80697345565": 1
+        }
+      },
+      "Unnamed: 4": {
+        "type": "text",
+        "unique_count": 16,
+        "top_values": {
+          "Grand Total": 1,
+          "146145.13189027467": 1,
+          "147737.51495223088": 1,
+          "-1892.3830619562063": 1,
+          "300": 1,
+          "269413.7550587534": 1,
+          "263922.54266729805": 1,
+          "-313.4156903763451": 1,
+          "4060.605890609091": 1,
+          "18025.60673102349": 1
+        }
+      }
+    }
+  },
+  "2025": {
+    "row_count": 6027,
+    "columns": {
+      "Entity": {
+        "type": "text",
+        "unique_count": 2,
+        "top_values": {
+          "India": 5659,
+          "US": 368
+        }
+      },
+      "Country": {
+        "type": "text",
+        "unique_count": 3,
+        "top_values": {
+          "India": 5659,
+          "US": 344,
+          "UAE": 24
+        }
+      },
+      "Date": {
+        "type": "date",
+        "min_date": "2025-01-01",
+        "max_date": "2025-07-01"
+      },
+      "Month": {
+        "type": "date",
+        "min_date": "2025-01-01",
+        "max_date": "2025-07-01"
+      },
+      "USD Rate": {
+        "type": "number",
+        "sum": 518985.1697,
+        "max": 87.0571,
+        "min": 85.2196,
+        "avg": 86.11003313422931,
+        "max_row_label": "India"
+      },
+      "Customer Name": {
+        "type": "text",
+        "unique_count": 91,
+        "top_values": {
+          "Union Bank of India": 816,
+          "UCO Bank": 667,
+          "Central Bank of India": 625,
+          "Tractors & Farm Equipment Limited": 448,
+          "Tamilnad Mercantile Bank Ltd": 359,
+          "Punjab & Sind Bank": 351,
+          "Indian Bank": 351,
+          "Indian Overseas Bank": 341,
+          "Karnataka Bank Ltd": 180,
+          "TAFE Motors & Tractors Limited\t\t\t\t\t_x000D_\n": 140
+        }
+      },
+      "Customer Name - Report": {
+        "type": "text",
+        "unique_count": 49,
+        "top_values": {
+          "Union Bank of India": 816,
+          "UCO Bank": 686,
+          "Central Bank of India": 633,
+          "Tractors & Farm Equipment Limited": 448,
+          "Tamilnad Mercantile Bank Ltd": 436,
+          "Punjab & Sind Bank": 357,
+          "Indian Bank": 352,
+          "Indian Overseas Bank": 349,
+          "TAFE Motors & Tractors Limited\t\t\t\t\t_x000D_\n": 257,
+          "Canara Bank": 201
+        }
+      },
+      "Po Number ": {
+        "type": "text",
+        "unique_count": 365,
+        "top_values": {
+          "CO/IDA-CLASS/2020-21/64": 220,
+          "DIT/LAS/274": 208,
+          "ITD.PO.Cor.18/2021-22-2": 122,
+          "2010023902-3": 116,
+          "ITD.PO.Cor.18/2021-22-1": 105,
+          "PO:CO/MSME/240:2019-20-1": 92,
+          "DIT/BPR&BTD/LAPS/5629/2019-20-1": 90,
+          "PO:CO/MSME/240:2019-20-2": 89,
+          "PBGB/HO/DIT/3508/2023-24": 86,
+          "ITW:CPVM:ORD:352:2023-24": 83
+        }
+      },
+      "PO Date": {
+        "type": "text",
+        "unique_count": 152,
+        "top_values": {
+          "2021-07-29 00:00:00": 163,
+          "2021-12-28 00:00:00": 101,
+          "2020-09-30 00:00:00": 100,
+          "2019-06-29 00:00:00": 88,
+          "2022-01-31 00:00:00": 85,
+          "2020-02-19 00:00:00": 85,
+          "2020-04-13 00:00:00": 67,
+          "2023-12-05 00:00:00": 67,
+          "2025-01-22 00:00:00": 66,
+          "2024-01-22 00:00:00": 38
+        }
+      },
+      "Ledger Type": {
+        "type": "text",
+        "unique_count": 61,
+        "top_values": {
+          "PS (POC)": 2560,
+          "Transaction Based Fees": 1237,
+          "PS-POC": 463,
+          "PS-T&M": 374,
+          "License": 231,
+          "Transaction based fees": 140,
+          "License Revenue": 120,
+          "Maintenance": 118,
+          "Transaction Based fees": 107,
+          "Software Maintenance  Revenue": 81
+        }
+      },
+      "Rev/AFDA": {
+        "type": "text",
+        "unique_count": 3,
+        "top_values": {
+          "AFDA": 3684,
+          "Revenue": 2129,
+          "COGS": 214
+        }
+      },
+      "Revenue as per Books": {
+        "type": "text",
+        "unique_count": 24,
+        "top_values": {
+          "PS - POC": 2736,
+          "Transaction Based Fees": 1297,
+          "PS - T&M": 475,
+          "PS-POC": 398,
+          "License": 382,
+          "Maintenance": 376,
+          "Transaction Based fees": 144,
+          "Transaction based fees": 70,
+          "Transaction Based Fees COGS": 34,
+          "License Revenue": 22
+        }
+      },
+      "Revenue as per CSI": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "PS": 3626,
+          "Maintenance": 1959,
+          "License": 432,
+          "Third Party Hardware Revenue": 9,
+          "Third Party Hardware COGS": 1
+        }
+      },
+      "Revenue Amount (INR)": {
+        "type": "number",
+        "sum": 522750253.1993808,
+        "max": 10748709.0020935,
+        "min": -11250000.0,
+        "avg": 86734.73588839901,
+        "max_row_label": "India"
+      },
+      "Revenue Amount (USD)": {
+        "type": "number",
+        "sum": 6072114.289520858,
+        "max": 124741.45246772289,
+        "min": -129225.53128923429,
+        "avg": 1007.485364114959,
+        "max_row_label": "India"
+      },
+      "Revenue Amount (USD) - 1000": {
+        "type": "number",
+        "sum": 6072.114289520858,
+        "max": 124.7414524677229,
+        "min": -129.22553128923428,
+        "avg": 1.007485364114959,
+        "max_row_label": "India"
+      },
+      "Entry": {
+        "type": "text",
+        "unique_count": 23,
+        "top_values": {
+          "WIP AFDA Booking": 1767,
+          "WIP AFDA Reversal": 1752,
+          "WIP Booking": 623,
+          "WIP Knock off": 434,
+          "Invoice raised": 298,
+          "AR AFDA Reversal": 263,
+          "DR Booking": 230,
+          "AR AFDA Booking": 216,
+          "Purchase": 162,
+          "invoice raised": 152
+        }
+      }
+    }
+  },
+  "2024": {
+    "row_count": 7966,
+    "columns": {
+      "Entity": {
+        "type": "text",
+        "unique_count": 2,
+        "top_values": {
+          "India": 7536,
+          "US": 430
+        }
+      },
+      "Country": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "India": 7521,
+          "US": 371,
+          "0423-01": 59,
+          "Purchase Order-1": 10,
+          "KSD/IT/WO/001": 5
+        }
+      },
+      "Date": {
+        "type": "date",
+        "min_date": "2024-01-03",
+        "max_date": "2024-12-31"
+      },
+      "Month": {
+        "type": "date",
+        "min_date": "2024-01-01",
+        "max_date": "2024-12-31"
+      },
+      "USD Rate": {
+        "type": "number",
+        "sum": 667239.5122,
+        "max": 84.9904,
+        "min": 82.9765,
+        "avg": 83.76092294752699,
+        "max_row_label": "India"
+      },
+      "Customer Name": {
+        "type": "text",
+        "unique_count": 49,
+        "top_values": {
+          "UCO Bank": 1251,
+          "Central Bank of India": 953,
+          "Union Bank of India": 887,
+          "Tractors & Farm Equipment Limited": 558,
+          "Tamilnad Mercantile Bank Ltd": 546,
+          "Punjab & Sind Bank": 493,
+          "Indian Bank": 456,
+          "Karnataka Bank Ltd": 300,
+          "Canara Bank": 293,
+          "Indian Overseas Bank": 289
+        }
+      },
+      "Customer Name - Report": {
+        "type": "text",
+        "unique_count": 49,
+        "top_values": {
+          "UCO Bank": 1251,
+          "Central Bank of India": 953,
+          "Union Bank of India": 886,
+          "Tractors & Farm Equipment Limited": 558,
+          "Tamilnad Mercantile Bank Ltd": 546,
+          "Punjab & Sind Bank": 493,
+          "Indian Bank": 456,
+          "Karnataka Bank Ltd": 300,
+          "Canara Bank": 293,
+          "Indian Overseas Bank": 289
+        }
+      },
+      "Po Number ": {
+        "type": "text",
+        "unique_count": 399,
+        "top_values": {
+          "CO/IDA-CLASS/2020-21/64": 203,
+          "ITD.PO.Cor.18/2021-22-1": 145,
+          "ITD.PO.Cor.18/2021-22-2": 143,
+          "2010023902-3": 137,
+          "SBIGFL/21-22/1": 120,
+          "DIT/BPR&BTD/LAPS/5629/2019-20-2": 112,
+          "DIT/BPR&BTD/LAPS/5629/2019-20-1": 110,
+          "DIT/LAS/274": 109,
+          "HO/IT/LAPS/OR/276/2021-22 & Dt.31.03.2022": 105,
+          "PO:CO/MSME/240:2019-20-2": 101
+        }
+      },
+      "PO Date": {
+        "type": "text",
+        "unique_count": 283,
+        "top_values": {
+          "2021-07-29 00:00:00": 429,
+          "2020-02-19 00:00:00": 311,
+          "2021-12-28 00:00:00": 303,
+          "2020-01-09 00:00:00": 235,
+          "2019-06-29 00:00:00": 224,
+          "2020-09-30 00:00:00": 202,
+          "2022-01-31 00:00:00": 139,
+          "2021-11-12 00:00:00": 122,
+          "2022-03-31 00:00:00": 105,
+          "2020-04-13 00:00:00": 104
+        }
+      },
+      "Ledger Type": {
+        "type": "text",
+        "unique_count": 89,
+        "top_values": {
+          "WIP AFDA Booking": 1879,
+          "WIP AFDA Reversal": 1540,
+          "PS-POC": 488,
+          "Transaction based fees": 418,
+          "Transaction Based Fees": 334,
+          "WIP - POC": 237,
+          "AR AFDA Booking": 231,
+          "PS-T&M": 227,
+          "WIP - SaaS": 221,
+          "WIP - T & M": 203
+        }
+      },
+      "Rev/AFDA": {
+        "type": "text",
+        "unique_count": 3,
+        "top_values": {
+          "AFDA": 4800,
+          "Revenue": 2694,
+          "COGS": 472
+        }
+      },
+      "Revenue as per Books": {
+        "type": "text",
+        "unique_count": 36,
+        "top_values": {
+          "PS - POC": 3106,
+          "Transaction Based Fees": 1164,
+          "Maintenance": 780,
+          "PS - T&M": 599,
+          "PS-POC": 528,
+          "PS (POC)": 472,
+          "License": 320,
+          "Transaction Based fees": 284,
+          "PS-T&M": 159,
+          "Transaction based fees": 133
+        }
+      },
+      "Revenue as per CSI": {
+        "type": "text",
+        "unique_count": 8,
+        "top_values": {
+          "PS": 4937,
+          "Maintenance": 2630,
+          "License": 384,
+          "Third Party Hardware Purchase": 6,
+          "Thirty Party Hardware Revenue": 5,
+          "Third party Hardware Revenue": 2,
+          "License ": 1,
+          "Hardware Purchase": 1
+        }
+      },
+      "Revenue Amount (INR)": {
+        "type": "number",
+        "sum": 732693019.6624734,
+        "max": 40800000.0,
+        "min": -32760000.0,
+        "avg": 91989.07968141537,
+        "max_row_label": "India"
+      },
+      "Revenue Amount (USD)": {
+        "type": "number",
+        "sum": 8758053.340662032,
+        "max": 483579.62707476993,
+        "min": -388285.9946806241,
+        "avg": 1099.429241860662,
+        "max_row_label": "India"
+      },
+      "Revenue Amount (USD) - 1000": {
+        "type": "number",
+        "sum": 8611.930890662032,
+        "max": 483.5796270747699,
+        "min": -388.2859946806241,
+        "avg": 1.0817649655397603,
+        "max_row_label": "India"
+      },
+      "Entry": {
+        "type": "text",
+        "unique_count": 27,
+        "top_values": {
+          "WIP AFDA Booking": 2284,
+          "WIP AFDA Reversal": 1893,
+          "WIP Booking": 1030,
+          "WIP Knock off": 644,
+          "Invoiced": 473,
+          "DR Booking": 277,
+          "AFDA Booking": 226,
+          "Purchase": 220,
+          "AFDA Reversal": 199,
+          "Provision Booking": 136
+        }
+      },
+      "State": {
+        "type": "text",
+        "unique_count": 10,
+        "top_values": {
+          "Florida (FL)": 137,
+          "UAE": 88,
+          "Indianapolis (IN)": 59,
+          "Georgia (GA)": 42,
+          "California (CA)\u00a0": 33,
+          "Arizona (AZ)": 32,
+          "Alberta (AB)": 27,
+          "Alberta (AB) Canada": 8,
+          "Dominican Republic": 2,
+          "Changes": 2
+        }
+      }
+    }
+  },
+  "2023": {
+    "row_count": 4081,
+    "columns": {
+      "Entity": {
+        "type": "text",
+        "unique_count": 2,
+        "top_values": {
+          "India": 3762,
+          "US": 319
+        }
+      },
+      "Country": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "India": 3550,
+          "US": 195,
+          "0423-01": 124,
+          "Purchase Order-1": 29,
+          "KSD/IT/WO/001": 9
+        }
+      },
+      "Date": {
+        "type": "date",
+        "min_date": "2023-01-01",
+        "max_date": "2023-12-01"
+      },
+      "Month": {
+        "type": "date",
+        "min_date": "2023-01-01",
+        "max_date": "2023-12-01"
+      },
+      "USD Rate": {
+        "type": "number",
+        "sum": 337722.13106000004,
+        "max": 83.2809,
+        "min": 81.79508,
+        "avg": 82.75474909580986,
+        "max_row_label": "India"
+      },
+      "Customer Name": {
+        "type": "text",
+        "unique_count": 46,
+        "top_values": {
+          "UCO Bank": 710,
+          "Union Bank of India": 561,
+          "Central Bank of India": 343,
+          "Indian Bank": 226,
+          "Jana Small Finance Bank Ltd": 162,
+          "Tamilnad Mercantile Bank Ltd": 157,
+          "Tractors & Farm Equipment Limited": 145,
+          "Federal Bank": 143,
+          "Punjab & Sind Bank": 132,
+          "Karnataka Bank Ltd": 131
+        }
+      },
+      "Customer Name - Report": {
+        "type": "text",
+        "unique_count": 47,
+        "top_values": {
+          "UCO Bank": 710,
+          "Union Bank of India": 561,
+          "Central Bank of India": 343,
+          "Indian Bank": 226,
+          "Jana Small Finance Bank Ltd": 162,
+          "Tamilnad Mercantile Bank Ltd": 157,
+          "Tractors & Farm Equipment Limited": 145,
+          "Federal Bank": 143,
+          "Punjab & Sind Bank": 132,
+          "Karnataka Bank Ltd": 131
+        }
+      },
+      "Po Number ": {
+        "type": "text",
+        "unique_count": 312,
+        "top_values": {
+          "DIT/LAS/274": 81,
+          "0123-01": 70,
+          "MCA-0323-01": 33,
+          "ITS459972023": 32,
+          "DBS-2547/PVPS238/SYSARC/2022": 31,
+          "DIT/LAS/0334/2023-24": 29,
+          "Digi/OR/010/2021-22": 26,
+          "HO/IT/PO/100/2023-24": 25,
+          "ITS459962023": 25,
+          "DIT/BPR&BTD/LAPS/5629/2019-20-3": 24
+        }
+      },
+      "PO Date": {
+        "type": "date",
+        "min_date": "2018-05-04",
+        "max_date": "2024-03-30"
+      },
+      "Ledger Type": {
+        "type": "text",
+        "unique_count": 21,
+        "top_values": {
+          "WIP - POC": 623,
+          "AR AFDA Reversal": 516,
+          "WIP AFDA Booking": 452,
+          "AR AFDA Booking": 438,
+          "WIP - T & M": 366,
+          "WIP AFDA Reversal": 325,
+          "WIP - SaaS": 309,
+          "PS - T&M": 306,
+          "Transaction based fees": 229,
+          "Deferred - Maintenance": 125
+        }
+      },
+      "Rev/AFDA": {
+        "type": "text",
+        "unique_count": 3,
+        "top_values": {
+          "Revenue": 2176,
+          "AFDA": 1731,
+          "COGS": 174
+        }
+      },
+      "Revenue as per Books": {
+        "type": "text",
+        "unique_count": 8,
+        "top_values": {
+          "PS - POC": 1456,
+          "PS - T&M": 689,
+          "Transaction Based Fees": 662,
+          "PS": 629,
+          "Maintenance": 481,
+          "License": 111,
+          "Third party License Revenue": 52,
+          "Hardware & Other Net Rev": 1
+        }
+      },
+      "Revenue as per CSI": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "PS": 2774,
+          "Maintenance": 1143,
+          "License": 163,
+          "Hardware & Other Net Rev": 1
+        }
+      },
+      "Revenue Amount (INR)": {
+        "type": "number",
+        "sum": 579807759.2516568,
+        "max": 31820800.0,
+        "min": -31820800.0,
+        "avg": 148061.2255494527,
+        "max_row_label": "India"
+      },
+      "Revenue Amount (USD)": {
+        "type": "number",
+        "sum": 7222748.884084858,
+        "max": 387154.8604841869,
+        "min": -387154.8604841869,
+        "avg": 1769.8478030102567,
+        "max_row_label": "India"
+      },
+      "Revenue Amount (USD) - 1000": {
+        "type": "number",
+        "sum": 7222.748884084858,
+        "max": 387.1548604841869,
+        "min": -387.1548604841869,
+        "avg": 1.769847803010257,
+        "max_row_label": "India"
+      },
+      "Entry": {
+        "type": "text",
+        "unique_count": 10,
+        "top_values": {
+          "WIP Booking": 815,
+          "Invoiced": 451,
+          "WIP Knock off": 389,
+          "DR Booking": 231,
+          "COGS": 77,
+          "Provision Booking": 28,
+          "DR Knock Off": 24,
+          "Credit Note": 11,
+          "DR Knock off": 7,
+          "Credit Note ": 2
+        }
+      }
+    }
+  },
+  "Apr 26": {
+    "row_count": 806,
+    "columns": {
+      "Unnamed: 0": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "India": 747,
+          "US INC": 29,
+          "US": 12,
+          "Entity": 1
+        }
+      },
+      "Unnamed: 1": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "India": 747,
+          "US INC": 29,
+          "US": 12,
+          "Country": 1
+        }
+      },
+      "Ledger Type": {
+        "type": "text",
+        "unique_count": 16,
+        "top_values": {
+          "2026-04-01 00:00:00": 788,
+          "License": 2,
+          "Third Party License Revenue": 1,
+          "Transaction Based Fees": 1,
+          "Maintenance": 1,
+          "Third Party Maintenance Revenue": 1,
+          "PS - POC": 1,
+          "PS - T&M": 1,
+          "Third Party PS Revenue": 1,
+          "Third Party Hardware Revenue": 1
+        }
+      },
+      "Rev/AFDA": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "2026-04-01 00:00:00": 788,
+          "Revenue": 9,
+          "COGS": 6,
+          "Month": 1
+        }
+      },
+      "Revenue as per Books": {
+        "type": "text",
+        "unique_count": 16,
+        "top_values": {
+          "93.4063": 788,
+          "License": 2,
+          "Third Party License Revenue": 1,
+          "Transaction Based Fees": 1,
+          "Maintenance": 1,
+          "Third Party Maintenance Revenue": 1,
+          "PS - POC": 1,
+          "PS - T&M": 1,
+          "Third Party PS Revenue": 1,
+          "Third Party Hardware Revenue": 1
+        }
+      },
+      "Revenue as per CSI": {
+        "type": "text",
+        "unique_count": 65,
+        "top_values": {
+          "Union Bank of India": 286,
+          "Tractors & Farm Equipment Limited": 62,
+          "UCO Bank": 42,
+          "Central Bank of India": 35,
+          "Paschim Banga Gramin Bank": 35,
+          "TAFE Motors & Tractors Limited": 27,
+          "Indian Overseas Bank": 25,
+          "Federal Home Loan Bank ( Indianapolis)": 19,
+          "Punjab & Sind Bank": 18,
+          "Dhanlaxmi Bank": 16
+        }
+      },
+      "Unnamed: 6": {
+        "type": "text",
+        "unique_count": 36,
+        "top_values": {
+          "Union Bank of India": 210,
+          "Jammu & Kashmir Bank Ltd": 209,
+          "UCO Bank": 34,
+          "Central Bank of India": 33,
+          "Tractors & Farm Equipment Limited": 32,
+          "TAFE": 30,
+          "Indian Overseas Bank": 28,
+          "Federal Home Loan Bank - Indianapolis": 23,
+          "Punjab & Sind Bank": 21,
+          "Federal Bank": 20
+        }
+      },
+      "Unnamed: 7": {
+        "type": "text",
+        "unique_count": 209,
+        "top_values": {
+          "DIT/LAS/274": 33,
+          "PBGB/HO/DIT/3508/2023-24": 18,
+          "2010023902-3": 13,
+          "CO/IDA-CLASS/2020-21/64": 10,
+          "2010023902-2": 10,
+          "OR/DIGI/LAS/0127/2024-25": 9,
+          "KaGB:Project Office:PO:15A:2024-25-1": 8,
+          "2010023902-1": 7,
+          "4540027216 - 3": 7,
+          "Digi/JR/0297/2024": 7
+        }
+      },
+      "Unnamed: 8": {
+        "type": "text",
+        "unique_count": 140,
+        "top_values": {
+          "2025-01-22 00:00:00": 114,
+          "2021-07-29 00:00:00": 43,
+          "2020-04-13 00:00:00": 26,
+          "2024-01-22 00:00:00": 18,
+          "45679": 11,
+          "43934": 10,
+          "2024-08-17 00:00:00": 9,
+          "2024-10-23 00:00:00": 8,
+          "2024-03-01 00:00:00": 7,
+          "44104": 6
+        }
+      },
+      "Unnamed: 9": {
+        "type": "text",
+        "unique_count": 14,
+        "top_values": {
+          "PS - POC": 435,
+          "Transaction Based Fees": 86,
+          "Transaction Based Fees Pur": 57,
+          "PS - T&M": 56,
+          "Maintenance": 54,
+          "License": 53,
+          "Transaction based fees": 20,
+          "Third Party License Pur": 9,
+          "Third Party Maintenance Revenue": 7,
+          "Transaction Based fees": 6
+        }
+      },
+      "Unnamed: 10": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "AFDA": 501,
+          "Revenue": 217,
+          "COGS": 70,
+          "Rev/AFDA": 1
+        }
+      },
+      "Unnamed: 11": {
+        "type": "text",
+        "unique_count": 12,
+        "top_values": {
+          "PS - POC": 435,
+          "Transaction Based Fees": 112,
+          "Transaction Based Fees Pur": 57,
+          "PS - T&M": 56,
+          "Maintenance": 54,
+          "License": 53,
+          "Third Party License Pur": 9,
+          "Third Party Maintenance Revenue": 7,
+          "Third Party PS Pur": 3,
+          "Revenue as per Books": 1
+        }
+      },
+      "Unnamed: 12": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "PS": 494,
+          "Maintenance": 231,
+          "License": 63,
+          "Revenue as per CSI": 1
+        }
+      },
+      "Unnamed: 13": {
+        "type": "text",
+        "unique_count": 727,
+        "top_values": {
+          "-94600": 5,
+          "5084.8143146969": 5,
+          "-2542.4071573484493": 5,
+          "-5084.814314696899": 4,
+          "742500": 3,
+          "2542.40715734845": 3,
+          "55932.9574616659": 3,
+          "-31780.089466855618": 3,
+          "-635.6017893371123": 3,
+          "-55932.95746166589": 3
+        }
+      },
+      "Unnamed: 14": {
+        "type": "text",
+        "unique_count": 726,
+        "top_values": {
+          "-1012.7796519078478": 5,
+          "54.43759483778824": 5,
+          "-27.218797418894113": 5,
+          "-54.437594837788225": 4,
+          "7949.142616718573": 3,
+          "27.21879741889412": 3,
+          "598.8135432156707": 3,
+          "-340.23496773617643": 3,
+          "-6.804699354723528": 3,
+          "-598.8135432156705": 3
+        }
+      },
+      "Unnamed: 15": {
+        "type": "text",
+        "unique_count": 726,
+        "top_values": {
+          "-1.0127796519078478": 5,
+          "0.05443759483778824": 5,
+          "-0.027218797418894113": 5,
+          "-0.05443759483778823": 4,
+          "7.949142616718572": 3,
+          "0.02721879741889412": 3,
+          "0.5988135432156707": 3,
+          "-0.34023496773617645": 3,
+          "-0.006804699354723528": 3,
+          "-0.5988135432156705": 3
+        }
+      },
+      "Unnamed: 16": {
+        "type": "text",
+        "unique_count": 11,
+        "top_values": {
+          "WIP AFDA Booking": 242,
+          "WIP AFDA Reversal": 203,
+          "WIP Booking": 89,
+          "Purchase": 70,
+          "WIP Knockoff": 55,
+          "Invoiced": 46,
+          "AR AFDA Reversal": 28,
+          "AR AFDA Booking": 28,
+          "DR Booking": 24,
+          "Move to DR ac": 3
+        }
+      },
+      "Unnamed: 17": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "WIP Knockoff": 122,
+          "WIP Booking": 46,
+          "Invoiced": 16,
+          "-1": 1
+        }
+      },
+      "Unnamed: 18": {
+        "type": "number",
+        "sum": 81407439.50643076,
+        "max": 8000000.0,
+        "min": -1.0,
+        "avg": 184597.36849530783,
+        "max_row_label": "India"
+      },
+      "Unnamed: 19": {
+        "type": "number",
+        "sum": -756296.1211879541,
+        "max": 4101125.0,
+        "min": -4066580.248178845,
+        "avg": -5955.087568409087,
+        "max_row_label": "India"
+      },
+      "Unnamed: 20": {
+        "type": "number",
+        "sum": -59363145.20485265,
+        "max": -101.0,
+        "min": -9283725.0,
+        "avg": -581991.6196554181,
+        "max_row_label": "India"
+      }
+    }
+  },
+  "Sheet3": {
+    "row_count": 13,
+    "columns": {
+      "Month": {
+        "type": "text",
+        "unique_count": 12,
+        "top_values": {
+          "Row Labels": 1,
+          "License": 1,
+          "Maintenance": 1,
+          "PS - POC": 1,
+          "PS - T&M": 1,
+          "Third Party License Pur": 1,
+          "Third Party License Revenue": 1,
+          "Third Party Maintenance Pur": 1,
+          "Third Party Maintenance Revenue": 1,
+          "Transaction Based Fees": 1
+        }
+      },
+      "2026-01-01 00:00:00": {
+        "type": "text",
+        "unique_count": 12,
+        "top_values": {
+          "Sum of Revenue Amount (USD)": 1,
+          "99995.35685364185": 1,
+          "340952.62439009914": 1,
+          "84208.81925047956": 1,
+          "349800.53542592115": 1,
+          "-43836.921979161845": 1,
+          "52355.24840828857": 1,
+          "-1146.3614809137778": 1,
+          "852": 1,
+          "50668.40235337643": 1
+        }
+      }
+    }
+  },
+  "Instructions": {
+    "row_count": 6,
+    "columns": {
+      "Unnamed: 0": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "You are a financial analyst and trying to identify and report the P&Lvariance. You are given 2 excel files as input. \nFile 1: 'Customer Wise Revenue.xlsx' . In this file the sheet named 'Data Conso' has the details of the revenue month wise. \nThe column named 'Month' specifies the month for which the revenue is booked. \nColumn named 'Rev/AFDA' i.e., Column K specifies if it is a Revenue (+ve), AFDA(-ve), COGS(-ve)\nColumn named 'Revenue as per books' categorises the revenue haeds - the  different heads are License , Maintenance, Thirdparty license revenue etc., \nCreate a new file named as Jan-26-DDMMYYhhmm and copy all the data as values not formulae and maintain the excel format from 'Data Conso' that has value of '01-01-2026' in the column named month. \nIn the  file name teh DDMMYYyhhmm represents the DD- Date, MM-Month, YY-Year , hh-hour, mm-minutes of teh curren time.\nCreate a copy of teh file ''2026.01 PL Analysis-Test.xlsx' as 'Jan PL Analysis-DDMMYYhhmm.xlsx', copy as values and maintain the format . \nThe ledger codes are as below \n5000_10 - In this you should add up all the values in column O of the 'Jan-26' with value as 'Revenue' in column K  and the column named 'Revenue as per books' should have value of 'License' and the value in column named 'Month' should b e'01-01-2026'. Sum these values and group by the column named 'Customer Name -Report' . for example it should look like - Central Bank of India : $45K , Federal Bank - $50K etc., \n insert this value in the column S of the row that has the column E value starting with 5000_10 in the file  'Jan PL Analysis-DDMMYYhhmm.xlsx'. If there is value in the column ,then append this data to the existing data.\nCalculate the following from the 'Jan-26' and update in the column S of the file 'Jan PL Analysis-DDMMYYhhmm.xlsx' in teh row having value starting with 5000_15. Add up all the values in column k of the 'Data Conso' with value as 'AFDA' and the column named 'Revenue as per books' should have value of 'License' and the value in column named 'Month' should b e'01-01-2026'. Sum these values and group by the column named 'Customer Name -Report' . for example it should look like - Central Bank of India : $45K , Federal Bank - $50K etc., \nFor the ledger code 5000_50 , third party licences , Add up all the values in column k of the 'Jan-26' with value as 'Revenue' and the column named 'Revenue as per books' should have value of 'Third Party License' and the value in column named 'Month' should be '01-01-2026', group by Custimer Name as stated above and insert in column S of Jan PL Analysis-DDMMYYhhmm.xlsx file. in the appropriate row \nFor Ledger code 5010_10 it is sum of all Revenues with 'Revenue as per books' being 'PS - T&M'. Do teh same activty as above and insert in the column S of teh appropriate row in Jan PL Analysis-DDMMYYhhmm.xlsx file.\nFor ledegr code 5010_15 is is sum of all AFDA with 'Revenue as per books' being 'PS - T&M'. Do teh same same activity as above and insert or append  the column S of teh appropriate row in Jan PL Analysis-DDMMYYhhmm.xlsx file.\n5010_70 - sumof all Revenue with 'Revenue as per books' being 'PS - POC' . Do the same activity as before and  insert or append  the column S of teh appropriate row in the Jan PL Analysis-DDMMYYhhmm.xlsx file.\n5010_65- sum of all AFDA with 'Revenue as per books' being 'PS - POC' . Do the same activity as before and  insert or append  the column S of teh appropriate row in 'Jan PL Analysis-DDMMYYhhmm.xlsx' file.\n5020_10-sum of all Revenue with  'Revenue as per books' being 'Maintenance' .Do the same activity as before and  insert or append  the column S of teh appropriate row in 'Jan PL Analysis-DDMMYYhhmm.xlsx' file.\n5020_15-sum of all AFDA with 'Revenue as per books' being 'Maintenance'. Do the same activity as before and  insert or append  the column S of teh appropriate row in 'Jan PL Analysis-DDMMYYhhmm.xlsx' file.\n5020_35 - sum of all Revenue with 'Revenue as per books' being 'Transaction based fees'. Do the same activity as before and  insert or append  the column S of teh appropriate row in 'Jan PL Analysis-DDMMYYhhmm.xlsx' file.\n5020_50 - sum of all Revenue with 'Revenue as per books' being 'Third party maintenance revenue'. Do the same activity as before and  insert or append  the column S of teh appropriate row in 'Jan PL Analysis-DDMMYYhhmm.xlsx' file.\n5040_10- sum of allRevenue with 'Revenue as per books' being 'Tird party Hardware Revenue'. Do the same activity as before and  insert or append  the column S of teh appropriate row in 'Jan PL Analysis-DDMMYYhhmm.xlsx' file.": 1,
+          "Instructions to read from forecast ": 1,
+          "Read the file sample-forecast-Testv1.1 and collect the forecast of Jan-26 customerwise from the sheets License, PS POC, PS POC Backlog, AMC, HardwARE": 1,
+          "In this sheet , the customer name is given in column with header name as 'Customer Name' and the month to be taken from the appropriate column name , for exmple the Jan month forecast is under the column named Jan-26 , February month Forecast in colu,n name Feb-26 etc.,.\n": 1
+        }
+      }
+    }
+  }
+}

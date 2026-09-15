@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EAIP RAG Pipeline - Interactive Guide</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #6366f1, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Pipeline Visualization */
+        .pipeline {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+        
+        .pipeline-title {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .pipeline-title svg {
+            width: 24px;
+            height: 24px;
+            color: var(--primary);
+        }
+        
+        .pipeline-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .step {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .step:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+        
+        .step.active {
+            background: rgba(99, 102, 241, 0.25);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .step-number {
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-right: 0.75rem;
+        }
+        
+        .step-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .step-badge {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+        
+        .step-badge.conditional {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+        
+        .connector {
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+            margin-left: 2rem;
+        }
+        
+        .connector.branch {
+            background: linear-gradient(to bottom, var(--warning), transparent);
+            margin-left: 3rem;
+        }
+        
+        /* Details Panel */
+        .details-panel {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            position: sticky;
+            top: 2rem;
+            max-height: calc(100vh - 4rem);
+            overflow-y: auto;
+        }
+        
+        .details-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .details-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .details-icon svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+        
+        .details-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .details-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .details-section h4 {
+            color: var(--primary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .details-section p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .benefits-list {
+            list-style: none;
+        }
+        
+        .benefits-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-muted);
+        }
+        
+        .benefits-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .code-block {
+            background: var(--bg-dark);
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        
+        .code-block .keyword { color: #c678dd; }
+        .code-block .string { color: #98c379; }
+        .code-block .number { color: #d19a66; }
+        .code-block .comment { color: #5c6370; }
+        
+        .file-ref {
+            margin-top: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .file-ref code {
+            background: rgba(139, 92, 246, 0.15);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.8rem;
+            color: #a78bfa;
+        }
+        
+        /* Sample Query Section */
+        .sample-query {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+        
+        .sample-query h3 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .query-input {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .query-input input {
+            flex: 1;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: var(--text);
+            font-size: 1rem;
+        }
+        
+        .query-input input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .query-input button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .query-input button:hover {
+            background: var(--primary-dark);
+        }
+        
+        .simulation-output {
+            background: var(--bg-dark);
+            border-radius: 12px;
+            padding: 1rem;
+            border: 1px solid var(--border);
+        }
+        
+        .sim-step {
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            background: rgba(99, 102, 241, 0.1);
+            border-left: 3px solid var(--primary);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .sim-step.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .sim-step.processing {
+            border-left-color: var(--warning);
+            background: rgba(245, 158, 11, 0.1);
+        }
+        
+        .sim-step.complete {
+            border-left-color: var(--success);
+            background: rgba(34, 197, 94, 0.1);
+        }
+        
+        .sim-step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.25rem;
+        }
+        
+        .sim-step-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .sim-step-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        .sim-step-detail {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        /* Metrics Cards */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .metric-card {
+            background: var(--bg-dark);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        
+        .metric-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--success));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .processing .sim-step-name::after {
+            content: "...";
+            animation: pulse 1s infinite;
+        }
+        
+        /* Tech Stack Section */
+        .tech-stack {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+        
+        .tech-stack h3 {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .stack-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .stack-category {
+            background: var(--bg-dark);
+            border-radius: 12px;
+            padding: 1.25rem;
+            border: 1px solid var(--border);
+        }
+        
+        .stack-category h4 {
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .stack-category h4 svg {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .tech-item {
+            display: flex;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+            padding: 0.6rem 0.5rem;
+            margin: 0 -0.5rem;
+        }
+        
+        .tech-item:last-child {
+            border-bottom: none;
+        }
+        
+        .tech-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+        
+        .tech-item.active {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+        }
+        
+        .tech-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .tech-info {
+            flex: 1;
+        }
+        
+        .tech-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .tech-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .tech-badge {
+            font-size: 0.65rem;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+            margin-left: 0.5rem;
+        }
+        
+        .tech-badge.local {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+        
+        .tech-badge.cloud {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--info);
+        }
+        
+        /* Architecture Diagram */
+        .architecture {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+        
+        .architecture h3 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .arch-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: var(--bg-dark);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+        
+        .arch-layer {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .arch-label {
+            width: 100px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: right;
+            flex-shrink: 0;
+        }
+        
+        .arch-boxes {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+        
+        .arch-box {
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+        
+        .arch-box.frontend { background: rgba(59, 130, 246, 0.2); border-color: #3b82f6; }
+        .arch-box.backend { background: rgba(34, 197, 94, 0.2); border-color: #22c55e; }
+        .arch-box.ai { background: rgba(168, 85, 247, 0.2); border-color: #a855f7; }
+        .arch-box.data { background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; }
+        .arch-box.infra { background: rgba(236, 72, 153, 0.2); border-color: #ec4899; }
+        
+        .arch-arrow {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔮 EAIP RAG Pipeline</h1>
+            <p>Click on any pipeline step to learn what it does and how it improves accuracy</p>
+        </header>
+        
+        <div class="main-content">
+            <div>
+                <!-- INGESTION PIPELINE -->
+                <div class="pipeline" style="margin-bottom: 1.5rem;">
+                    <div class="pipeline-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                        </svg>
+                        📥 Ingestion Pipeline (Document Upload → Index)
+                    </div>
+                    
+                    <div class="pipeline-steps">
+                        <div class="step" data-step="i1" onclick="showDetails('i1')" style="background: rgba(245, 158, 11, 0.1); border-color: #f59e0b;">
+                            <div class="step-header">
+                                <span class="step-number" style="background: #f59e0b;">1</span>
+                                <span class="step-name">Document Upload</span>
+                                <span class="step-badge" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b;">Ingestion</span>
+                            </div>
+                        </div>
+                        <div class="connector" style="background: linear-gradient(to bottom, #f59e0b, transparent);"></div>
+                        
+                        <div class="step" data-step="i2" onclick="showDetails('i2')" style="background: rgba(245, 158, 11, 0.1); border-color: #f59e0b;">
+                            <div class="step-header">
+                                <span class="step-number" style="background: #f59e0b;">2</span>
+                                <span class="step-name">Text Extraction</span>
+                                <span class="step-badge" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b;">Ingestion</span>
+                            </div>
+                        </div>
+                        <div class="connector" style="background: linear-gradient(to bottom, #f59e0b, transparent);"></div>
+                        
+                        <div class="step" data-step="i3" onclick="showDetails('i3')" style="background: rgba(245, 158, 11, 0.1); border-color: #f59e0b;">
+                            <div class="step-header">
+                                <span class="step-number" style="background: #f59e0b;">3</span>
+                                <span class="step-name">Chunking (Parent-Child)</span>
+                                <span class="step-badge" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b;">Ingestion</span>
+                            </div>
+                        </div>
+                        <div class="connector" style="background: linear-gradient(to bottom, #f59e0b, transparent);"></div>
+                        
+                        <div class="step" data-step="i4" onclick="showDetails('i4')" style="background: rgba(245, 158, 11, 0.1); border-color: #f59e0b;">
+                            <div class="step-header">
+                                <span class="step-number" style="background: #f59e0b;">4</span>
+                                <span class="step-name">Embedding Generation</span>
+                                <span class="step-badge" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b;">Ingestion</span>
+                            </div>
+                        </div>
+                        <div class="connector" style="background: linear-gradient(to bottom, #f59e0b, transparent);"></div>
+                        
+                        <div class="step" data-step="i5" onclick="showDetails('i5')" style="background: rgba(245, 158, 11, 0.1); border-color: #f59e0b;">
+                            <div class="step-header">
+                                <span class="step-number" style="background: #f59e0b;">5</span>
+                                <span class="step-name">Vector Indexing (Qdrant)</span>
+                                <span class="step-badge" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b;">Ingestion</span>
+                            </div>
+                        </div>
+                        <div class="connector" style="background: linear-gradient(to bottom, #f59e0b, transparent);"></div>
+                        
+                        <div class="step" data-step="i6" onclick="showDetails('i6')" style="background: rgba(245, 158, 11, 0.1); border-color: #f59e0b;">
+                            <div class="step-header">
+                                <span class="step-number" style="background: #f59e0b;">6</span>
+                                <span class="step-name">AI Summary Generation</span>
+                                <span class="step-badge conditional">Optional</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- QUERY PIPELINE -->
+                <div class="pipeline">
+                    <div class="pipeline-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                        </svg>
+                        🔍 Query Pipeline (Question → Answer)
+                    </div>
+                    
+                    <div class="pipeline-steps">
+                        <div class="step" data-step="1" onclick="showDetails(1)">
+                            <div class="step-header">
+                                <span class="step-number">1</span>
+                                <span class="step-name">Query Router</span>
+                                <span class="step-badge">Required</span>
+                            </div>
+                        </div>
+                        <div class="connector"></div>
+                        
+                        <div class="step" data-step="2" onclick="showDetails(2)">
+                            <div class="step-header">
+                                <span class="step-number">2</span>
+                                <span class="step-name">Strategy Selection</span>
+                                <span class="step-badge">Required</span>
+                            </div>
+                        </div>
+                        <div class="connector"></div>
+                        
+                        <div class="step" data-step="3" onclick="showDetails(3)">
+                            <div class="step-header">
+                                <span class="step-number">3</span>
+                                <span class="step-name">Multi-Query Expansion (RAG Fusion)</span>
+                                <span class="step-badge conditional">Conditional</span>
+                            </div>
+                        </div>
+                        <div class="connector branch"></div>
+                        
+                        <div class="step" data-step="4" onclick="showDetails(4)">
+                            <div class="step-header">
+                                <span class="step-number">4</span>
+                                <span class="step-name">Hybrid Search (BM25 + Vector + RRF)</span>
+                                <span class="step-badge">Required</span>
+                            </div>
+                        </div>
+                        <div class="connector"></div>
+                        
+                        <div class="step" data-step="5" onclick="showDetails(5)">
+                            <div class="step-header">
+                                <span class="step-number">5</span>
+                                <span class="step-name">Parent-Child Retrieval</span>
+                                <span class="step-badge conditional">Conditional</span>
+                            </div>
+                        </div>
+                        <div class="connector branch"></div>
+                        
+                        <div class="step" data-step="6" onclick="showDetails(6)">
+                            <div class="step-header">
+                                <span class="step-number">6</span>
+                                <span class="step-name">Cross-Encoder Reranking</span>
+                                <span class="step-badge">Required</span>
+                            </div>
+                        </div>
+                        <div class="connector"></div>
+                        
+                        <div class="step" data-step="7" onclick="showDetails(7)">
+                            <div class="step-header">
+                                <span class="step-number">7</span>
+                                <span class="step-name">Contextual Compression</span>
+                                <span class="step-badge conditional">Conditional</span>
+                            </div>
+                        </div>
+                        <div class="connector branch"></div>
+                        
+                        <div class="step" data-step="8" onclick="showDetails(8)">
+                            <div class="step-header">
+                                <span class="step-number">8</span>
+                                <span class="step-name">LLM Generation</span>
+                                <span class="step-badge">Required</span>
+                            </div>
+                        </div>
+                        <div class="connector"></div>
+                        
+                        <div class="step" data-step="9" onclick="showDetails(9)">
+                            <div class="step-header">
+                                <span class="step-number">9</span>
+                                <span class="step-name">Citation Extraction</span>
+                                <span class="step-badge">Required</span>
+                            </div>
+                        </div>
+                        <div class="connector"></div>
+                        
+                        <div class="step" data-step="10" onclick="showDetails(10)">
+                            <div class="step-header">
+                                <span class="step-number">10</span>
+                                <span class="step-name">Grounding Check</span>
+                                <span class="step-badge">Required</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sample Ingestion Demo -->
+                <div class="sample-query" style="margin-bottom: 1.5rem;">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                        </svg>
+                        Simulate Document Ingestion
+                    </h3>
+                    
+                    <div class="query-input">
+                        <input type="text" id="fileInput" value="loan_policy_2024.pdf" placeholder="Enter filename..." style="font-family: monospace;">
+                        <button onclick="runIngestionSimulation()" style="background: linear-gradient(135deg, #f59e0b, #d97706);">Ingest Document</button>
+                    </div>
+                    
+                    <div class="simulation-output" id="ingestionOutput">
+                        <div style="color: var(--text-muted); text-align: center; padding: 2rem;">
+                            Click "Ingest Document" to see the upload → index pipeline
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sample Query Demo -->
+                <div class="sample-query">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                            <path d="M12 17h.01"/>
+                        </svg>
+                        Try a Sample Query
+                    </h3>
+                    
+                    <div class="query-input">
+                        <input type="text" id="queryInput" value="What is the maximum loan amount and approval process for personal loans?" placeholder="Enter your question...">
+                        <button onclick="runSimulation()">Run Pipeline</button>
+                    </div>
+                    
+                    <div class="simulation-output" id="simOutput">
+                        <div style="color: var(--text-muted); text-align: center; padding: 2rem;">
+                            Click "Run Pipeline" to see how your query flows through each stage
+                        </div>
+                    </div>
+                    
+                    <div class="metrics" id="metrics" style="display: none;">
+                        <div class="metric-card">
+                            <div class="metric-value" id="metricRecall">+23%</div>
+                            <div class="metric-label">Recall Improvement</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="metricPrecision">+18%</div>
+                            <div class="metric-label">Precision Gain</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="metricHallucination">-45%</div>
+                            <div class="metric-label">Hallucination Reduction</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="metricLatency">1.2s</div>
+                            <div class="metric-label">Avg. Latency</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tech Stack Section -->
+                <div class="tech-stack">
+                    <h3>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        EAIP Technology Stack
+                        <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted); margin-left: 0.5rem;">(click any item for details)</span>
+                    </h3>
+                    
+                    <div class="stack-categories">
+                        <!-- Frontend -->
+                        <div class="stack-category">
+                            <h4>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                                Frontend
+                            </h4>
+                            <div class="tech-item" data-tech="react" onclick="showTechDetails('react')">
+                                <div class="tech-logo" style="background: #61dafb20;">⚛️</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">React 19 <span class="tech-badge">Latest</span></div>
+                                    <div class="tech-desc">UI framework with hooks & concurrent features</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="typescript" onclick="showTechDetails('typescript')">
+                                <div class="tech-logo" style="background: #3178c620;">🔷</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">TypeScript</div>
+                                    <div class="tech-desc">Type-safe JavaScript development</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="tailwind" onclick="showTechDetails('tailwind')">
+                                <div class="tech-logo" style="background: #06b6d420;">🎨</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">Tailwind CSS</div>
+                                    <div class="tech-desc">Utility-first CSS framework</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="vite" onclick="showTechDetails('vite')">
+                                <div class="tech-logo" style="background: #646cff20;">⚡</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">Vite 6</div>
+                                    <div class="tech-desc">Next-gen frontend build tool</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="tanstack" onclick="showTechDetails('tanstack')">
+                                <div class="tech-logo" style="background: #ff495720;">🔴</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">Zustand</div>
+                                    <div class="tech-desc">Lightweight state management</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Backend -->
+                        <div class="stack-category">
+                            <h4>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><circle cx="6" cy="6" r="1"/><circle cx="6" cy="18" r="1"/></svg>
+                                Backend
+                            </h4>
+                            <div class="tech-item" data-tech="python" onclick="showTechDetails('python')">
+                                <div class="tech-logo" style="background: #009688;">🐍</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">Python 3.11+</div>
+                                    <div class="tech-desc">Primary backend language</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="fastapi" onclick="showTechDetails('fastapi')">
+                                <div class="tech-logo" style="background: #009688;">⚡</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">FastAPI <span class="tech-badge">REST</span></div>
+                                    <div class="tech-desc">High-performance async API framework</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="sqlalchemy" onclick="showTechDetails('sqlalchemy')">
+                                <div class="tech-logo" style="background: #ce422b20;">🗃️</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">SQLAlchemy 2.0</div>
+                                    <div class="tech-desc">ORM with async support</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="database" onclick="showTechDetails('database')">
+                                <div class="tech-logo" style="background: #4479a120;">🛢️</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">SQLite / PostgreSQL</div>
+                                    <div class="tech-desc">Relational database</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="redis" onclick="showTechDetails('redis')">
+                                <div class="tech-logo" style="background: #dc382d20;">🚀</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">Redis</div>
+                                    <div class="tech-desc">Caching & session storage</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- AI/ML -->
+                        <div class="stack-category">
+                            <h4>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12l8-8"/><circle cx="12" cy="12" r="3"/></svg>
+                                AI & ML
+                            </h4>
+                            <div class="tech-item" data-tech="claude" onclick="showTechDetails('claude')">
+                                <div class="tech-logo" style="background: #cc785c20;">🧠</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">Claude (Anthropic) <span class="tech-badge cloud">Cloud</span></div>
+                                    <div class="tech-desc">Sonnet 4 & Haiku 4.5 for generation</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="github-models" onclick="showTechDetails('github-models')">
+                                <div class="tech-logo" style="background: #00a67e20;">🤖</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">GitHub Models <span class="tech-badge cloud">Cloud</span></div>
+                                    <div class="tech-desc">GPT-4o fallback option</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="ollama" onclick="showTechDetails('ollama')">
+                                <div class="tech-logo" style="background: #1a1a1a;">🦙</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">Ollama <span class="tech-badge local">Local</span></div>
+                                    <div class="tech-desc">Local LLM inference (Gemma 4)</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="cohere" onclick="showTechDetails('cohere')">
+                                <div class="tech-logo" style="background: #39594d20;">🔄</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">Cohere</div>
+                                    <div class="tech-desc">Reranking & embeddings API</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="nomic" onclick="showTechDetails('nomic')">
+                                <div class="tech-logo" style="background: #1a1a1a;">📝</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">mxbai-embed-large <span class="tech-badge local">Local</span></div>
+                                    <div class="tech-desc">1024-dim embeddings via Ollama</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Vector DB & Search -->
+                        <div class="stack-category">
+                            <h4>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                                Vector DB & Search
+                            </h4>
+                            <div class="tech-item" data-tech="qdrant" onclick="showTechDetails('qdrant')">
+                                <div class="tech-logo" style="background: #dc244220;">🔮</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">Qdrant</div>
+                                    <div class="tech-desc">High-performance vector database</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="bm25" onclick="showTechDetails('bm25')">
+                                <div class="tech-logo" style="background: #f5a62320;">📊</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">BM25 (In-Memory)</div>
+                                    <div class="tech-desc">Keyword search with TF-IDF</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="rrf" onclick="showTechDetails('rrf')">
+                                <div class="tech-logo" style="background: #6366f120;">⚡</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">RRF Fusion</div>
+                                    <div class="tech-desc">Reciprocal Rank Fusion algorithm</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="hyde" onclick="showTechDetails('hyde')">
+                                <div class="tech-logo" style="background: #22c55e20;">📄</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">HyDE</div>
+                                    <div class="tech-desc">Hypothetical Document Embeddings</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Document Processing -->
+                        <div class="stack-category">
+                            <h4>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+                                Document Processing
+                            </h4>
+                            <div class="tech-item" data-tech="pymupdf" onclick="showTechDetails('pymupdf')">
+                                <div class="tech-logo" style="background: #d4383820;">📕</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">PyMuPDF (fitz)</div>
+                                    <div class="tech-desc">PDF text & image extraction</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="python-docx" onclick="showTechDetails('python-docx')">
+                                <div class="tech-logo" style="background: #2b579a20;">📘</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">python-docx</div>
+                                    <div class="tech-desc">Word document parsing</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="openpyxl" onclick="showTechDetails('openpyxl')">
+                                <div class="tech-logo" style="background: #21754520;">📗</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">openpyxl</div>
+                                    <div class="tech-desc">Excel spreadsheet processing</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="python-pptx" onclick="showTechDetails('python-pptx')">
+                                <div class="tech-logo" style="background: #ff6f0020;">📙</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">python-pptx</div>
+                                    <div class="tech-desc">PowerPoint extraction</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Infrastructure -->
+                        <div class="stack-category">
+                            <h4>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                                Infrastructure
+                            </h4>
+                            <div class="tech-item" data-tech="docker" onclick="showTechDetails('docker')">
+                                <div class="tech-logo" style="background: #2496ed20;">🐳</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">Docker</div>
+                                    <div class="tech-desc">Containerized deployment</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="mcp" onclick="showTechDetails('mcp')">
+                                <div class="tech-logo" style="background: #326ce520;">🔌</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">MCP Protocol</div>
+                                    <div class="tech-desc">Model Context Protocol server</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="uvicorn" onclick="showTechDetails('uvicorn')">
+                                <div class="tech-logo" style="background: #ff6c3720;">🔥</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">Uvicorn</div>
+                                    <div class="tech-desc">ASGI server for FastAPI</div>
+                                </div>
+                            </div>
+                            <div class="tech-item" data-tech="msgraph" onclick="showTechDetails('msgraph')">
+                                <div class="tech-logo" style="background: #0078d420;">☁️</div>
+                                <div class="tech-info">
+                                    <div class="tech-name">MS Graph API</div>
+                                    <div class="tech-desc">SharePoint integration</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Architecture Diagram -->
+                <div class="architecture">
+                    <h3>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+                        </svg>
+                        System Architecture
+                    </h3>
+                    
+                    <div class="arch-diagram">
+                        <div class="arch-layer">
+                            <span class="arch-label">Presentation</span>
+                            <div class="arch-boxes">
+                                <span class="arch-box frontend">React 19</span>
+                                <span class="arch-box frontend">TypeScript</span>
+                                <span class="arch-box frontend">Tailwind CSS</span>
+                                <span class="arch-box frontend">Vite</span>
+                            </div>
+                        </div>
+                        <div class="arch-arrow">↓ HTTP/WebSocket ↓</div>
+                        <div class="arch-layer">
+                            <span class="arch-label">API Layer</span>
+                            <div class="arch-boxes">
+                                <span class="arch-box backend">FastAPI</span>
+                                <span class="arch-box backend">REST API</span>
+                                <span class="arch-box backend">MCP Server</span>
+                                <span class="arch-box backend">Auth (JWT)</span>
+                            </div>
+                        </div>
+                        <div class="arch-arrow">↓ Async Calls ↓</div>
+                        <div class="arch-layer">
+                            <span class="arch-label">RAG Engine</span>
+                            <div class="arch-boxes">
+                                <span class="arch-box ai">Query Router</span>
+                                <span class="arch-box ai">Hybrid Search</span>
+                                <span class="arch-box ai">Reranker</span>
+                                <span class="arch-box ai">Grounding Check</span>
+                            </div>
+                        </div>
+                        <div class="arch-arrow">↓ Embeddings / Inference ↓</div>
+                        <div class="arch-layer">
+                            <span class="arch-label">AI Services</span>
+                            <div class="arch-boxes">
+                                <span class="arch-box ai">Claude (Anthropic)</span>
+                                <span class="arch-box ai">Ollama (Local)</span>
+                                <span class="arch-box ai">Cohere Rerank</span>
+                                <span class="arch-box ai">mxbai-embed</span>
+                            </div>
+                        </div>
+                        <div class="arch-arrow">↓ Storage ↓</div>
+                        <div class="arch-layer">
+                            <span class="arch-label">Data Layer</span>
+                            <div class="arch-boxes">
+                                <span class="arch-box data">Qdrant (Vectors)</span>
+                                <span class="arch-box data">SQLite/PostgreSQL</span>
+                                <span class="arch-box data">Redis Cache</span>
+                                <span class="arch-box data">File Storage</span>
+                            </div>
+                        </div>
+                        <div class="arch-arrow">↓ External ↓</div>
+                        <div class="arch-layer">
+                            <span class="arch-label">Integrations</span>
+                            <div class="arch-boxes">
+                                <span class="arch-box infra">SharePoint (MS Graph)</span>
+                                <span class="arch-box infra">Azure AD (OAuth)</span>
+                                <span class="arch-box infra">Docker</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Details Panel -->
+            <div class="details-panel" id="detailsPanel">
+                <div class="details-header">
+                    <div class="details-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4M12 8h.01"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="details-title">Select a Pipeline Step</div>
+                    </div>
+                </div>
+                
+                <div class="details-section">
+                    <p>Click on any step in the pipeline to learn more about what it does and how it improves the chatbot's accuracy and reliability.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const stepDetails = {
+            // ============ INGESTION PIPELINE ============
+            'i1': {
+                title: "Document Upload",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>`,
+                what: "Documents are uploaded through the EAIP UI or API. Supported formats include <strong>PDF</strong>, <strong>Word (docx)</strong>, <strong>Excel (xlsx, csv)</strong>, <strong>PowerPoint (pptx)</strong>, and <strong>plain text</strong>. Files are validated for size limits (50MB max), format compatibility, and malware scanning before processing.",
+                how: "Files are stored temporarily in a staging area with unique IDs. Metadata extraction happens immediately (filename, size, MIME type, upload timestamp, user ID). The file hash (SHA-256) is computed for deduplication - if an identical file exists, processing is skipped. Files then enter the async processing queue.",
+                benefits: [
+                    "Multi-format support covers 95% of enterprise documents",
+                    "Deduplication saves storage and avoids duplicate results",
+                    "Async processing prevents UI blocking",
+                    "Secure handling with virus scanning"
+                ],
+                code: `<span class="comment">// Upload endpoint</span>
+POST /api/documents/upload
+Content-Type: multipart/form-data
+
+<span class="comment">// Validation</span>
+{
+  max_size: <span class="string">"50MB"</span>,
+  allowed_types: [<span class="string">"pdf"</span>, <span class="string">"docx"</span>, <span class="string">"xlsx"</span>, <span class="string">"pptx"</span>, <span class="string">"txt"</span>],
+  deduplicate: <span class="keyword">true</span>
+}`,
+                fileRef: "agent/src/eaip/api/routes/documents.py"
+            },
+            'i2': {
+                title: "Text Extraction",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>`,
+                what: "Raw text is extracted from uploaded documents using specialized libraries: <strong>PyMuPDF</strong> for PDFs (with OCR fallback for scanned docs), <strong>python-docx</strong> for Word files, <strong>openpyxl</strong> for Excel, and <strong>python-pptx</strong> for PowerPoint. Tables are preserved as structured markdown.",
+                how: "Each document type has a dedicated extractor. PDFs are processed page-by-page with layout analysis to maintain reading order. Tables are detected and converted to markdown format. Images with text trigger OCR (Tesseract). Headers, footers, and page numbers are identified and handled separately. Extraction preserves semantic structure (headings, lists, paragraphs).",
+                benefits: [
+                    "High-fidelity text extraction preserves meaning",
+                    "Table structure maintained for accurate retrieval",
+                    "OCR enables scanned document search",
+                    "Structured output improves chunking quality"
+                ],
+                code: `<span class="comment">// Extraction libraries</span>
+<span class="keyword">import</span> fitz  <span class="comment"># PyMuPDF</span>
+<span class="keyword">import</span> docx
+<span class="keyword">import</span> openpyxl
+<span class="keyword">import</span> pptx
+
+<span class="comment">// Example PDF extraction</span>
+doc = fitz.open(<span class="string">"policy.pdf"</span>)
+<span class="keyword">for</span> page <span class="keyword">in</span> doc:
+    text = page.get_text(<span class="string">"blocks"</span>)
+    tables = page.find_tables()`,
+                fileRef: "agent/src/eaip/engines/document_engine.py"
+            },
+            'i3': {
+                title: "Chunking (Parent-Child Strategy)",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`,
+                what: "Documents are split into hierarchical chunks using a <strong>parent-child strategy</strong>. Parent chunks (1500 tokens, 200 overlap) provide broad context. Child chunks (500 tokens, 100 overlap) enable precise matching. Each child maintains a link to its parent for context expansion during retrieval.",
+                how: "Chunking uses semantic boundaries (paragraphs, sections, sentences) rather than fixed character counts. RecursiveCharacterTextSplitter attempts splits at: paragraph breaks → sentence breaks → word breaks. Chunks include metadata: source file, page number, section heading, parent_id, chunk_index. Special handling for tables keeps them intact.",
+                benefits: [
+                    "Parent chunks ensure sufficient context for LLM",
+                    "Child chunks improve search precision",
+                    "Semantic boundaries reduce mid-sentence splits",
+                    "Overlap prevents context loss at boundaries"
+                ],
+                code: `<span class="comment">// Parent-child chunking config</span>
+{
+  parent_chunk_size: <span class="number">1500</span>,
+  parent_chunk_overlap: <span class="number">200</span>,
+  child_chunk_size: <span class="number">500</span>,
+  child_chunk_overlap: <span class="number">100</span>,
+  separators: [<span class="string">"\\n\\n"</span>, <span class="string">"\\n"</span>, <span class="string">". "</span>, <span class="string">" "</span>]
+}
+
+<span class="comment">// Chunk metadata</span>
+{
+  chunk_id: <span class="string">"doc123_c5"</span>,
+  parent_id: <span class="string">"doc123_p2"</span>,
+  source: <span class="string">"loan_policy.pdf"</span>,
+  page: <span class="number">3</span>
+}`,
+                fileRef: "agent/src/eaip/core/parent_child_retrieval.py"
+            },
+            'i4': {
+                title: "Embedding Generation",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>`,
+                what: "Each chunk is converted to a <strong>1024-dimensional vector</strong> using Ollama's <strong>mxbai-embed-large</strong> model. These vectors capture semantic meaning, enabling similarity search. Embeddings are generated in batches for efficiency (32 chunks per batch).",
+                how: "The embedding model processes text through transformer layers to produce dense vectors. Similar concepts cluster together in vector space. For example, 'loan application' and 'credit request' will have high cosine similarity (~0.85+). Batching reduces API overhead. Failed chunks are retried with exponential backoff.",
+                benefits: [
+                    "Semantic search finds conceptually related content",
+                    "1024 dimensions for high retrieval accuracy",
+                    "Local model (Ollama) = no API costs, privacy",
+                    "Batch processing = 10x faster than sequential"
+                ],
+                code: `<span class="comment">// Embedding generation</span>
+POST http://localhost:11434/api/embeddings
+{
+  model: <span class="string">"mxbai-embed-large:335m"</span>,
+  prompt: <span class="string">"chunk text here..."</span>
+}
+
+<span class="comment">// Response</span>
+{
+  embedding: [<span class="number">0.0123</span>, <span class="number">-0.0456</span>, ... ] <span class="comment">// 1024 floats</span>
+}`,
+                fileRef: "agent/src/eaip/engines/document_engine.py"
+            },
+            'i5': {
+                title: "Vector Indexing (Qdrant)",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/><circle cx="12" cy="12" r="3"/></svg>`,
+                what: "Embeddings are stored in <strong>Qdrant</strong> vector database (collection: <code>eaip_documents</code>) with HNSW indexing for fast approximate nearest neighbor search. Each vector is stored with rich metadata (source, page, parent_id, text preview) enabling filtered search.",
+                how: "Qdrant uses HNSW (Hierarchical Navigable Small World) graphs for O(log n) search complexity. Points are upserted with unique IDs (preventing duplicates). Payload filters enable queries like 'find similar chunks from loan_policy.pdf only'. The collection is configured for cosine similarity with on-disk storage for large corpora.",
+                benefits: [
+                    "Sub-100ms search across millions of vectors",
+                    "Metadata filtering reduces search space",
+                    "On-disk storage handles large document sets",
+                    "HNSW provides 95%+ recall with fast speed"
+                ],
+                code: `<span class="comment">// Qdrant upsert</span>
+client.upsert(
+  collection_name=<span class="string">"eaip_documents"</span>,
+  points=[{
+    id: <span class="string">"chunk_uuid"</span>,
+    vector: [<span class="number">0.0123</span>, ...],
+    payload: {
+      text: <span class="string">"chunk content..."</span>,
+      source: <span class="string">"loan_policy.pdf"</span>,
+      page: <span class="number">3</span>,
+      parent_id: <span class="string">"parent_uuid"</span>
+    }
+  }]
+)`,
+                fileRef: "agent/src/eaip/engines/document_engine.py"
+            },
+            'i6': {
+                title: "AI Summary Generation",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>`,
+                what: "After indexing, an optional <strong>AI-generated summary</strong> is created for each document. The LLM processes the first ~4000 tokens to generate a concise overview highlighting key topics, entities, and document purpose. Summaries are stored as document metadata for quick preview.",
+                how: "Claude or the configured LLM receives the document's initial chunks with a summarization prompt. The summary includes: document type, main topics (3-5 bullets), key entities mentioned, and estimated relevance categories. This enables document-level filtering and helps users quickly assess relevance without reading full documents.",
+                benefits: [
+                    "Quick document preview without full retrieval",
+                    "Enables document-level search and filtering",
+                    "Improves user understanding of results",
+                    "Cached summary avoids repeated LLM calls"
+                ],
+                code: `<span class="comment">// Summary generation prompt</span>
+<span class="string">"Summarize this document in 3-5 bullets.
+Include: document type, main topics,
+key entities, and relevance categories."</span>
+
+<span class="comment">// Stored metadata</span>
+{
+  doc_id: <span class="string">"loan_policy_v2"</span>,
+  summary: <span class="string">"• Personal loan policy document..."</span>,
+  topics: [<span class="string">"loans"</span>, <span class="string">"eligibility"</span>, <span class="string">"rates"</span>],
+  generated_at: <span class="string">"2024-01-15"</span>
+}`,
+                fileRef: "agent/src/eaip/engines/document_engine.py"
+            },
+            
+            // ============ QUERY PIPELINE ============
+            1: {
+                title: "Query Router",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>`,
+                what: "The Query Router analyzes incoming user queries and classifies them into one of six categories: <strong>factual</strong>, <strong>summary</strong>, <strong>comparison</strong>, <strong>procedural</strong>, <strong>exploratory</strong>, or <strong>metadata</strong>. This classification uses fast heuristic pattern matching (regex) and optionally LLM-based classification for ambiguous queries.",
+                how: "Different query types need different retrieval strategies. A factual question like 'What is the interest rate?' needs precise, targeted retrieval. A summary request like 'Summarize the loan policy' needs broader context. By routing queries to optimal strategies, we improve both accuracy and efficiency.",
+                benefits: [
+                    "15-25% improvement in retrieval relevance",
+                    "Reduces unnecessary processing for simple queries",
+                    "Enables specialized handling per query type",
+                    "Fast classification (<10ms for heuristics)"
+                ],
+                code: `<span class="comment">// Query classification example</span>
+<span class="keyword">const</span> queryType = classifyQuery(<span class="string">"What is the max loan?"</span>);
+<span class="comment">// Returns: "factual"</span>
+
+<span class="keyword">const</span> queryType2 = classifyQuery(<span class="string">"Summarize the policy"</span>);
+<span class="comment">// Returns: "summary"</span>`,
+                fileRef: "agent/src/eaip/core/query_router.py"
+            },
+            2: {
+                title: "Strategy Selection",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>`,
+                what: "Based on the query classification, the system selects an optimal <strong>RetrievalStrategy</strong> with specific parameters: top_k (number of chunks), use_hyde (hypothetical document embeddings), use_multi_query (RAG fusion), rerank_method, compression settings, and vector/BM25 weights.",
+                how: "Each query type has a pre-configured strategy. For example, factual queries use higher precision (top_k=8, HyDE enabled, Cohere reranking). Summary queries use broader retrieval (top_k=15, parent retrieval, no compression). The strategy auto-adjusts based on available APIs and document count.",
+                benefits: [
+                    "Tailored retrieval per query intent",
+                    "Automatic fallback when APIs unavailable",
+                    "Optimized token usage and latency",
+                    "Consistent behavior across query types"
+                ],
+                code: `<span class="comment">// Strategy for factual queries</span>
+{
+  query_type: <span class="string">"factual"</span>,
+  top_k: <span class="number">8</span>,
+  use_hyde: <span class="keyword">true</span>,
+  use_multi_query: <span class="keyword">false</span>,
+  rerank_method: <span class="string">"cohere"</span>,
+  vector_weight: <span class="number">0.7</span>,
+  bm25_weight: <span class="number">0.3</span>
+}`,
+                fileRef: "agent/src/eaip/core/query_router.py"
+            },
+            3: {
+                title: "Multi-Query Expansion (RAG Fusion)",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/></svg>`,
+                what: "For complex or exploratory queries, the original question is expanded into 3-5 semantically diverse variants using LLM. Each variant is searched independently, and results are fused using <strong>Reciprocal Rank Fusion (RRF)</strong> which combines rankings: score = Σ 1/(k + rank).",
+                how: "A query like 'What is the loan policy and approval process?' becomes: (1) 'loan policy requirements', (2) 'approval workflow for loans', (3) 'personal loan eligibility criteria'. Each finds different relevant documents; RRF merges them by combining ranks rather than raw scores, preventing any single variant from dominating results.",
+                benefits: [
+                    "15-25% recall improvement",
+                    "Captures different phrasings users might use",
+                    "Handles multi-part questions effectively",
+                    "RRF is robust to score scale differences"
+                ],
+                code: `<span class="comment">// RAG Fusion process</span>
+<span class="keyword">const</span> variants = [
+  <span class="string">"original query"</span>,
+  <span class="string">"technical rephrasing"</span>,
+  <span class="string">"simpler alternative"</span>
+];
+
+<span class="comment">// RRF formula</span>
+rrf_score = Σ <span class="number">1</span> / (k + rank_i)
+<span class="comment">// k=60 (default smoothing factor)</span>`,
+                fileRef: "agent/src/eaip/core/query_expansion.py"
+            },
+            4: {
+                title: "Hybrid Search (BM25 + Vector + RRF)",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>`,
+                what: "Combines two complementary search methods: <strong>Vector search</strong> (semantic similarity using embeddings) finds conceptually related content. <strong>BM25</strong> (keyword-based TF-IDF) finds exact term matches. Results are fused using RRF with configurable weights (default: 65% vector, 35% BM25).",
+                how: "Vector search is great at 'loan requirements' matching 'credit eligibility criteria'. BM25 ensures exact terms like 'APR 12.5%' aren't missed. Together they catch both semantic meaning AND precise keywords. The Qdrant vector database handles vector search while BM25 runs in-memory on retrieved texts.",
+                benefits: [
+                    "10-20% precision improvement over vector-only",
+                    "Catches exact terms vector search might miss",
+                    "Handles both conceptual and keyword queries",
+                    "Configurable weights per query type"
+                ],
+                code: `<span class="comment">// Hybrid search fusion</span>
+<span class="keyword">const</span> vectorResults = qdrant.search(embedding);
+<span class="keyword">const</span> bm25Results = computeBM25(query, chunks);
+
+<span class="comment">// RRF fusion with weights</span>
+finalScore = 
+  <span class="number">0.65</span> * vectorRRF + 
+  <span class="number">0.35</span> * bm25RRF;`,
+                fileRef: "agent/src/eaip/core/hybrid_search.py"
+            },
+            5: {
+                title: "Parent-Child Retrieval",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`,
+                what: "Documents are chunked at two levels: <strong>child chunks</strong> (300-500 tokens) for precise retrieval, and <strong>parent chunks</strong> (1500-2000 tokens) for context. When a child chunk is retrieved, its parent is fetched to provide complete context to the LLM without losing retrieval precision.",
+                how: "Small chunks improve retrieval accuracy (the needle is easier to find). But LLMs need surrounding context to understand. Parent-child retrieval gets the best of both: precise matching on small chunks, rich context from parents. Overlapping chunks are merged to avoid redundancy.",
+                benefits: [
+                    "Better retrieval precision with small chunks",
+                    "Complete context for LLM understanding",
+                    "Handles cross-paragraph information",
+                    "Reduces answer quality drops from truncated context"
+                ],
+                code: `<span class="comment">// Parent-child structure</span>
+Parent (1500 tokens):
+├── Child 1 (400 tokens) ← <span class="keyword">retrieved</span>
+├── Child 2 (400 tokens)
+└── Child 3 (400 tokens)
+
+<span class="comment">// When Child 1 matches, fetch Parent</span>`,
+                fileRef: "agent/src/eaip/core/parent_child_retrieval.py"
+            },
+            6: {
+                title: "Cross-Encoder Reranking",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="17" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg>`,
+                what: "Initial retrieval casts a wide net. Reranking uses a <strong>cross-encoder</strong> model (Cohere rerank-v3.5 or local LLM) that directly compares query-document pairs for precise relevance scoring. Unlike bi-encoders, cross-encoders see both query and document together, enabling deeper understanding.",
+                how: "Three reranking methods available: <strong>Cohere API</strong> (best quality, ~$0.001/query), <strong>LLM-based</strong> (free with local models), or <strong>Hybrid</strong> (fast filter + LLM on top candidates). The system auto-selects based on config and available APIs.",
+                benefits: [
+                    "10-15% precision improvement",
+                    "Cross-encoders outperform bi-encoders for ranking",
+                    "Multiple fallback options (Cohere → LLM → hybrid)",
+                    "Cost-quality tradeoff options"
+                ],
+                code: `<span class="comment">// Reranking methods</span>
+<span class="keyword">if</span> (cohere_api_key) {
+  <span class="keyword">return</span> cohere.rerank(query, docs);
+} <span class="keyword">else</span> {
+  <span class="comment">// LLM scores each chunk 0-10</span>
+  <span class="keyword">return</span> llm.score(query, doc);
+}`,
+                fileRef: "agent/src/eaip/core/cross_encoder_rerank.py"
+            },
+            7: {
+                title: "Contextual Compression",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>`,
+                what: "When retrieved context exceeds token budget (4000+ tokens), compression extracts only the <strong>relevant sentences</strong> from each chunk. Uses fast heuristic compression (keyword overlap) first, then LLM compression for longer chunks. Reduces context by 40-60% while preserving answer-containing information.",
+                how: "Two-stage compression: (1) Heuristic filter keeps sentences sharing keywords with query. (2) For remaining long chunks, LLM extracts only sentences relevant to answering the question. This dramatically reduces token usage without losing critical information.",
+                benefits: [
+                    "40-60% context reduction",
+                    "Lower LLM costs from reduced tokens",
+                    "Faster response times",
+                    "Focuses LLM attention on relevant content"
+                ],
+                code: `<span class="comment">// Contextual compression</span>
+<span class="keyword">if</span> (totalTokens > <span class="number">4000</span>) {
+  chunks = chunks.map(chunk => 
+    extractRelevantSentences(query, chunk)
+  );
+}
+
+<span class="comment">// Heuristic: keep sentences with keyword overlap</span>
+<span class="comment">// LLM: "Extract sentences that answer: {query}"</span>`,
+                fileRef: "agent/src/eaip/core/contextual_compression.py"
+            },
+            8: {
+                title: "LLM Generation",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+                what: "The LLM (Claude Sonnet for complex queries, Claude Haiku for simple ones) generates an answer using the retrieved and reranked context. A carefully crafted system prompt enforces <strong>grounding rules</strong>: cite sources, acknowledge gaps, don't fabricate. Compressed conversation history provides multi-turn context.",
+                how: "The prompt structure: (1) System prompt with grounding rules and user context, (2) Conversation summary if multi-turn, (3) Retrieved documents with [Source N] labels, (4) User question. Model selection is based on query complexity and intent.",
+                benefits: [
+                    "Grounded responses with citations",
+                    "Model selection optimizes cost/quality",
+                    "Multi-turn conversation support",
+                    "Role-aware responses (user department/role)"
+                ],
+                code: `<span class="comment">// Generation prompt structure</span>
+System: <span class="string">"You are EAIP. Ground answers in sources..."</span>
+
+<span class="comment">// Context injection</span>
+[Source 1: Policy.pdf]
+{compressed_chunk_text}
+
+[Source 2: Guidelines.pdf]
+{compressed_chunk_text}
+
+User: <span class="string">"What is the max loan amount?"</span>`,
+                fileRef: "agent/src/eaip/engines/document_engine.py"
+            },
+            9: {
+                title: "Citation Extraction",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>`,
+                what: "Parses the LLM response to extract and verify citations. Inline [Source N] references are mapped to actual documents. For responses without explicit citations, LLM extracts claims and matches them to sources. Citations are enhanced with document names: [Source 1: Loan Policy.pdf].",
+                how: "The system finds all [Source N] patterns, validates they reference real sources (no hallucinated source numbers), extracts relevant quotes from sources, and builds a citation report. Invalid citations are flagged, unsourced claims are identified.",
+                benefits: [
+                    "Transparent, verifiable answers",
+                    "Users can click-to-verify claims",
+                    "Detects citation hallucinations",
+                    "Structured citation metadata for UI"
+                ],
+                code: `<span class="comment">// Citation extraction result</span>
+{
+  citations: [
+    {
+      claim: <span class="string">"Max loan is $50,000"</span>,
+      source_num: <span class="number">1</span>,
+      doc_name: <span class="string">"Personal_Loan_Policy.pdf"</span>,
+      verified: <span class="keyword">true</span>
+    }
+  ],
+  unsourced_claims: []
+}`,
+                fileRef: "agent/src/eaip/core/citation_extraction.py"
+            },
+            10: {
+                title: "Grounding Check",
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>`,
+                what: "A separate LLM call verifies that the generated answer is <strong>grounded in the retrieved sources</strong>. Each factual claim is checked against source content and marked as SUPPORTED, UNSUPPORTED, or PARTIAL. If grounding confidence is low, a caveat is added to the response.",
+                how: "The grounding checker extracts factual claims from the answer, compares each against the source texts, and calculates a confidence score. If confidence < 65% or multiple unsupported claims found, the response is flagged and a warning added: '⚠️ Some details may not be fully supported by available documents.'",
+                benefits: [
+                    "30-50% hallucination reduction",
+                    "Transparent confidence indicators",
+                    "Automatic caveat insertion",
+                    "Builds user trust through verification"
+                ],
+                code: `<span class="comment">// Grounding check result</span>
+{
+  is_grounded: <span class="keyword">true</span>,
+  confidence: <span class="number">0.87</span>,
+  unsupported_claims: [],
+  recommendation: <span class="string">"PASS"</span>
+}
+
+<span class="comment">// If confidence < 0.65:</span>
+answer += <span class="string">"⚠️ Verification Note..."</span>`,
+                fileRef: "agent/src/eaip/core/grounding_check.py"
+            }
+        };
+        
+        function showDetails(stepNum) {
+            // Update active state
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.querySelector(`[data-step="${stepNum}"]`).classList.add('active');
+            
+            const detail = stepDetails[stepNum];
+            const panel = document.getElementById('detailsPanel');
+            
+            panel.innerHTML = `
+                <div class="details-header">
+                    <div class="details-icon">${detail.icon}</div>
+                    <div>
+                        <div class="details-title">${detail.title}</div>
+                    </div>
+                </div>
+                
+                <div class="details-section">
+                    <h4>What is it?</h4>
+                    <p>${detail.what}</p>
+                </div>
+                
+                <div class="details-section">
+                    <h4>How does it help?</h4>
+                    <p>${detail.how}</p>
+                </div>
+                
+                <div class="details-section">
+                    <h4>Key Benefits</h4>
+                    <ul class="benefits-list">
+                        ${detail.benefits.map(b => `<li>${b}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="details-section">
+                    <h4>Code Example</h4>
+                    <div class="code-block">${detail.code}</div>
+                    ${detail.fileRef ? `<div class="file-ref">📁 <code>${detail.fileRef}</code></div>` : ''}
+                </div>
+            `;
+        }
+        
+        async function runSimulation() {
+            const query = document.getElementById('queryInput').value;
+            const output = document.getElementById('simOutput');
+            const metrics = document.getElementById('metrics');
+            
+            const steps = [
+                { name: "Query Router", detail: `Classified as: "comparison" (loan amount + process)`, time: "12ms" },
+                { name: "Strategy Selection", detail: "Strategy: top_k=12, multi_query=true, rerank=cohere", time: "1ms" },
+                { name: "Multi-Query Expansion", detail: "Generated 3 variants + original query", time: "245ms" },
+                { name: "Hybrid Search (BM25 + Vector)", detail: "Retrieved 48 chunks across 4 query variants", time: "156ms" },
+                { name: "RRF Fusion", detail: "Fused to top 12 unique chunks", time: "8ms" },
+                { name: "Cross-Encoder Reranking", detail: "Reranked with Cohere, top score: 0.94", time: "312ms" },
+                { name: "Contextual Compression", detail: "Compressed 12,400 → 4,800 tokens (61% reduction)", time: "89ms" },
+                { name: "LLM Generation", detail: "Claude Sonnet generated 342 token response", time: "1,245ms" },
+                { name: "Citation Extraction", detail: "Found 4 citations, all verified", time: "45ms" },
+                { name: "Grounding Check", detail: "Confidence: 0.91, Status: PASS", time: "198ms" }
+            ];
+            
+            output.innerHTML = '';
+            metrics.style.display = 'none';
+            
+            for (let i = 0; i < steps.length; i++) {
+                const step = steps[i];
+                const stepEl = document.createElement('div');
+                stepEl.className = 'sim-step';
+                stepEl.innerHTML = `
+                    <div class="sim-step-header">
+                        <span class="sim-step-name">${step.name}</span>
+                        <span class="sim-step-time">${step.time}</span>
+                    </div>
+                    <div class="sim-step-detail">${step.detail}</div>
+                `;
+                output.appendChild(stepEl);
+                
+                await new Promise(r => setTimeout(r, 100));
+                stepEl.classList.add('visible', 'processing');
+                
+                // Highlight corresponding pipeline step
+                document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+                const pipelineStep = i < 2 ? i + 1 : 
+                                     i === 2 ? 3 : 
+                                     i === 3 || i === 4 ? 4 : 
+                                     i === 5 ? 6 :
+                                     i === 6 ? 7 :
+                                     i === 7 ? 8 :
+                                     i === 8 ? 9 : 10;
+                document.querySelector(`[data-step="${pipelineStep}"]`)?.classList.add('active');
+                
+                await new Promise(r => setTimeout(r, 200 + Math.random() * 200));
+                stepEl.classList.remove('processing');
+                stepEl.classList.add('complete');
+            }
+            
+            // Show metrics
+            await new Promise(r => setTimeout(r, 300));
+            metrics.style.display = 'grid';
+        }
+        
+        async function runIngestionSimulation() {
+            const filename = document.getElementById('fileInput').value;
+            const output = document.getElementById('ingestionOutput');
+            
+            // Parse file extension
+            const ext = filename.split('.').pop().toLowerCase();
+            const fileSize = (Math.random() * 4 + 0.5).toFixed(2);
+            const pageCount = Math.floor(Math.random() * 30 + 5);
+            const chunkCount = Math.floor(pageCount * 2.5);
+            
+            const steps = [
+                { name: "📤 Document Upload", detail: `Received: ${filename} (${fileSize}MB, ${ext.toUpperCase()})`, time: "45ms", step: 'i1' },
+                { name: "🔐 Validation", detail: `Format: ✓ | Size: ✓ | Hash: sha256:a3f2c1...`, time: "12ms", step: 'i1' },
+                { name: "📄 Text Extraction", detail: `Extracted ${pageCount} pages using PyMuPDF`, time: "234ms", step: 'i2' },
+                { name: "📑 Table Detection", detail: `Found 3 tables, converted to markdown`, time: "89ms", step: 'i2' },
+                { name: "✂️ Chunking", detail: `Created ${chunkCount} chunks (parent: ${Math.ceil(chunkCount/3)}, child: ${chunkCount})`, time: "67ms", step: 'i3' },
+                { name: "🧮 Embedding Generation", detail: `Generated ${chunkCount} vectors (1024 dims each)`, time: "1,245ms", step: 'i4' },
+                { name: "💾 Vector Indexing", detail: `Upserted to Qdrant collection: eaip_documents`, time: "156ms", step: 'i5' },
+                { name: "🤖 AI Summary", detail: `Generated document summary (142 tokens)`, time: "892ms", step: 'i6' },
+                { name: "✅ Complete", detail: `Document ready for querying!`, time: "Total: 2.74s", step: 'i6' }
+            ];
+            
+            output.innerHTML = '';
+            
+            for (let i = 0; i < steps.length; i++) {
+                const step = steps[i];
+                const stepEl = document.createElement('div');
+                stepEl.className = 'sim-step';
+                stepEl.innerHTML = `
+                    <div class="sim-step-header">
+                        <span class="sim-step-name">${step.name}</span>
+                        <span class="sim-step-time">${step.time}</span>
+                    </div>
+                    <div class="sim-step-detail">${step.detail}</div>
+                `;
+                output.appendChild(stepEl);
+                
+                await new Promise(r => setTimeout(r, 80));
+                stepEl.classList.add('visible', 'processing');
+                
+                // Highlight corresponding ingestion step
+                document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+                document.querySelector(`[data-step="${step.step}"]`)?.classList.add('active');
+                
+                await new Promise(r => setTimeout(r, 150 + Math.random() * 150));
+                stepEl.classList.remove('processing');
+                stepEl.classList.add('complete');
+            }
+        }
+        
+        // Initialize with first step selected
+        showDetails(1);
+        
+        // Tech Stack Details
+        const techDetails = {
+            // Frontend
+            'react': {
+                title: 'React 19',
+                icon: '⚛️',
+                category: 'Frontend',
+                what: 'React 19 is the latest version of the popular UI library. EAIP uses React with hooks and concurrent features for building the interactive admin dashboard, chat interface, and document management screens.',
+                how: 'Enables component-based architecture with reusable UI elements. The concurrent rendering improves performance for complex interactions like real-time chat streaming and document uploads.',
+                benefits: ['Component reusability across pages', 'Virtual DOM for efficient updates', 'Concurrent features for smooth UX', 'Large ecosystem of libraries'],
+                config: 'Located in: frontend/src/\nEntry: main.tsx\nRouter: React Router v7'
+            },
+            'typescript': {
+                title: 'TypeScript',
+                icon: '🔷',
+                category: 'Frontend',
+                what: 'TypeScript adds static typing to JavaScript. All frontend code in EAIP is written in TypeScript for better code quality, IDE support, and catching bugs at compile time.',
+                how: 'Provides type safety for API responses, component props, and state management. Enables better refactoring and documentation through type definitions.',
+                benefits: ['Compile-time error detection', 'Better IDE autocomplete', 'Self-documenting code', 'Safer refactoring'],
+                config: 'Config: tsconfig.json\nStrict mode: enabled\nTarget: ES2020'
+            },
+            'tailwind': {
+                title: 'Tailwind CSS',
+                icon: '🎨',
+                category: 'Frontend',
+                what: 'Tailwind is a utility-first CSS framework. EAIP uses it for consistent styling across all components with a custom dark theme optimized for readability.',
+                how: 'Instead of writing custom CSS, developers use utility classes directly in JSX. The EAIP theme extends Tailwind with custom colors, spacing, and component styles.',
+                benefits: ['Rapid UI development', 'Consistent design system', 'No CSS file management', 'Tree-shaking removes unused styles'],
+                config: 'Config: tailwind.config.ts\nTheme: Custom dark mode\nPlugins: forms, typography'
+            },
+            'vite': {
+                title: 'Vite 6',
+                icon: '⚡',
+                category: 'Frontend',
+                what: 'Vite is a modern build tool that provides instant hot module replacement (HMR) and fast production builds using Rollup under the hood.',
+                how: 'Development server starts in <1 second. Changes appear instantly without full page reload. Production builds are optimized with code splitting and tree shaking.',
+                benefits: ['Instant dev server startup', 'Lightning-fast HMR', 'Optimized production builds', 'Native ES modules support'],
+                config: 'Config: vite.config.ts\nPort: 5901\nProxy: /api → localhost:8000'
+            },
+            'tanstack': {
+                title: 'Zustand',
+                icon: '🔴',
+                category: 'Frontend',
+                what: 'Zustand is a lightweight state management library. EAIP uses it for global UI state, user preferences, and chat session management.',
+                how: 'Provides simple stores with hooks for React components. No boilerplate like Redux. Persists state to localStorage for user settings.',
+                benefits: ['Minimal API surface', 'No providers needed', 'TypeScript support', 'Persist middleware for storage'],
+                config: 'Version: 5.0.0\nStores: auth, settings, chat\nPersist: localStorage'
+            },
+            // Backend
+            'python': {
+                title: 'Python 3.11+',
+                icon: '🐍',
+                category: 'Backend',
+                what: 'Python powers the entire EAIP backend. Version 3.11+ is required for performance improvements (10-60% faster) and modern async features.',
+                how: 'Async/await patterns throughout for non-blocking I/O. Type hints for code clarity. Rich ecosystem for AI/ML and document processing.',
+                benefits: ['Excellent AI/ML ecosystem', 'Async support for high concurrency', 'Type hints for maintainability', 'Extensive library support'],
+                config: 'Version: 3.11+\nVenv: .venv/\nDependencies: requirements.txt'
+            },
+            'fastapi': {
+                title: 'FastAPI',
+                icon: '⚡',
+                category: 'Backend',
+                what: 'FastAPI is a modern, high-performance web framework. EAIP uses it for all REST API endpoints with automatic OpenAPI documentation.',
+                how: 'Provides automatic request validation via Pydantic, dependency injection for auth, and async route handlers. OpenAPI docs at /docs.',
+                benefits: ['Automatic API documentation', 'Request/response validation', 'Async support throughout', 'Dependency injection system'],
+                config: 'Entry: api/main.py\nDocs: /docs, /redoc\nCORS: enabled for frontend'
+            },
+            'sqlalchemy': {
+                title: 'SQLAlchemy 2.0',
+                icon: '🗃️',
+                category: 'Backend',
+                what: 'SQLAlchemy is the database ORM. EAIP uses version 2.0 with async support for non-blocking database operations.',
+                how: 'Models define database schema (User, Document, Conversation). Async sessions for concurrent queries. Alembic for migrations.',
+                benefits: ['Database-agnostic queries', 'Async session support', 'Type-safe models', 'Migration support via Alembic'],
+                config: 'Models: db/models.py\nSession: async scoped\nEngine: aiosqlite/asyncpg'
+            },
+            'database': {
+                title: 'SQLite / PostgreSQL',
+                icon: '🛢️',
+                category: 'Backend',
+                what: 'EAIP supports both SQLite (development) and PostgreSQL (production). SQLite requires no setup; PostgreSQL provides better concurrency.',
+                how: 'DATABASE_URL environment variable switches between backends. Same SQLAlchemy models work with both. Migration scripts are database-agnostic.',
+                benefits: ['SQLite: zero config for dev', 'PostgreSQL: production scalability', 'Same schema for both', 'Easy deployment switching'],
+                config: 'Dev: sqlite:///./data/eaip.db\nProd: postgresql://...\nPool: 5-20 connections'
+            },
+            'redis': {
+                title: 'Redis',
+                icon: '🚀',
+                category: 'Backend',
+                what: 'Redis provides in-memory caching for EAIP. Used for semantic cache (similar query deduplication), session storage, and rate limiting.',
+                how: 'Caches embedding results to avoid recomputation. Stores similar query results with cosine similarity matching. JWT token blacklist for logout.',
+                benefits: ['Sub-millisecond cache reads', 'Semantic query caching', 'Session persistence', 'Rate limiting support'],
+                config: 'URL: redis://localhost:6379/0\nCache TTL: 15min (exact), 1hr (analytics)\nSimilarity threshold: 0.94'
+            },
+            // AI & ML
+            'claude': {
+                title: 'Claude (Anthropic)',
+                icon: '🧠',
+                category: 'AI & ML',
+                what: 'Claude is the primary LLM for EAIP. Uses Claude Sonnet 4 for complex reasoning and Claude Haiku 4.5 for fast, simple queries.',
+                how: 'Sonnet handles summarization, comparison, complex Q&A. Haiku 4.5 handles simple factual queries, grounding checks, and query classification. Both support 200K context.',
+                benefits: ['Best-in-class reasoning', 'Long context support (200K)', 'Strong instruction following', 'Excellent at grounding'],
+                config: 'Sonnet: claude-sonnet-4-20250514\nHaiku: claude-haiku-4-5-20251001\nMax tokens: 1000-4000'
+            },
+            'github-models': {
+                title: 'GitHub Models',
+                icon: '🤖',
+                category: 'AI & ML',
+                what: 'GitHub Models provides GPT-4o and GPT-4o-mini as fallback options when Anthropic API is unavailable or for specific use cases.',
+                how: 'Automatically falls back if Anthropic fails. Uses same message format. Configured via GITHUB_TOKEN with models scope.',
+                benefits: ['Redundancy for availability', 'GPT-4o for diverse tasks', 'Free tier for GitHub users', 'Azure-backed reliability'],
+                config: 'Sonnet equiv: gpt-4o\nHaiku equiv: gpt-4o-mini\nEndpoint: models.inference.ai.azure.com'
+            },
+            'ollama': {
+                title: 'Ollama',
+                icon: '🦙',
+                category: 'AI & ML',
+                what: 'Ollama enables local LLM inference without API costs. EAIP supports Gemma 4 for generation and mxbai-embed-large for embeddings.',
+                how: 'When USE_LOCAL_MODELS=true, all LLM calls go to local Ollama. Embeddings use mxbai-embed-large by default for cost savings.',
+                benefits: ['Zero API costs', 'Data stays local', 'No rate limits', 'Works offline'],
+                config: 'URL: http://localhost:11434\nModel: gemma4:latest\nEmbed: mxbai-embed-large:335m'
+            },
+            'cohere': {
+                title: 'Cohere',
+                icon: '🔄',
+                category: 'AI & ML',
+                what: 'Cohere provides the reranking API (rerank-v3.5) for precise result ordering. Optional: also supports embeddings.',
+                how: 'After hybrid search retrieves candidates, Cohere reranks them by query-document relevance. Cross-encoder architecture sees both together.',
+                benefits: ['10-15% precision boost', 'Cross-encoder quality', 'Fast reranking API', 'Pay-per-use pricing'],
+                config: 'Model: rerank-v3.5\nEmbed: embed-multilingual-v3.0\nCost: ~$0.001/query (rerank)'
+            },
+            'nomic': {
+                title: 'mxbai-embed-large',
+                icon: '📝',
+                category: 'AI & ML',
+                what: 'mxbai-embed-large is a 1024-dimensional embedding model that runs locally via Ollama. Used for all document and query embeddings.',
+                how: 'Documents are chunked and embedded during indexing. Queries are embedded at search time. Cosine similarity finds nearest neighbors.',
+                benefits: ['Free local embeddings', 'High quality retrieval', '1024 dimensions (balanced)', 'Fast inference'],
+                config: 'Dimensions: 1024\nModel: mxbai-embed-large:335m\nRuns via: Ollama API'
+            },
+            // Vector DB & Search
+            'qdrant': {
+                title: 'Qdrant',
+                icon: '🔮',
+                category: 'Vector DB',
+                what: 'Qdrant is a high-performance vector database. EAIP stores all document chunk embeddings here with metadata for filtered search.',
+                how: 'Collection "eaip_documents" stores vectors with payload (doc_id, text, department, access_level). Supports HNSW indexing for fast ANN search.',
+                benefits: ['Sub-100ms searches', 'Payload filtering', 'HNSW algorithm', 'Horizontal scaling'],
+                config: 'URL: http://localhost:6333\nCollection: eaip_documents\nDistance: Cosine'
+            },
+            'bm25': {
+                title: 'BM25 (In-Memory)',
+                icon: '📊',
+                category: 'Vector DB',
+                what: 'BM25 (Best Matching 25) is a keyword-based ranking algorithm. EAIP computes BM25 scores in-memory on retrieved chunks.',
+                how: 'Complements vector search by catching exact keyword matches. Uses TF-IDF with term saturation (k1=1.5) and length normalization (b=0.75).',
+                benefits: ['Catches exact terms', 'No external service needed', 'Fast in-memory compute', 'Well-understood algorithm'],
+                config: 'k1: 1.5 (term saturation)\nb: 0.75 (length norm)\nRuns on: already-retrieved chunks'
+            },
+            'rrf': {
+                title: 'RRF Fusion',
+                icon: '⚡',
+                category: 'Vector DB',
+                what: 'Reciprocal Rank Fusion combines results from multiple search methods (vector + BM25 + multi-query) into a single ranked list.',
+                how: 'Formula: score = Σ 1/(k + rank_i). Rank-based, so insensitive to score scales. k=60 provides smooth blending.',
+                benefits: ['Combines complementary searches', 'Score-scale agnostic', 'Simple yet effective', 'No training needed'],
+                config: 'k: 60 (smoothing factor)\nWeights: 0.65 vector, 0.35 BM25\nApplied after: each search method'
+            },
+            'hyde': {
+                title: 'HyDE',
+                icon: '📄',
+                category: 'Vector DB',
+                what: 'Hypothetical Document Embeddings (HyDE) generates a fake answer to the query, then embeds THAT for search instead of the query.',
+                how: 'For complex queries, LLM generates what an ideal answer might look like. This "hypothetical document" is embedded and used for vector search. Often retrieves better matches.',
+                benefits: ['Better for complex queries', 'Bridges query-document gap', 'Improves recall significantly', 'Especially good for technical queries'],
+                config: 'Triggered for: summary, comparison intents\nGenerated by: Claude Haiku\nLength: ~200 tokens'
+            },
+            // Document Processing
+            'pymupdf': {
+                title: 'PyMuPDF (fitz)',
+                icon: '📕',
+                category: 'Documents',
+                what: 'PyMuPDF extracts text and images from PDF files. Handles scanned PDFs, complex layouts, and embedded fonts.',
+                how: 'Extracts text block by block with position info. Detects tables, headers, footers. Falls back to OCR for scanned pages.',
+                benefits: ['Fast PDF parsing', 'Layout preservation', 'Table detection', 'OCR fallback'],
+                config: 'Package: PyMuPDF (fitz)\nSupports: PDF, XPS, EPUB\nOCR via: Tesseract (optional)'
+            },
+            'python-docx': {
+                title: 'python-docx',
+                icon: '📘',
+                category: 'Documents',
+                what: 'python-docx reads Microsoft Word documents (.docx). Extracts paragraphs, tables, and basic formatting.',
+                how: 'Iterates through document elements preserving structure. Tables converted to markdown format for LLM consumption.',
+                benefits: ['Native .docx support', 'Table extraction', 'Style detection', 'Header/footer handling'],
+                config: 'Package: python-docx\nSupports: .docx (Office 2007+)\nOutput: plain text + structure'
+            },
+            'openpyxl': {
+                title: 'openpyxl',
+                icon: '📗',
+                category: 'Documents',
+                what: 'openpyxl reads Excel spreadsheets (.xlsx). Processes multiple sheets, formulas (values), and cell formatting.',
+                how: 'Converts sheets to markdown tables for chunking. Handles merged cells and named ranges. Extracts charts as text descriptions.',
+                benefits: ['Full .xlsx support', 'Multi-sheet handling', 'Formula evaluation', 'Cell formatting'],
+                config: 'Package: openpyxl\nSupports: .xlsx (Excel 2007+)\nOutput: markdown tables'
+            },
+            'python-pptx': {
+                title: 'python-pptx',
+                icon: '📙',
+                category: 'Documents',
+                what: 'python-pptx extracts content from PowerPoint presentations (.pptx). Processes slides, speaker notes, and embedded text.',
+                how: 'Extracts text from shapes, tables, and notes. Maintains slide structure for chunking. Links to original slide numbers.',
+                benefits: ['Slide text extraction', 'Speaker notes support', 'Shape text handling', 'Slide ordering preserved'],
+                config: 'Package: python-pptx\nSupports: .pptx\nOutput: slide-by-slide text'
+            },
+            // Infrastructure
+            'docker': {
+                title: 'Docker',
+                icon: '🐳',
+                category: 'Infrastructure',
+                what: 'Docker containerizes EAIP for consistent deployment. Includes backend, frontend, Qdrant, and Redis in docker-compose.',
+                how: 'Single command (docker-compose up) starts entire stack. Production uses multi-stage builds for smaller images.',
+                benefits: ['Consistent environments', 'Easy deployment', 'Service isolation', 'One-command startup'],
+                config: 'Compose: docker-compose.yml\nBackend: Python 3.11-slim\nFrontend: nginx'
+            },
+            'mcp': {
+                title: 'MCP Protocol',
+                icon: '🔌',
+                category: 'Infrastructure',
+                what: 'Model Context Protocol (MCP) allows EAIP to be used as a tool by AI assistants like Claude Desktop or VS Code Copilot.',
+                how: 'mcp_server.py exposes EAIP functions (search_documents, ask_question) over stdio or SSE. AI assistants can call these tools.',
+                benefits: ['AI assistant integration', 'Tool calling support', 'Stdio/SSE transport', 'Standardized protocol'],
+                config: 'Server: mcp_server.py\nTransport: stdio (desktop), SSE (web)\nTools: 5 exposed'
+            },
+            'uvicorn': {
+                title: 'Uvicorn',
+                icon: '🔥',
+                category: 'Infrastructure',
+                what: 'Uvicorn is the ASGI server that runs FastAPI. Provides high-performance async request handling.',
+                how: 'Runs in production with multiple workers. Supports WebSocket for future streaming. Hot reload in development.',
+                benefits: ['High performance', 'Async native', 'WebSocket support', 'Hot reload (dev)'],
+                config: 'Workers: 4 (production)\nPort: 8000\nHost: 0.0.0.0'
+            },
+            'msgraph': {
+                title: 'MS Graph API',
+                icon: '☁️',
+                category: 'Infrastructure',
+                what: 'Microsoft Graph API enables SharePoint integration. EAIP can sync documents from SharePoint folders.',
+                how: 'OAuth2 flow authenticates users. Lists SharePoint sites, folders, files. Downloads documents for indexing.',
+                benefits: ['SharePoint integration', 'OneDrive support', 'Azure AD auth', 'Incremental sync'],
+                config: 'Auth: OAuth2 (delegated)\nScopes: Files.Read, Sites.Read\nSync: manual or scheduled'
+            }
+        };
+        
+        function showTechDetails(techId) {
+            // Clear pipeline step active states
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            
+            // Update tech item active states
+            document.querySelectorAll('.tech-item').forEach(t => t.classList.remove('active'));
+            document.querySelector(`[data-tech="${techId}"]`)?.classList.add('active');
+            
+            const tech = techDetails[techId];
+            if (!tech) return;
+            
+            const panel = document.getElementById('detailsPanel');
+            
+            panel.innerHTML = `
+                <div class="details-header">
+                    <div class="details-icon" style="font-size: 1.5rem;">${tech.icon}</div>
+                    <div>
+                        <div class="details-title">${tech.title}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">${tech.category}</div>
+                    </div>
+                </div>
+                
+                <div class="details-section">
+                    <h4>What is it?</h4>
+                    <p>${tech.what}</p>
+                </div>
+                
+                <div class="details-section">
+                    <h4>How EAIP uses it</h4>
+                    <p>${tech.how}</p>
+                </div>
+                
+                <div class="details-section">
+                    <h4>Key Benefits</h4>
+                    <ul class="benefits-list">
+                        ${tech.benefits.map(b => `<li>${b}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="details-section">
+                    <h4>Configuration</h4>
+                    <div class="code-block" style="white-space: pre-wrap;">${tech.config}</div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

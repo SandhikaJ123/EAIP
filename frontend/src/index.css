@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 12px;
+  }
+
+  :root {
+    /* Light mode surfaces */
+    --background: 220 20% 98%;
+    --foreground: 220 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    /* Brand accent */
+    --primary: 27 90% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 14% 46%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 87%;
+    --radius: 0.5rem;
+
+    /* Semantic colors */
+    --success: 142 71% 45%;
+    --danger: 0 84% 60%;
+    --warning: 38 92% 50%;
+    --info: 217 91% 60%;
+
+    /* Chart tokens */
+    --chart-grid: 220 14% 90%;
+    --chart-text: 220 14% 46%;
+    --chart-axis: 220 14% 80%;
+    --chart-compare-a: #3b82f6;
+    --chart-compare-b: #f59e0b;
+  }
+
+  .dark {
+    /* Dark mode: 4-level surface system */
+    --background: 220 20% 5%;       /* bg-base */
+    --foreground: 220 10% 92%;
+    --card: 220 20% 8%;             /* surface-1 */
+    --card-foreground: 220 10% 92%;
+
+    --primary: 27 90% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --muted: 220 20% 13%;           /* surface-2 */
+    --muted-foreground: 220 10% 55%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 18%;          /* surface-3 */
+
+    /* Semantic colors */
+    --success: 142 71% 45%;
+    --danger: 0 62% 50%;
+    --warning: 38 92% 50%;
+    --info: 217 91% 60%;
+
+    /* Chart tokens */
+    --chart-grid: 220 20% 12%;
+    --chart-text: 220 10% 42%;
+    --chart-axis: 220 20% 22%;
+    --chart-compare-a: #60a5fa;
+    --chart-compare-b: #fbbf24;
+  }
+
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+
+  /* Prose table enhancements */
+  .prose table { border-collapse: collapse; width: 100%; }
+  .prose th, .prose td { border: 1px solid hsl(var(--border)); }
+  .prose tbody tr:nth-child(even) { background: hsl(var(--muted) / 0.3); }
+
+  /* Smooth scrollbar for webkit */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+}
+
+/* EAIP Response Content - HTML Formatting Styles */
+.eaip-response-content {
+  /* Base text styling */
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* Headers */
+.eaip-response-content h1,
+.eaip-response-content h2,
+.eaip-response-content h3,
+.eaip-response-content h4,
+.eaip-response-content h5,
+.eaip-response-content h6 {
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: hsl(var(--foreground));
+}
+
+.eaip-response-content h1 { font-size: 1.5rem; }
+.eaip-response-content h2 { font-size: 1.25rem; }
+.eaip-response-content h3 { font-size: 1.125rem; }
+.eaip-response-content h4 { font-size: 1rem; }
+
+/* Tables */
+.eaip-response-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.eaip-response-content thead {
+  background: hsl(var(--muted));
+}
+
+.eaip-response-content th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+.eaip-response-content td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid hsl(var(--border));
+  vertical-align: top;
+}
+
+.eaip-response-content tbody tr:nth-child(even) {
+  background: hsl(var(--muted) / 0.3);
+}
+
+.eaip-response-content tbody tr:hover {
+  background: hsl(var(--muted) / 0.5);
+}
+
+.eaip-response-content tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Lists */
+.eaip-response-content ul,
+.eaip-response-content ol {
+  margin: 0.75rem 0;
+  padding-left: 1.5rem;
+}
+
+.eaip-response-content ul {
+  list-style-type: disc;
+}
+
+.eaip-response-content ol {
+  list-style-type: decimal;
+}
+
+.eaip-response-content li {
+  margin-bottom: 0.375rem;
+  line-height: 1.5;
+}
+
+.eaip-response-content li::marker {
+  color: hsl(var(--primary));
+}
+
+/* Nested lists */
+.eaip-response-content ul ul,
+.eaip-response-content ol ol,
+.eaip-response-content ul ol,
+.eaip-response-content ol ul {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Paragraphs */
+.eaip-response-content p {
+  margin: 0.5rem 0;
+}
+
+/* Strong/Bold */
+.eaip-response-content strong,
+.eaip-response-content b {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+/* Emphasis/Italic */
+.eaip-response-content em,
+.eaip-response-content i {
+  font-style: italic;
+}
+
+/* Code */
+.eaip-response-content code {
+  background: hsl(var(--muted));
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.875em;
+}
+
+.eaip-response-content pre {
+  background: hsl(var(--muted));
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.eaip-response-content pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Horizontal Rule */
+.eaip-response-content hr {
+  border: none;
+  border-top: 1px solid hsl(var(--border));
+  margin: 1rem 0;
+}
+
+/* Links (if any) */
+.eaip-response-content a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+}
+
+.eaip-response-content a:hover {
+  opacity: 0.8;
+}
+
+/* Blockquotes */
+.eaip-response-content blockquote {
+  border-left: 4px solid hsl(var(--primary) / 0.5);
+  padding-left: 1rem;
+  margin: 0.75rem 0;
+  color: hsl(var(--muted-foreground));
+  font-style: italic;
+  background: hsl(var(--muted) / 0.3);
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.375rem 0.375rem 0;
+}
+
+/* Note/Warning boxes */
+.eaip-response-content blockquote strong {
+  color: hsl(var(--foreground));
+  font-style: normal;
+}
+
+/* First element - remove top margin */
+.eaip-response-content > *:first-child {
+  margin-top: 0;
+}
+
+/* Last element - remove bottom margin */
+.eaip-response-content > *:last-child {
+  margin-bottom: 0;
+}

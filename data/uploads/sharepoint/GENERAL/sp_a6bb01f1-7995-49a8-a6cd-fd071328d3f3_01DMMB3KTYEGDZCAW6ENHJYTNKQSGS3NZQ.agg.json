@@ -1,0 +1,456 @@
+{
+  "Pivot": {
+    "row_count": 18,
+    "columns": {
+      "Unnamed: 0": {
+        "type": "text",
+        "unique_count": 14,
+        "top_values": {
+          "Row Labels": 1,
+          "2026": 1,
+          "Data Patch Shared": 1,
+          "Duplicate": 1,
+          "Fix Released To Prod": 1,
+          "Fix Released To UAT": 1,
+          "Not An Issue": 1,
+          "Other System Issue": 1,
+          "Pending Clarification": 1,
+          "Under Monitoring": 1
+        }
+      },
+      "Unnamed: 1": {
+        "type": "text",
+        "unique_count": 13,
+        "top_values": {
+          "223": 2,
+          "Count of Issue key": 1,
+          "19": 1,
+          "44": 1,
+          "45": 1,
+          "24": 1,
+          "49": 1,
+          "8": 1,
+          "9": 1,
+          "16": 1
+        }
+      },
+      "Unnamed: 2": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      },
+      "Unnamed: 3": {
+        "type": "text",
+        "unique_count": 8,
+        "top_values": {
+          "Row Labels": 1,
+          "2026": 1,
+          "Jan": 1,
+          "Feb": 1,
+          "Mar": 1,
+          "Apr": 1,
+          "May": 1,
+          "Grand Total": 1
+        }
+      },
+      "Unnamed: 4": {
+        "type": "text",
+        "unique_count": 7,
+        "top_values": {
+          "223": 2,
+          "Count of Issue key": 1,
+          "60": 1,
+          "49": 1,
+          "34": 1,
+          "38": 1,
+          "42": 1
+        }
+      },
+      "Unnamed: 5": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      },
+      "Unnamed: 6": {
+        "type": "text",
+        "unique_count": 14,
+        "top_values": {
+          "Count of Issue key": 1,
+          "Row Labels": 1,
+          "Data Patch Shared": 1,
+          "Duplicate": 1,
+          "Fix Released To Prod": 1,
+          "Fix Released To UAT": 1,
+          "Not An Issue": 1,
+          "Other System Issue": 1,
+          "Pending Clarification": 1,
+          "Under Monitoring": 1
+        }
+      },
+      "Unnamed: 7": {
+        "type": "text",
+        "unique_count": 10,
+        "top_values": {
+          "1": 2,
+          "Column Labels": 1,
+          "2026": 1,
+          "Jan": 1,
+          "4": 1,
+          "16": 1,
+          "19": 1,
+          "12": 1,
+          "7": 1,
+          "60": 1
+        }
+      },
+      "Unnamed: 8": {
+        "type": "text",
+        "unique_count": 8,
+        "top_values": {
+          "4": 2,
+          "Feb": 1,
+          "12": 1,
+          "14": 1,
+          "3": 1,
+          "10": 1,
+          "2": 1,
+          "49": 1
+        }
+      },
+      "Unnamed: 9": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "2": 2,
+          "Mar": 1,
+          "7": 1,
+          "4": 1,
+          "5": 1,
+          "3": 1,
+          "10": 1,
+          "1": 1,
+          "34": 1
+        }
+      },
+      "Unnamed: 10": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "2": 3,
+          "3": 2,
+          "1": 2,
+          "Apr": 1,
+          "4": 1,
+          "5": 1,
+          "8": 1,
+          "7": 1,
+          "38": 1
+        }
+      },
+      "Unnamed: 11": {
+        "type": "text",
+        "unique_count": 8,
+        "top_values": {
+          "9": 2,
+          "4": 2,
+          "May": 1,
+          "2": 1,
+          "10": 1,
+          "1": 1,
+          "3": 1,
+          "42": 1
+        }
+      },
+      "Unnamed: 12": {
+        "type": "text",
+        "unique_count": 13,
+        "top_values": {
+          "2026 Total": 1,
+          "19": 1,
+          "44": 1,
+          "45": 1,
+          "24": 1,
+          "49": 1,
+          "8": 1,
+          "9": 1,
+          "16": 1,
+          "3": 1
+        }
+      },
+      "Unnamed: 13": {
+        "type": "text",
+        "unique_count": 13,
+        "top_values": {
+          "Grand Total": 1,
+          "19": 1,
+          "44": 1,
+          "45": 1,
+          "24": 1,
+          "49": 1,
+          "8": 1,
+          "9": 1,
+          "16": 1,
+          "3": 1
+        }
+      },
+      "Unnamed: 14": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      },
+      "Unnamed: 15": {
+        "type": "text",
+        "unique_count": 8,
+        "top_values": {
+          "Weekly Defects": 1,
+          "Created": 1,
+          "Count of Issue key": 1,
+          "Row Labels": 1,
+          "Duplicate": 1,
+          "Not An Issue": 1,
+          "(blank)": 1,
+          "Grand Total": 1
+        }
+      },
+      "Unnamed: 16": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "2": 2,
+          "(Multiple Items)": 1,
+          "Column Labels": 1,
+          "New": 1
+        }
+      },
+      "Unnamed: 17": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "Resolved": 1,
+          "1": 1,
+          "3": 1,
+          "4": 1
+        }
+      },
+      "Unnamed: 18": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "Grand Total": 1,
+          "1": 1,
+          "3": 1,
+          "2": 1,
+          "6": 1
+        }
+      },
+      "Unnamed: 19": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      },
+      "Unnamed: 20": {
+        "type": "text",
+        "unique_count": 15,
+        "top_values": {
+          "Fix Released To UAT": 2,
+          "(blank)": 2,
+          "Open Defects": 1,
+          "Assignee": 1,
+          "Status": 1,
+          "Row Labels": 1,
+          "2025": 1,
+          "Data Patch Shared": 1,
+          "Issue Not Simulated in UAT": 1,
+          "Under Monitoring": 1
+        }
+      },
+      "Unnamed: 21": {
+        "type": "text",
+        "unique_count": 10,
+        "top_values": {
+          "1": 5,
+          "(Multiple Items)": 2,
+          "4": 2,
+          "Count of Issue key": 1,
+          "30": 1,
+          "12": 1,
+          "3": 1,
+          "8": 1,
+          "2": 1,
+          "34": 1
+        }
+      },
+      "Unnamed: 22": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      },
+      "Unnamed: 23": {
+        "type": "text",
+        "unique_count": 15,
+        "top_values": {
+          "Apr": 2,
+          "May": 2,
+          "Open Defects": 1,
+          "Assignee": 1,
+          "Status": 1,
+          "Row Labels": 1,
+          "2025": 1,
+          "Jan": 1,
+          "Feb": 1,
+          "Jun": 1
+        }
+      },
+      "Unnamed: 24": {
+        "type": "text",
+        "unique_count": 10,
+        "top_values": {
+          "4": 3,
+          "2": 3,
+          "(Multiple Items)": 2,
+          "3": 2,
+          "Count of Issue key": 1,
+          "30": 1,
+          "5": 1,
+          "8": 1,
+          "1": 1,
+          "34": 1
+        }
+      }
+    }
+  },
+  "All Defects": {
+    "row_count": 1189,
+    "columns": {
+      "Issue key": {
+        "type": "text",
+        "unique_count": 1189,
+        "top_values": {
+          "ADCB-1464": 1,
+          "ADCB-1463": 1,
+          "ADCB-1462": 1,
+          "ADCB-1461": 1,
+          "ADCB-1460": 1,
+          "ADCB-1459": 1,
+          "ADCB-1458": 1,
+          "ADCB-1457": 1,
+          "ADCB-1456": 1,
+          "ADCB-1455": 1
+        }
+      },
+      "Summary": {
+        "type": "text",
+        "unique_count": 1101,
+        "top_values": {
+          "LP02512": 3,
+          "LP02684": 2,
+          "LP02642": 2,
+          "Unable to approve subject case as error message appears \ufffdCustomer Creation Failed : AddCustCreation-101059-Duplicate Record Exists\ufffd.": 2,
+          "LP02104": 2,
+          "LP01979": 2,
+          "LP01976": 2,
+          "LPO amendment - Uable to copy create the applicaiotn": 2,
+          "LP01833": 2,
+          "LP01649": 2
+        }
+      },
+      "Issue Description": {
+        "type": "text",
+        "unique_count": 782,
+        "top_values": {
+          "Application is cleared by FSK however, it did not move out of Compliance queue": 13,
+          "Unable to delink customer profile getting error: Something went wrong. Please try again later!": 12,
+          "Unbale to proceed \" Error message\" Compliance screening service failed : Inq CustomerScan-100927- Failure ": 12,
+          "Application is duplicated in user\ufffds inbox. Hence unable to process": 11,
+          "System is not capturing Limit sign off level its blank in credit eligibility due to this not able to approve": 10,
+          "User is unable to process the application error duplicate emirates id however eid belongs to same CM and Same Profile": 9,
+          "Pre screening tab is not getting updated  in secondary application": 9,
+          "User is unable to fetch score error Income Details not updated, Kindly update to initiate Fetch A Score, however Income details is visited.": 8,
+          "User is unable to fetch score for secondary application error Income Details not updated, Kindly update to initiate Fetch A Score, however Income details is visited.": 8,
+          "Credit card limit within level D. However, not able to approve": 8
+        }
+      },
+      "Product": {
+        "type": "text",
+        "unique_count": 26,
+        "top_values": {
+          "CC": 358,
+          "AL": 200,
+          "PIL": 179,
+          "ML": 50,
+          "Profile": 29,
+          "PL": 15,
+          "Auto Loan": 10,
+          "OD": 7,
+          "All": 6,
+          "profile": 6
+        }
+      },
+      "Resolution  Remarks": {
+        "type": "text",
+        "unique_count": 965,
+        "top_values": {
+          "Shared Data Patch. FSK issue falls on DR activity.": 12,
+          "Static data wrong Configuration data issue, leads to exception. Corrected the data issue. Pls ask user to proceed.  Not an issue.": 12,
+          "Fix moved to prod": 11,
+          "As discussed with user workaround done, case processed. same scenario as [https://lendperfect-adcb.atlassian.net/browse/ADCB-1054|https://lendperfect-adcb.atlassian.net/browse/ADCB-1054|smart-link]": 8,
+          "Application processed. No issues found.": 7,
+          "Issue due to the  duplicate perapplicant entries created when saving the decision de screen. Trying to simulate the issue.\n\nAnalysing the possibilities of duplicate perapplicant entries in source code. It is occurring in production for a particular user HIMA, causing fetch score issue.\n\nRequested to initiate call while simulating in production.\n\nShared Data patch": 4,
+          "Two local profiles created. Permanent workaround fix in UAT. pls execute data patch, else create new application.\n": 3,
+          "Tried to simulate the issue. Issue not simulated. We will monitor the issue. Data patch shared.": 3,
+          "As discussed with user workaround done, case processed.  Same scenario as [https://lendperfect-adcb.atlassian.net/browse/ADCB-1052|https://lendperfect-adcb.atlassian.net/browse/ADCB-1052|smart-link]": 3,
+          "26/08/2025 - Duplicate [https://lendperfect-adcb.atlassian.net/browse/ADCB-912|https://lendperfect-adcb.atlassian.net/browse/ADCB-912|smart-link] Fix released to production - Multi-browser Restriction\n\nDuplicate inbox entries. Data patch shared.": 3
+        }
+      },
+      "Defect Priority": {
+        "type": "text",
+        "unique_count": 7,
+        "top_values": {
+          "Critical": 566,
+          "Medium": 370,
+          "High": 22,
+          "CC": 8,
+          "AL": 8,
+          "Low": 3,
+          "medium": 1
+        }
+      },
+      "Created": {
+        "type": "date",
+        "min_date": "2025-01-20",
+        "max_date": "2026-05-31"
+      },
+      "Resolution Date": {
+        "type": "date",
+        "min_date": "2025-01-21",
+        "max_date": "2026-05-25"
+      },
+      "Incident No": {
+        "type": "text",
+        "unique_count": 877,
+        "top_values": {
+          "REQ000004052543\ufffd": 9,
+          "REQ000004004411": 9,
+          "REQ000004004358": 8,
+          "INC0207199": 3,
+          "INC0047462": 3,
+          "REQ000004069862": 3,
+          "INC0348413": 2,
+          "INC0276949": 2,
+          "INC0258687": 2,
+          "INC0108938": 2
+        }
+      }
+    }
+  }
+}

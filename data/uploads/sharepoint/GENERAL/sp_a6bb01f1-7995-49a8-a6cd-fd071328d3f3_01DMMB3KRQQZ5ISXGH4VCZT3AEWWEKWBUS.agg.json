@@ -1,0 +1,109 @@
+{
+  "WORKING DOCUMENT": {
+    "row_count": 18,
+    "columns": {
+      "Unnamed: 0": {
+        "type": "text",
+        "unique_count": 13,
+        "top_values": {
+          "BCM Requirements for Critical External Suppliers": 1,
+          "S/N": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1
+        }
+      },
+      "Unnamed: 1": {
+        "type": "text",
+        "unique_count": 12,
+        "top_values": {
+          "BCM Minimum Standards ": 1,
+          "Business Continuity Management Policy": 1,
+          "Business Continuity Management Governance": 1,
+          "Business Impact\nAnalysis\n": 1,
+          "Supplier\u2019s Risk\nAssessment\n": 1,
+          "Business Continuity Plan (BCP)": 1,
+          "Supplier Business Continuity Plan invocation process": 1,
+          "Business Continuity Plan test": 1,
+          "Supplier IT Disaster Recovery Plan (IT DRP)": 1,
+          "Supplier IT Disaster Recovery Plan (IT DRP) test": 1
+        }
+      },
+      "Unnamed: 2": {
+        "type": "text",
+        "unique_count": 17,
+        "top_values": {
+          "BCM Minimum Standards Assessment ": 1,
+          "As a Supplier, Are you having a documented Business Continuity Management policy in place, which is reviewed on a periodic basis, but at least annually?\n": 1,
+          "As a Supplier, Have you Supplier assigned an accountable person for Business Continuity Management who will assign roles and responsibilities to the management team for the service and review these at least annually.": 1,
+          "As a Supplier, Are you conducting (at least annually) a business impact analysis (BIA) to determine time critical processes?.\n \n\n": 1,
+          " Are the BIA reviewed and approved by the accountable person responsible for business continuity management and by the executive responsible for the services?": 1,
+          "As a Supplier, Are you performing (at least annually) a risk assessment to identify the risks that could cause a business interruption and ensure that appropriate controls are implemented to manage and control such risks?": 1,
+          "As a Supplier, Are you having a documented Business Continuity Plan to meet the Recovery Time Objective (RTO) specified by the Bank for the provided services?. ": 1,
+          "As a Supplier, Are you reviewing the formal Business Continuity Plan invocation process on an annual basis to ensure that the initial responses to an incident are appropriate?": 1,
+          "As a Supplier, Are you testing the Business Continuity Plan in accordance with the services tier or soon after major changes / enhancements / remediation have been implemented that affect the Services?\n": 1,
+          "As a Supplier, Are you ensuring that identified gaps are addressed with a remediation plan (action, ownership, delivery date) and shared and agreed with the Bank?": 1
+        }
+      },
+      "Unnamed: 3": {
+        "type": "text",
+        "unique_count": 2,
+        "top_values": {
+          "YES": 16,
+          "(Yes/No)": 1
+        }
+      },
+      "Unnamed: 4": {
+        "type": "text",
+        "unique_count": 1,
+        "top_values": {
+          "Comment if \"No\"": 1
+        }
+      },
+      "Unnamed: 5": {
+        "type": "text",
+        "unique_count": 17,
+        "top_values": {
+          "Attach evidence if \"Yes\"": 1,
+          "SysArc maintains a documented BCM Policy, owned by executive management and reviewed at least annually. Ref: Technical Proposal 7.1.1\u20137.1.3 (BCM Overview, Objectives, Strategy). Attached: SysArc BCM Policy (latest approved version).": 1,
+          "Sec. 7.1.8-7.1.9: Incident Response Team and a four-level Escalation Matrix - Level 3 (Project Mgmt & Senior Technical Leadership, executive escalation) and Level 4 Steering Committee (major crisis management, business continuity decisions, strategic communication).": 1,
+          "Sec. 7.1.4-7.1.5: list of critical business functions and a BIA table classifying functions by criticality and maximum acceptable downtime (e.g. Loan Application Capture, Credit Processing, Workflow, API Integrations = Critical). Business priorities established jointly with CRDB during implementation.": 1,
+          "The BIA is reviewed and approved by the accountable BCM owner and the executive responsible for service delivery. Ref: \u00a77.1.5 & 7.1.9. ": 1,
+          "Sec. 7.1.6-7.1.7: risk scenarios across Infrastructure, Technology, Cyber Security, Operational and External categories, mapped to preventive controls (HA architecture, redundancy, automated/encrypted backups, RBAC, MFA, encryption at rest/in transit, continuous monitoring).": 1,
+          "Sec. 7.1.3, 7.1.5, 7.1.12: layered continuity strategy, BIA downtime tiers, and defined contingency procedures for major disruption scenarios. Recovery targets to be set jointly with CRDB.": 1,
+          "Sec. 7.1.8: documented Incident Response Framework - detection, logging, severity assessment, IRT activation, containment, root-cause analysis, recovery, validation, business resumption and post-incident review.": 1,
+          "Sec. 7.1.8, 7.1.10-7.1.11: post-incident review, recovery validation and periodic restore testing.": 1,
+          "Sec. 7.1.8 (post-incident review) and Sec. 7.1.13 (communication to CRDB Project Manager / Business Owners / Executive Management).": 1
+        }
+      }
+    }
+  },
+  "REQUIREMENT MATRIX": {
+    "row_count": 3,
+    "columns": {
+      "VENDOR SCORE REQUIREMENT MATRIX": {
+        "type": "text",
+        "unique_count": 3,
+        "top_values": {
+          "Score Requirements": 1,
+          "Vendor Meeting  BCM Requirement": 1,
+          "Vendor Not meeting BCM Requirement": 1
+        }
+      },
+      "Unnamed: 1": {
+        "type": "text",
+        "unique_count": 3,
+        "top_values": {
+          "SCORE": 1,
+          "11 YES ": 1,
+          "<11 YES": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "revenue": {
+    "columns": ["total_amount", "sale_value", "invoice_total", "amount", "value", "total"],
+    "description": "Total monetary value of sales or transactions",
+    "synonyms": ["sales", "income", "earnings", "proceeds", "turnover"]
+  },
+  "customer": {
+    "columns": ["customer_id", "cust_id", "client_id", "customer_name", "client_name"],
+    "description": "Customer or client identifier and name",
+    "synonyms": ["client", "buyer", "account", "patron"]
+  },
+  "date": {
+    "columns": ["date", "transaction_date", "order_date", "created_at", "created_date", "entry_date"],
+    "description": "Date or timestamp of an event",
+    "synonyms": ["time", "when", "timestamp", "period"]
+  },
+  "product": {
+    "columns": ["product_id", "product_name", "item_id", "item_name", "sku"],
+    "description": "Product or item identifier",
+    "synonyms": ["item", "goods", "merchandise", "sku"]
+  },
+  "quantity": {
+    "columns": ["quantity", "qty", "count", "units", "amount"],
+    "description": "Number of items or units",
+    "synonyms": ["count", "units", "volume", "number"]
+  },
+  "price": {
+    "columns": ["price", "unit_price", "cost", "rate", "amount"],
+    "description": "Price per unit",
+    "synonyms": ["cost", "rate", "fee", "charge"]
+  },
+  "status": {
+    "columns": ["status", "state", "condition", "status_code"],
+    "description": "Current state or condition",
+    "synonyms": ["state", "condition", "situation"]
+  },
+  "category": {
+    "columns": ["category", "category_id", "category_name", "type", "class"],
+    "description": "Classification or grouping",
+    "synonyms": ["type", "class", "group", "segment"]
+  },
+  "region": {
+    "columns": ["region", "area", "territory", "zone", "location"],
+    "description": "Geographic region or area",
+    "synonyms": ["area", "territory", "zone", "district"]
+  },
+  "department": {
+    "columns": ["department", "dept", "department_id", "dept_id", "division"],
+    "description": "Organizational department or division",
+    "synonyms": ["division", "unit", "section", "team"]
+  },
+  "employee": {
+    "columns": ["employee_id", "emp_id", "staff_id", "employee_name", "staff_name"],
+    "description": "Employee or staff identifier",
+    "synonyms": ["staff", "worker", "associate", "team member"]
+  },
+  "balance": {
+    "columns": ["balance", "outstanding", "remaining", "due_amount"],
+    "description": "Account balance or outstanding amount",
+    "synonyms": ["outstanding", "remaining", "due", "owed"]
+  },
+  "payment": {
+    "columns": ["payment", "payment_amount", "paid_amount", "payment_date"],
+    "description": "Payment information",
+    "synonyms": ["remittance", "settlement", "disbursement"]
+  },
+  "discount": {
+    "columns": ["discount", "discount_amount", "discount_percent", "reduction"],
+    "description": "Discount or reduction amount",
+    "synonyms": ["reduction", "rebate", "deduction", "markdown"]
+  },
+  "tax": {
+    "columns": ["tax", "tax_amount", "vat", "gst", "tax_rate"],
+    "description": "Tax amount or rate",
+    "synonyms": ["vat", "gst", "levy", "duty"]
+  },
+  "profit": {
+    "columns": ["profit", "margin", "gross_profit", "net_profit"],
+    "description": "Profit or margin amount",
+    "synonyms": ["margin", "gain", "return", "earnings"]
+  },
+  "loss": {
+    "columns": ["loss", "deficit", "shortfall", "write_off"],
+    "description": "Loss or deficit amount",
+    "synonyms": ["deficit", "shortfall", "negative"]
+  },
+  "order": {
+    "columns": ["order_id", "order_number", "order_no", "po_number"],
+    "description": "Order identifier",
+    "synonyms": ["purchase order", "po", "requisition"]
+  },
+  "invoice": {
+    "columns": ["invoice_id", "invoice_number", "invoice_no", "bill_number"],
+    "description": "Invoice identifier",
+    "synonyms": ["bill", "statement", "receipt"]
+  },
+  "vendor": {
+    "columns": ["vendor_id", "vendor_name", "supplier_id", "supplier_name"],
+    "description": "Vendor or supplier identifier",
+    "synonyms": ["supplier", "provider", "contractor"]
+  },
+  "maintenance": {
+    "columns": ["maintenance_id", "maintenance_type", "service_type", "work_order"],
+    "description": "Maintenance or service work",
+    "synonyms": ["service", "repair", "upkeep", "servicing"]
+  },
+  "asset": {
+    "columns": ["asset_id", "asset_name", "equipment_id", "equipment_name"],
+    "description": "Asset or equipment identifier",
+    "synonyms": ["equipment", "property", "resource"]
+  },
+  "cost": {
+    "columns": ["cost", "expense", "expenditure", "spend", "cost_amount"],
+    "description": "Cost or expense amount",
+    "synonyms": ["expense", "expenditure", "spend", "outlay"]
+  },
+  "budget": {
+    "columns": ["budget", "budgeted_amount", "allocated_amount", "planned_cost"],
+    "description": "Budget or allocated amount",
+    "synonyms": ["allocation", "planned", "forecast"]
+  },
+  "actual": {
+    "columns": ["actual", "actual_amount", "actual_cost", "realized"],
+    "description": "Actual or realized amount",
+    "synonyms": ["realized", "incurred", "spent"]
+  },
+  "variance": {
+    "columns": ["variance", "difference", "deviation", "gap"],
+    "description": "Variance or difference from plan",
+    "synonyms": ["difference", "deviation", "gap", "delta"]
+  }
+}

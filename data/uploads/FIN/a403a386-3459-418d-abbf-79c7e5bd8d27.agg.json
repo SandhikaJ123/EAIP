@@ -1,0 +1,1103 @@
+{
+  "Ledger": {
+    "row_count": 55,
+    "columns": {
+      "Unnamed: 0": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      },
+      "Unnamed: 1": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      },
+      "Unnamed: 2": {
+        "type": "text",
+        "unique_count": 15,
+        "top_values": {
+          "License": 2,
+          "Ledger Type": 1,
+          "Third Party License Revenue": 1,
+          "Transaction Based Fees": 1,
+          "Maintenance": 1,
+          "Third Party Maintenance Revenue": 1,
+          "PS - POC": 1,
+          "PS - T&M": 1,
+          "Third Party PS Revenue": 1,
+          "Third Party Hardware Revenue": 1
+        }
+      },
+      "Unnamed: 3": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "Revenue": 10,
+          "COGS": 6,
+          "Rev/AFDA": 1,
+          "AFDA": 1
+        }
+      },
+      "Unnamed: 4": {
+        "type": "text",
+        "unique_count": 16,
+        "top_values": {
+          "License": 2,
+          "Revenue as per Books": 1,
+          "Third Party License Revenue": 1,
+          "Transaction Based Fees": 1,
+          "Maintenance": 1,
+          "Third Party Maintenance Revenue": 1,
+          "PS - POC": 1,
+          "PS - T&M": 1,
+          "Third Party PS Revenue": 1,
+          "Third Party Hardware Revenue": 1
+        }
+      },
+      "Unnamed: 5": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "Maintenance": 6,
+          "License": 4,
+          "PS": 4,
+          "Hardware": 2,
+          "Revenue as per CSI": 1
+        }
+      },
+      "Unnamed: 6": {
+        "type": "text",
+        "unique_count": 54,
+        "top_values": {
+          "Customer Name": 1,
+          "Abu Dhabi Commercial Bank": 1,
+          "AL Masraf": 1,
+          "Andhra Bank": 1,
+          "Axis Bank Ltd": 1,
+          "Canara Bank": 1,
+          "Catholic Syrian Bank Ltd": 1,
+          "C-Edge Technologies Ltd": 1,
+          "Central Bank of India": 1,
+          "Chaitanya Godavari Grameena Bank": 1
+        }
+      },
+      "Unnamed: 7": {
+        "type": "text",
+        "unique_count": 13,
+        "top_values": {
+          "Booking Type": 1,
+          "Invoiced": 1,
+          "AR AFDA Booking": 1,
+          "AR AFDA Reversal": 1,
+          "WIP AFDA Booking": 1,
+          "WIP AFDA Reversal": 1,
+          "Bad bebts": 1,
+          "COGS Provision": 1,
+          "DR Booking": 1,
+          "Moved to DR Acc": 1
+        }
+      }
+    }
+  },
+  "Data Conso": {
+    "row_count": 25695,
+    "columns": {
+      "Entity": {
+        "type": "text",
+        "unique_count": 3,
+        "top_values": {
+          "India": 24269,
+          "US": 1377,
+          "US INC": 49
+        }
+      },
+      "Country": {
+        "type": "text",
+        "unique_count": 7,
+        "top_values": {
+          "India": 23441,
+          "US": 1169,
+          "0423-01": 183,
+          "Purchase Order-1": 55,
+          "US INC": 49,
+          "KSD/IT/WO/001": 26,
+          "UAE": 25
+        }
+      },
+      "Date": {
+        "type": "date",
+        "min_date": "2022-12-01",
+        "max_date": "2027-05-24"
+      },
+      "Month": {
+        "type": "date",
+        "min_date": "2023-01-01",
+        "max_date": "2026-04-01"
+      },
+      "USD Rate": {
+        "type": "number",
+        "sum": 2135014.42166,
+        "max": 93.4063,
+        "min": 81.79508,
+        "avg": 85.90915908820216,
+        "max_row_label": "India"
+      },
+      "Customer Name": {
+        "type": "text",
+        "unique_count": 132,
+        "top_values": {
+          "Union Bank of India": 4283,
+          "UCO Bank": 3247,
+          "Central Bank of India": 2222,
+          "Tractors & Farm Equipment Limited": 1721,
+          "Indian Bank": 1307,
+          "Punjab & Sind Bank": 1286,
+          "Tamilnad Mercantile Bank Ltd": 1215,
+          "Indian Overseas Bank": 1005,
+          "Karnataka Bank Ltd": 831,
+          "Canara Bank": 730
+        }
+      },
+      "Customer Name - Report": {
+        "type": "text",
+        "unique_count": 64,
+        "top_values": {
+          "Union Bank of India": 4141,
+          "UCO Bank": 3285,
+          "Central Bank of India": 2292,
+          "Tractors & Farm Equipment Limited": 1627,
+          "Tamilnad Mercantile Bank Ltd": 1339,
+          "Punjab & Sind Bank": 1318,
+          "Indian Bank": 1309,
+          "Indian Overseas Bank": 1024,
+          "TAFE": 906,
+          "Canara Bank": 864
+        }
+      },
+      "Po Number ": {
+        "type": "text",
+        "unique_count": 1010,
+        "top_values": {
+          "DIT/LAS/274": 1044,
+          "2010023902-3": 475,
+          "CO/IDA-CLASS/2020-21/64": 470,
+          "PBGB/HO/DIT/3508/2023-24": 357,
+          "2010023902-2": 332,
+          "ITD.PO.Cor.18/2021-22-2": 321,
+          "ITD.PO.Cor.18/2021-22-1": 300,
+          "PO:CO/MSME/240:2019-20-1": 287,
+          "DIT/BPR&BTD/LAPS/5629/2019-20-1": 282,
+          "PO:CO/MSME/240:2019-20-2": 275
+        }
+      },
+      "PO Date": {
+        "type": "text",
+        "unique_count": 548,
+        "top_values": {
+          "2021-07-29 00:00:00": 1303,
+          "2020-04-13 00:00:00": 709,
+          "2025-01-22 00:00:00": 663,
+          "2020-02-19 00:00:00": 547,
+          "2019-06-29 00:00:00": 521,
+          "2021-12-28 00:00:00": 519,
+          "2022-01-31 00:00:00": 439,
+          "2020-01-09 00:00:00": 401,
+          "2020-09-30 00:00:00": 342,
+          "2024-01-22 00:00:00": 291
+        }
+      },
+      "Ledger Type": {
+        "type": "text",
+        "unique_count": 25,
+        "top_values": {
+          "PS - POC": 12130,
+          "Transaction Based Fees": 4478,
+          "PS - T&M": 2626,
+          "Maintenance": 1990,
+          "License": 1272,
+          "Transaction Based Fees Pur": 1086,
+          "AR AFDA Booking": 214,
+          "AR AFDA Reversal": 196,
+          "WIP AFDA Booking": 139,
+          "Third Party Maintenance Revenue": 128
+        }
+      },
+      "Rev/AFDA": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "AFDA": 14134,
+          "Revenue": 9305,
+          "COGS": 1413,
+          "Projected Revenue": 843
+        }
+      },
+      "Revenue as per Books": {
+        "type": "text",
+        "unique_count": 17,
+        "top_values": {
+          "PS - POC": 12235,
+          "Transaction Based Fees": 4545,
+          "PS - T&M": 2904,
+          "Maintenance": 2524,
+          "License": 1315,
+          "Transaction Based Fees Pur": 1086,
+          "PS": 628,
+          "Third Party Maintenance Revenue": 124,
+          "Third Party License Revenue": 118,
+          "Third Party License Pur": 79
+        }
+      },
+      "Revenue as per CSI": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "PS": 15790,
+          "Maintenance": 8354,
+          "License": 1519,
+          "Hardware": 31
+        }
+      },
+      "Revenue Amount (INR)": {
+        "type": "number",
+        "sum": 2614411221.2567863,
+        "max": 56637448.9882,
+        "min": -56637448.9882,
+        "avg": 105526.18451086928,
+        "max_row_label": "US"
+      },
+      "Revenue Amount (USD)": {
+        "type": "number",
+        "sum": 30342252.998049393,
+        "max": 646798.0,
+        "min": -646798.0,
+        "avg": 1220.9179542109043,
+        "max_row_label": "US"
+      },
+      "Revenue Amount (USD) - 1000": {
+        "type": "number",
+        "sum": 30342.252998049393,
+        "max": 646.798,
+        "min": -646.798,
+        "avg": 1.2209179542109043,
+        "max_row_label": "US"
+      },
+      "Entry": {
+        "type": "text",
+        "unique_count": 25,
+        "top_values": {
+          "WIP AFDA Booking": 5381,
+          "WIP AFDA Reversal": 5079,
+          "WIP Booking": 3338,
+          "Invoiced": 2139,
+          "WIP Knock off": 1964,
+          "DR Booking": 1072,
+          "Purchase": 923,
+          "AR AFDA Booking": 639,
+          "AR AFDA Reversal": 606,
+          "WIP AFDA booking": 346
+        }
+      },
+      "Projected Revenue": {
+        "type": "text",
+        "unique_count": 198,
+        "top_values": {
+          "-": 392,
+          "4101125": 35,
+          "93900": 24,
+          "300000": 19,
+          "400000": 16,
+          "142500": 14,
+          "50000": 14,
+          "2000000": 14,
+          "720000": 13,
+          "12500": 13
+        }
+      },
+      "Contract Period": {
+        "type": "text",
+        "unique_count": 352,
+        "top_values": {
+          "0": 35,
+          "Karza - Jan-24": 8,
+          "PS": 7,
+          "-1": 5,
+          "Signzy - Jan-24": 5,
+          "Scoreme Solutions - Jan-24": 5,
+          "IDFY - Jan-24": 3,
+          "Authbridge - Jan-24": 3,
+          "--300000": 2,
+          "--265500": 2
+        }
+      },
+      "Contract End Date": {
+        "type": "text",
+        "unique_count": 2,
+        "top_values": {
+          "Wrongly Lic transferred to POC": 5,
+          "Wrongly POC transferred to Lic": 2
+        }
+      },
+      "Ledger AS PER BPC": {
+        "type": "text",
+        "unique_count": 2,
+        "top_values": {
+          "-": 32,
+          "5000_10 - Proprietary License Revenue": 4
+        }
+      },
+      "Unnamed: 21": {
+        "type": "text",
+        "unique_count": 21,
+        "top_values": {
+          "PS - POC": 66,
+          "Transfer entries from POC to Lic": 10,
+          "Maintenance": 2,
+          "Transfer entries from Lic to POC": 2,
+          "Transfer entries from Lic to POC - CE": 2,
+          "21805.5": 1,
+          "3437632.975490195": 1,
+          "503254.61916666705": 1,
+          "32000": 1,
+          "4438508.169617613": 1
+        }
+      },
+      "Unnamed: 22": {
+        "type": "number",
+        "sum": -28622127.2508037,
+        "max": 8989.0,
+        "min": -7424335.81278057,
+        "avg": -1590118.1806002057,
+        "max_row_label": "India"
+      },
+      "Unnamed: 23": {
+        "type": "text",
+        "unique_count": 1,
+        "top_values": {
+          "Transaction Based Fees": 48
+        }
+      },
+      "Unnamed: 24": {
+        "type": "text",
+        "unique_count": 1,
+        "top_values": {
+          "COGS": 48
+        }
+      },
+      "Unnamed: 25": {
+        "type": "text",
+        "unique_count": 1,
+        "top_values": {
+          "Transaction Based Fees": 48
+        }
+      },
+      "Unnamed: 26": {
+        "type": "text",
+        "unique_count": 1,
+        "top_values": {
+          "Maintenance": 48
+        }
+      },
+      "Unnamed: 27": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      },
+      "Unnamed: 28": {
+        "type": "text",
+        "unique_count": 1,
+        "top_values": {
+          "Matched": 1
+        }
+      }
+    }
+  },
+  "Sheet1": {
+    "row_count": 33,
+    "columns": {
+      "Entity": {
+        "type": "text",
+        "unique_count": 32,
+        "top_values": {
+          "Rev/AFDA": 1,
+          "Sum of Revenue Amount (USD)": 1,
+          "Row Labels": 1,
+          "Al Masraf": 1,
+          "Central Bank of India": 1,
+          "Dhanlaxmi Bank": 1,
+          "Federal Bank Ltd": 1,
+          "Federal Home Loan Bank - Indianapolis": 1,
+          "Indian Overseas Bank": 1,
+          "Jammu & Kashmir Bank Ltd": 1
+        }
+      },
+      "(All)": {
+        "type": "text",
+        "unique_count": 12,
+        "top_values": {
+          "0": 2,
+          "(All)": 1,
+          "Column Labels": 1,
+          "License": 1,
+          "13210.245769761828": 1,
+          "42490.05528369063": 1,
+          "-4711.026546405927": 1,
+          "2296.2579231879354": 1,
+          "-33274.93561686736": 1,
+          "3486.8591685562787": 1
+        }
+      },
+      "Unnamed: 2": {
+        "type": "text",
+        "unique_count": 24,
+        "top_values": {
+          "Maintenance": 1,
+          "11882.5": 1,
+          "-5085.500369671645": 1,
+          "78.70185524583974": 1,
+          "623.6463937374288": 1,
+          "37588.833333333336": 1,
+          "5692.6359471504065": 1,
+          "56220.73163528435": 1,
+          "1980.9090873217872": 1,
+          "13672.518204669306": 1
+        }
+      },
+      "Unnamed: 3": {
+        "type": "text",
+        "unique_count": 25,
+        "top_values": {
+          "PS": 1,
+          "672": 1,
+          "35264.2380294693": 1,
+          "13777.090678913628": 1,
+          "9793.339022796956": 1,
+          "31255.660722672525": 1,
+          "9604.236872121286": 1,
+          "117319.39607508606": 1,
+          "8745.545914079055": 1,
+          "-682.1371069118859": 1
+        }
+      },
+      "Unnamed: 4": {
+        "type": "text",
+        "unique_count": 30,
+        "top_values": {
+          "Grand Total": 1,
+          "12554.5": 1,
+          "30178.737659797654": 1,
+          "27066.038303921297": 1,
+          "10416.985416534384": 1,
+          "111334.5493396965": 1,
+          "15296.872819271692": 1,
+          "168829.1011639645": 1,
+          "8745.545914079055": 1,
+          "1298.7719804099013": 1
+        }
+      }
+    }
+  },
+  "2025": {
+    "row_count": 6027,
+    "columns": {
+      "Entity": {
+        "type": "text",
+        "unique_count": 2,
+        "top_values": {
+          "India": 5659,
+          "US": 368
+        }
+      },
+      "Country": {
+        "type": "text",
+        "unique_count": 3,
+        "top_values": {
+          "India": 5659,
+          "US": 344,
+          "UAE": 24
+        }
+      },
+      "Date": {
+        "type": "date",
+        "min_date": "2025-01-01",
+        "max_date": "2025-07-01"
+      },
+      "Month": {
+        "type": "date",
+        "min_date": "2025-01-01",
+        "max_date": "2025-07-01"
+      },
+      "USD Rate": {
+        "type": "number",
+        "sum": 518985.1697,
+        "max": 87.0571,
+        "min": 85.2196,
+        "avg": 86.11003313422931,
+        "max_row_label": "India"
+      },
+      "Customer Name": {
+        "type": "text",
+        "unique_count": 91,
+        "top_values": {
+          "Union Bank of India": 816,
+          "UCO Bank": 667,
+          "Central Bank of India": 625,
+          "Tractors & Farm Equipment Limited": 448,
+          "Tamilnad Mercantile Bank Ltd": 359,
+          "Punjab & Sind Bank": 351,
+          "Indian Bank": 351,
+          "Indian Overseas Bank": 341,
+          "Karnataka Bank Ltd": 180,
+          "TAFE Motors & Tractors Limited\t\t\t\t\t_x000D_\n": 140
+        }
+      },
+      "Customer Name - Report": {
+        "type": "text",
+        "unique_count": 49,
+        "top_values": {
+          "Union Bank of India": 816,
+          "UCO Bank": 686,
+          "Central Bank of India": 633,
+          "Tractors & Farm Equipment Limited": 448,
+          "Tamilnad Mercantile Bank Ltd": 436,
+          "Punjab & Sind Bank": 357,
+          "Indian Bank": 352,
+          "Indian Overseas Bank": 349,
+          "TAFE Motors & Tractors Limited\t\t\t\t\t_x000D_\n": 257,
+          "Canara Bank": 201
+        }
+      },
+      "Po Number ": {
+        "type": "text",
+        "unique_count": 365,
+        "top_values": {
+          "CO/IDA-CLASS/2020-21/64": 220,
+          "DIT/LAS/274": 208,
+          "ITD.PO.Cor.18/2021-22-2": 122,
+          "2010023902-3": 116,
+          "ITD.PO.Cor.18/2021-22-1": 105,
+          "PO:CO/MSME/240:2019-20-1": 92,
+          "DIT/BPR&BTD/LAPS/5629/2019-20-1": 90,
+          "PO:CO/MSME/240:2019-20-2": 89,
+          "PBGB/HO/DIT/3508/2023-24": 86,
+          "ITW:CPVM:ORD:352:2023-24": 83
+        }
+      },
+      "PO Date": {
+        "type": "text",
+        "unique_count": 152,
+        "top_values": {
+          "2021-07-29 00:00:00": 163,
+          "2021-12-28 00:00:00": 101,
+          "2020-09-30 00:00:00": 100,
+          "2019-06-29 00:00:00": 88,
+          "2022-01-31 00:00:00": 85,
+          "2020-02-19 00:00:00": 85,
+          "2020-04-13 00:00:00": 67,
+          "2023-12-05 00:00:00": 67,
+          "2025-01-22 00:00:00": 66,
+          "2024-01-22 00:00:00": 38
+        }
+      },
+      "Ledger Type": {
+        "type": "text",
+        "unique_count": 61,
+        "top_values": {
+          "PS (POC)": 2560,
+          "Transaction Based Fees": 1237,
+          "PS-POC": 463,
+          "PS-T&M": 374,
+          "License": 231,
+          "Transaction based fees": 140,
+          "License Revenue": 120,
+          "Maintenance": 118,
+          "Transaction Based fees": 107,
+          "Software Maintenance  Revenue": 81
+        }
+      },
+      "Rev/AFDA": {
+        "type": "text",
+        "unique_count": 3,
+        "top_values": {
+          "AFDA": 3684,
+          "Revenue": 2129,
+          "COGS": 214
+        }
+      },
+      "Revenue as per Books": {
+        "type": "text",
+        "unique_count": 24,
+        "top_values": {
+          "PS - POC": 2736,
+          "Transaction Based Fees": 1297,
+          "PS - T&M": 475,
+          "PS-POC": 398,
+          "License": 382,
+          "Maintenance": 376,
+          "Transaction Based fees": 144,
+          "Transaction based fees": 70,
+          "Transaction Based Fees COGS": 34,
+          "License Revenue": 22
+        }
+      },
+      "Revenue as per CSI": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "PS": 3626,
+          "Maintenance": 1959,
+          "License": 432,
+          "Third Party Hardware Revenue": 9,
+          "Third Party Hardware COGS": 1
+        }
+      },
+      "Revenue Amount (INR)": {
+        "type": "number",
+        "sum": 522750253.1993808,
+        "max": 10748709.0020935,
+        "min": -11250000.0,
+        "avg": 86734.73588839901,
+        "max_row_label": "India"
+      },
+      "Revenue Amount (USD)": {
+        "type": "number",
+        "sum": 6072114.289520858,
+        "max": 124741.45246772289,
+        "min": -129225.53128923429,
+        "avg": 1007.485364114959,
+        "max_row_label": "India"
+      },
+      "Revenue Amount (USD) - 1000": {
+        "type": "number",
+        "sum": 6072.114289520858,
+        "max": 124.7414524677229,
+        "min": -129.22553128923428,
+        "avg": 1.007485364114959,
+        "max_row_label": "India"
+      },
+      "Entry": {
+        "type": "text",
+        "unique_count": 23,
+        "top_values": {
+          "WIP AFDA Booking": 1767,
+          "WIP AFDA Reversal": 1752,
+          "WIP Booking": 623,
+          "WIP Knock off": 434,
+          "Invoice raised": 298,
+          "AR AFDA Reversal": 263,
+          "DR Booking": 230,
+          "AR AFDA Booking": 216,
+          "Purchase": 162,
+          "invoice raised": 152
+        }
+      }
+    }
+  },
+  "2024": {
+    "row_count": 7966,
+    "columns": {
+      "Entity": {
+        "type": "text",
+        "unique_count": 2,
+        "top_values": {
+          "India": 7536,
+          "US": 430
+        }
+      },
+      "Country": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "India": 7521,
+          "US": 371,
+          "0423-01": 59,
+          "Purchase Order-1": 10,
+          "KSD/IT/WO/001": 5
+        }
+      },
+      "Date": {
+        "type": "date",
+        "min_date": "2024-01-03",
+        "max_date": "2024-12-31"
+      },
+      "Month": {
+        "type": "date",
+        "min_date": "2024-01-01",
+        "max_date": "2024-12-31"
+      },
+      "USD Rate": {
+        "type": "number",
+        "sum": 667239.5122,
+        "max": 84.9904,
+        "min": 82.9765,
+        "avg": 83.76092294752699,
+        "max_row_label": "India"
+      },
+      "Customer Name": {
+        "type": "text",
+        "unique_count": 49,
+        "top_values": {
+          "UCO Bank": 1251,
+          "Central Bank of India": 953,
+          "Union Bank of India": 887,
+          "Tractors & Farm Equipment Limited": 558,
+          "Tamilnad Mercantile Bank Ltd": 546,
+          "Punjab & Sind Bank": 493,
+          "Indian Bank": 456,
+          "Karnataka Bank Ltd": 300,
+          "Canara Bank": 293,
+          "Indian Overseas Bank": 289
+        }
+      },
+      "Customer Name - Report": {
+        "type": "text",
+        "unique_count": 49,
+        "top_values": {
+          "UCO Bank": 1251,
+          "Central Bank of India": 953,
+          "Union Bank of India": 886,
+          "Tractors & Farm Equipment Limited": 558,
+          "Tamilnad Mercantile Bank Ltd": 546,
+          "Punjab & Sind Bank": 493,
+          "Indian Bank": 456,
+          "Karnataka Bank Ltd": 300,
+          "Canara Bank": 293,
+          "Indian Overseas Bank": 289
+        }
+      },
+      "Po Number ": {
+        "type": "text",
+        "unique_count": 399,
+        "top_values": {
+          "CO/IDA-CLASS/2020-21/64": 203,
+          "ITD.PO.Cor.18/2021-22-1": 145,
+          "ITD.PO.Cor.18/2021-22-2": 143,
+          "2010023902-3": 137,
+          "SBIGFL/21-22/1": 120,
+          "DIT/BPR&BTD/LAPS/5629/2019-20-2": 112,
+          "DIT/BPR&BTD/LAPS/5629/2019-20-1": 110,
+          "DIT/LAS/274": 109,
+          "HO/IT/LAPS/OR/276/2021-22 & Dt.31.03.2022": 105,
+          "PO:CO/MSME/240:2019-20-2": 101
+        }
+      },
+      "PO Date": {
+        "type": "text",
+        "unique_count": 283,
+        "top_values": {
+          "2021-07-29 00:00:00": 429,
+          "2020-02-19 00:00:00": 311,
+          "2021-12-28 00:00:00": 303,
+          "2020-01-09 00:00:00": 235,
+          "2019-06-29 00:00:00": 224,
+          "2020-09-30 00:00:00": 202,
+          "2022-01-31 00:00:00": 139,
+          "2021-11-12 00:00:00": 122,
+          "2022-03-31 00:00:00": 105,
+          "2020-04-13 00:00:00": 104
+        }
+      },
+      "Ledger Type": {
+        "type": "text",
+        "unique_count": 89,
+        "top_values": {
+          "WIP AFDA Booking": 1879,
+          "WIP AFDA Reversal": 1540,
+          "PS-POC": 488,
+          "Transaction based fees": 418,
+          "Transaction Based Fees": 334,
+          "WIP - POC": 237,
+          "AR AFDA Booking": 231,
+          "PS-T&M": 227,
+          "WIP - SaaS": 221,
+          "WIP - T & M": 203
+        }
+      },
+      "Rev/AFDA": {
+        "type": "text",
+        "unique_count": 3,
+        "top_values": {
+          "AFDA": 4800,
+          "Revenue": 2694,
+          "COGS": 472
+        }
+      },
+      "Revenue as per Books": {
+        "type": "text",
+        "unique_count": 36,
+        "top_values": {
+          "PS - POC": 3106,
+          "Transaction Based Fees": 1164,
+          "Maintenance": 780,
+          "PS - T&M": 599,
+          "PS-POC": 528,
+          "PS (POC)": 472,
+          "License": 320,
+          "Transaction Based fees": 284,
+          "PS-T&M": 159,
+          "Transaction based fees": 133
+        }
+      },
+      "Revenue as per CSI": {
+        "type": "text",
+        "unique_count": 8,
+        "top_values": {
+          "PS": 4937,
+          "Maintenance": 2630,
+          "License": 384,
+          "Third Party Hardware Purchase": 6,
+          "Thirty Party Hardware Revenue": 5,
+          "Third party Hardware Revenue": 2,
+          "License ": 1,
+          "Hardware Purchase": 1
+        }
+      },
+      "Revenue Amount (INR)": {
+        "type": "number",
+        "sum": 732693019.6624734,
+        "max": 40800000.0,
+        "min": -32760000.0,
+        "avg": 91989.07968141537,
+        "max_row_label": "India"
+      },
+      "Revenue Amount (USD)": {
+        "type": "number",
+        "sum": 8758053.340662032,
+        "max": 483579.62707476993,
+        "min": -388285.9946806241,
+        "avg": 1099.429241860662,
+        "max_row_label": "India"
+      },
+      "Revenue Amount (USD) - 1000": {
+        "type": "number",
+        "sum": 8611.930890662032,
+        "max": 483.5796270747699,
+        "min": -388.2859946806241,
+        "avg": 1.0817649655397603,
+        "max_row_label": "India"
+      },
+      "Entry": {
+        "type": "text",
+        "unique_count": 27,
+        "top_values": {
+          "WIP AFDA Booking": 2284,
+          "WIP AFDA Reversal": 1893,
+          "WIP Booking": 1030,
+          "WIP Knock off": 644,
+          "Invoiced": 473,
+          "DR Booking": 277,
+          "AFDA Booking": 226,
+          "Purchase": 220,
+          "AFDA Reversal": 199,
+          "Provision Booking": 136
+        }
+      },
+      "State": {
+        "type": "text",
+        "unique_count": 10,
+        "top_values": {
+          "Florida (FL)": 137,
+          "UAE": 88,
+          "Indianapolis (IN)": 59,
+          "Georgia (GA)": 42,
+          "California (CA)\u00a0": 33,
+          "Arizona (AZ)": 32,
+          "Alberta (AB)": 27,
+          "Alberta (AB) Canada": 8,
+          "Dominican Republic": 2,
+          "Changes": 2
+        }
+      }
+    }
+  },
+  "2023": {
+    "row_count": 4081,
+    "columns": {
+      "Entity": {
+        "type": "text",
+        "unique_count": 2,
+        "top_values": {
+          "India": 3762,
+          "US": 319
+        }
+      },
+      "Country": {
+        "type": "text",
+        "unique_count": 5,
+        "top_values": {
+          "India": 3550,
+          "US": 195,
+          "0423-01": 124,
+          "Purchase Order-1": 29,
+          "KSD/IT/WO/001": 9
+        }
+      },
+      "Date": {
+        "type": "date",
+        "min_date": "2023-01-01",
+        "max_date": "2023-12-01"
+      },
+      "Month": {
+        "type": "date",
+        "min_date": "2023-01-01",
+        "max_date": "2023-12-01"
+      },
+      "USD Rate": {
+        "type": "number",
+        "sum": 337722.13106000004,
+        "max": 83.2809,
+        "min": 81.79508,
+        "avg": 82.75474909580986,
+        "max_row_label": "India"
+      },
+      "Customer Name": {
+        "type": "text",
+        "unique_count": 46,
+        "top_values": {
+          "UCO Bank": 710,
+          "Union Bank of India": 561,
+          "Central Bank of India": 343,
+          "Indian Bank": 226,
+          "Jana Small Finance Bank Ltd": 162,
+          "Tamilnad Mercantile Bank Ltd": 157,
+          "Tractors & Farm Equipment Limited": 145,
+          "Federal Bank": 143,
+          "Punjab & Sind Bank": 132,
+          "Karnataka Bank Ltd": 131
+        }
+      },
+      "Customer Name - Report": {
+        "type": "text",
+        "unique_count": 47,
+        "top_values": {
+          "UCO Bank": 710,
+          "Union Bank of India": 561,
+          "Central Bank of India": 343,
+          "Indian Bank": 226,
+          "Jana Small Finance Bank Ltd": 162,
+          "Tamilnad Mercantile Bank Ltd": 157,
+          "Tractors & Farm Equipment Limited": 145,
+          "Federal Bank": 143,
+          "Punjab & Sind Bank": 132,
+          "Karnataka Bank Ltd": 131
+        }
+      },
+      "Po Number ": {
+        "type": "text",
+        "unique_count": 312,
+        "top_values": {
+          "DIT/LAS/274": 81,
+          "0123-01": 70,
+          "MCA-0323-01": 33,
+          "ITS459972023": 32,
+          "DBS-2547/PVPS238/SYSARC/2022": 31,
+          "DIT/LAS/0334/2023-24": 29,
+          "Digi/OR/010/2021-22": 26,
+          "HO/IT/PO/100/2023-24": 25,
+          "ITS459962023": 25,
+          "DIT/BPR&BTD/LAPS/5629/2019-20-3": 24
+        }
+      },
+      "PO Date": {
+        "type": "date",
+        "min_date": "2018-05-04",
+        "max_date": "2024-03-30"
+      },
+      "Ledger Type": {
+        "type": "text",
+        "unique_count": 21,
+        "top_values": {
+          "WIP - POC": 623,
+          "AR AFDA Reversal": 516,
+          "WIP AFDA Booking": 452,
+          "AR AFDA Booking": 438,
+          "WIP - T & M": 366,
+          "WIP AFDA Reversal": 325,
+          "WIP - SaaS": 309,
+          "PS - T&M": 306,
+          "Transaction based fees": 229,
+          "Deferred - Maintenance": 125
+        }
+      },
+      "Rev/AFDA": {
+        "type": "text",
+        "unique_count": 3,
+        "top_values": {
+          "Revenue": 2176,
+          "AFDA": 1731,
+          "COGS": 174
+        }
+      },
+      "Revenue as per Books": {
+        "type": "text",
+        "unique_count": 8,
+        "top_values": {
+          "PS - POC": 1456,
+          "PS - T&M": 689,
+          "Transaction Based Fees": 662,
+          "PS": 629,
+          "Maintenance": 481,
+          "License": 111,
+          "Third party License Revenue": 52,
+          "Hardware & Other Net Rev": 1
+        }
+      },
+      "Revenue as per CSI": {
+        "type": "text",
+        "unique_count": 4,
+        "top_values": {
+          "PS": 2774,
+          "Maintenance": 1143,
+          "License": 163,
+          "Hardware & Other Net Rev": 1
+        }
+      },
+      "Revenue Amount (INR)": {
+        "type": "number",
+        "sum": 579807759.2516568,
+        "max": 31820800.0,
+        "min": -31820800.0,
+        "avg": 148061.2255494527,
+        "max_row_label": "India"
+      },
+      "Revenue Amount (USD)": {
+        "type": "number",
+        "sum": 7222748.884084858,
+        "max": 387154.8604841869,
+        "min": -387154.8604841869,
+        "avg": 1769.8478030102567,
+        "max_row_label": "India"
+      },
+      "Revenue Amount (USD) - 1000": {
+        "type": "number",
+        "sum": 7222.748884084858,
+        "max": 387.1548604841869,
+        "min": -387.1548604841869,
+        "avg": 1.769847803010257,
+        "max_row_label": "India"
+      },
+      "Entry": {
+        "type": "text",
+        "unique_count": 10,
+        "top_values": {
+          "WIP Booking": 815,
+          "Invoiced": 451,
+          "WIP Knock off": 389,
+          "DR Booking": 231,
+          "COGS": 77,
+          "Provision Booking": 28,
+          "DR Knock Off": 24,
+          "Credit Note": 11,
+          "DR Knock off": 7,
+          "Credit Note ": 2
+        }
+      }
+    }
+  }
+}

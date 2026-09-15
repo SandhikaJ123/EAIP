@@ -1,0 +1,89 @@
+{
+  "Sheet1": {
+    "row_count": 9,
+    "columns": {
+      "Issue Summary": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "Ping login issue": 1,
+          "Square Footage upload issue": 1,
+          "Locked record issue": 1,
+          "Deviation flag logic issue": 1,
+          "Modification Gross Sqaure Footage": 1,
+          "User access portal issue": 1,
+          "Variance Items with manager": 1,
+          "Re-assignment Restriction": 1,
+          "Variance Message update": 1
+        }
+      },
+      "Issue key/ID": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "LS - 572": 1,
+          "LS-589": 1,
+          "LS-590": 1,
+          "LS-592": 1,
+          "LS-593": 1,
+          "LS-594": 1,
+          "LS-595": 1,
+          "LS-596": 1,
+          "LS-599": 1
+        }
+      },
+      "Issue Description": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "When you go edit, and update the user, ping login id value is missed after update. ": 1,
+          "To test some things on the square footage upload I changed some numbers. It is not accepting my numbers because they do not contain decimals, it may be unlikely, but I think it should accept whole numbers in case the numbers ever come out to be an exact whole number. I even tried typing in 2.0000 but the way the sheet is formatted it just transforms it to 2 so I think we will need the system to accept the whole number": 1,
+          "I got this message when opening an application I started this morning. It is odd because I was opening with the same user I started it with, and I haven't worked on it since yesterday. Seems to be an issue here. I accessed both times via the user portal, so wondering if it could be associated with that": 1,
+          "It might get complicated if there are no zip codes applicable to the project zip code. the cost per square foot validation to only flag these 2 conditions:\nFlag the deviation only in these cases: \n1.when both available and both violated\n2. when zip is not available and state is violated": 1,
+          "While testing a modification I edited building gross square footage. I am not getting the expected variance requiring me to explain the change in square footage.I was testing for cost per square foot, but the above concern is not related to cost per square foot. Just that changes to project data should show under variance and require explanations": 1,
+          " The system should work reassignment and record lock as like normal login user when fhlbi user go via user portal access.": 1,
+          "while testing AHP, I noticed that when I viewed the variance items with manager on the final manager approval step in application review, the FHLB explanations disappeared.   see image.": 1,
+          "we have 2 separate sponsor test account for the same sponsor organization, one of them are multi sponsor. An app was created and the user was actively on the basic info page, when the another sponsor user opens the app from open applications and can reassign to him/her. This is not thru user portal access.": 1,
+          "regarding the variance message that comes up when flag conditions are met, can we make the below changes?1. Message is confusing at 0. Only when at 0%, can we remove \"more than the 0.0%\" so it reads \"The housing cost per square foot is greater than the average cost per square foot for this location and building type. Please explain the high cost per square foot.\" Otherwise leave the message same for other percentages.2. Also remove \"the\" before the % amount for all percent levels.": 1
+        }
+      },
+      "Root Cause": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "A code defect caused the system to overwrite the database column with a null value when the update action was executed, resulting in the loss of the Ping Login ID.": 1,
+          "The system was originally designed to reject whole number inputs, requiring decimal values for square footage entries.": 1,
+          "The record lock mechanism failed to release properly upon user session termination or logout from the User Portal.": 1,
+          "The cost per square foot validation logic incorrectly flagged all deviations rather than applying the specified conditional criteria.": 1,
+          "The system did not capture or track modifications made to the gross square footage field, preventing variance detection.": 1,
+          "The automatic request reassignment functionality was not implemented for users accessing the system through the User Portal.": 1,
+          "Variance comments were inadvertently carried over from one version to another, causing data inconsistency during version creation.": 1,
+          "The record locking mechanism was not enforced when a user was actively working on an application or request, allowing concurrent access by other users.": 1,
+          "The existing user-facing message required revision to improve clarity and remove redundant or confusing language.": 1
+        }
+      },
+      "Resolution": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "Resolved a code defect that caused the Ping User ID to be removed when user details were updated through the Setup page.": 1,
+          "Modified the system to accept whole number inputs for square footage entries.": 1,
+          "Resolved an issue where record locks were not properly cleared when users exited the request page after accessing it through the User Access Portal.": 1,
+          "Updated the deviation flag logic to trigger only under the following conditions:\n1. When both ZIP and State values are available and both exceed the threshold.\n2. When the ZIP value is unavailable and the State value exceeds the threshold.": 1,
+          "Resolved an issue where gross square footage variance was not captured when the field value was modified.": 1,
+          "Implemented automatic request reassignment functionality when FHLB users log in through the User Access Portal.": 1,
+          "Implemented a restriction to preserve previous variance comments when a new RCV version is created.": 1,
+          "Implemented a restriction to prevent reassignment of requests that are currently being accessed by other users.": 1,
+          "Updated the variance message as follows:\n\u2022 Revised the 0% threshold message to read: \"The housing cost per square foot is greater than the average cost per square foot for this location and building type. Please explain the high cost per square foot.\" The existing message format is retained for all other percentage levels.\n\u2022 Removed the word \"the\" preceding the percentage amount across all percentage levels.": 1
+        }
+      },
+      "Comments": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      }
+    }
+  }
+}

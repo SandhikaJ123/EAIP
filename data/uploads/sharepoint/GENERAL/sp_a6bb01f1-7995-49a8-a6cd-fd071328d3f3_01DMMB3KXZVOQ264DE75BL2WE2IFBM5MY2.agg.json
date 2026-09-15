@@ -1,0 +1,93 @@
+{
+  "Sheet1": {
+    "row_count": 10,
+    "columns": {
+      "Issue Summary": {
+        "type": "text",
+        "unique_count": 10,
+        "top_values": {
+          "Re-assign Transaction Issue": 1,
+          "Unable to submit the application": 1,
+          "Bridge fund GL entries are wrong": 1,
+          "Project unit excel upload issue": 1,
+          "Application assignment issue": 1,
+          "WAS calculations issue": 1,
+          "Member Id showing 0": 1,
+          "New application creation issue": 1,
+          "Development budget issue": 1,
+          "Ownership document issues": 1
+        }
+      },
+      "Issue key/ID": {
+        "type": "text",
+        "unique_count": 10,
+        "top_values": {
+          "LAP-106": 1,
+          "LAP-107": 1,
+          "LAP-108": 1,
+          "LAP-110": 1,
+          "LAP-111": 1,
+          "LAP-114": 1,
+          "LAP-116": 1,
+          "LAP-117": 1,
+          "LAP-118": 1,
+          "LAP-119": 1
+        }
+      },
+      "Issue Description": {
+        "type": "text",
+        "unique_count": 10,
+        "top_values": {
+          "Unable to re-assign the submitted to FHLB Post takedown and Additional document requests  using Bank Re-assign Transaction screen": 1,
+          "Sponsor unable to submit the modification to member. The system is showing an alert to complete all the application data even though all the pages are completed.": 1,
+          "Bridge fund GL Entries: For withdraw, modification and DE obligation functionalities, the system must post the accounting entries against the MBF Committed account not the AHP Committed and AHP Un-Committed account. In this case, both the debit and credit accounts are same i.e. \"MBF Committed\" account.": 1,
+          "The system does not update the Project Units Excel template when a column name is renamed using the Resource Bundle. The updated name appears correctly on the screen, but the Excel file still shows the old name.": 1,
+          "Awarded Projects Application Assignment Issue : The system is creating an inbox entry after changing the analyst for the Project. It should create inbox or activate inbox only if the project is underwriting not after awarding. It should just update the analyst id.": 1,
+          "In the WAS calculation and AHP subsidy per unit calculation, the system is incorrectly considering the subsidy advance amount instead of the NPV amount to compute the total subsidy. This leads to incorrect results in both calculations.": 1,
+          "Member Id is showing 0 in the Accounting description for the takedown/funding request approved GL entries. This was fixed before or handled in the code but still it's not working in all the scenarios. Please review code ": 1,
+          "System created a new application for the older round (25A)  when sponsor tried to create a new application for the 2026 Round.": 1,
+          "For one of the applications (26A-090), the system did not update the Development Budget version in the application versions table, even though it created the corresponding entries in the actual DB table. Because of this mismatch, the system assumed the sponsor had never saved the Development Budget, and therefore did not allow them to enter placeholders.": 1,
+          "Conditional document is not triggered  (Condition: Project Type is Ownership) after creating the application based on the condition in case of Ownership application. It worked if we change the condition to Rental.": 1
+        }
+      },
+      "Root Cause": {
+        "type": "text",
+        "unique_count": 9,
+        "top_values": {
+          "Unable to reproduce this issue in offshore": 2,
+          "Those transaction are not included in the query so we cannot re-assign. Update the query so the transactions will show for the re-assign": 1,
+          "Unable to reproduce this issue in offshore.": 1,
+          "The logic is not implemented for the mentioned transactions. We need to change the code": 1,
+          "The resource bundle update only affect the screen not the excel. The excel file uses the hardcoded names": 1,
+          "The fix we applied for the application assignment during underwriting impacted the awarded applications as well.": 1,
+          "It was never considered the NPV amount. It always consider the advance amount": 1,
+          "The issue is related to the browser session storage": 1,
+          "The current logic restricted the document trigger logic for the ownership documents": 1
+        }
+      },
+      "Resolution": {
+        "type": "text",
+        "unique_count": 10,
+        "top_values": {
+          "Query has been updated to disaply both post takedown and additional document requests in the screen.": 1,
+          "Added additional logs for further analysis.": 1,
+          "Code has been changed to post the accounting entries to the correct accounts.": 1,
+          "excel file labels are updated using the code change": 1,
+          "We modify the logic to only apply the inbox entry to underwriting applications": 1,
+          "We fixed the issue by considering the NPV amount": 1,
+          "We added additional logs and displayed member id. Also, added additional code to get the membr id in case if it is 0": 1,
+          "We changed the logic from frontend to backend where the system always checks for the current round from the database": 1,
+          "We added additional logs and workaround in the code where it will not proceed to persist the development budget information table without successful update of the version table.": 1,
+          "We updated the logic so the document logic triggers for all the application types.": 1
+        }
+      },
+      "Comments": {
+        "type": "number",
+        "sum": 0.0,
+        "max": NaN,
+        "min": NaN,
+        "avg": NaN
+      }
+    }
+  }
+}
