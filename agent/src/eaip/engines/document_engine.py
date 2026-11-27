@@ -463,7 +463,7 @@ async def _run_discovery_gate(
         _meta_str = topic_query.strip() if topic_query and topic_query.strip() else raw_query
         # When user has explicitly selected a department in the UI, restrict discovery
         # to that department only — prevents S&M/other-dept docs flooding BA-dept queries.
-        _dept_filter = [context_department] if context_department else user.permitted_departments
+        _dept_filter = [context_department] if _allowed_context_department(context_department, user) else user.permitted_departments
         candidates = await discover_relevant_documents(
             query=query,
             query_embedding=embedding,
@@ -1225,7 +1225,7 @@ Please try:
             # Determine department filter:
             # 1. If context_department passed (from UI), use it exclusively
             # 2. Else use user's permitted departments
-            if context_department:
+            if _allowed_context_department(context_department, user):
                 department_filter = [context_department]
             else:
                 department_filter = user.permitted_departments
@@ -2474,3 +2474,11 @@ QUESTION: {query}
         logger.warning("e1_personalization_skipped", error=str(_e))
 
     return response, cost
+
+
+def _allowed_context_department(department, user):
+    """True only if the user may read the department picked in the UI selector."""
+    if not department:
+        return False
+    permitted = getattr(user, "permitted_departments", None) or []
+    return bool(getattr(user, "is_super_admin", False) or "*" in permitted or department in permitted)

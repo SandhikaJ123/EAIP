@@ -294,7 +294,7 @@ async def list_departments(
     
     Departments are dynamically populated exclusively from SharePoint folder names.
     """
-    ALLOWED_DEPARTMENTS = ["MGMT", "HR", "IT", "FIN", "OTHERS", "ADMIN"]
+    ALLOWED_DEPARTMENTS = ["MGMT", "HR", "IT", "FIN", "OTHERS", "ADMIN", "ALL"]  # ALL = company-wide
 
     if user.is_super_admin:
         departments = ALLOWED_DEPARTMENTS

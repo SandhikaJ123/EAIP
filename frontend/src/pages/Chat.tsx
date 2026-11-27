@@ -643,7 +643,8 @@ export function Chat() {
             </button>
           )}
           
-          {/* Memory Section */}
+          {/* Memory Section (hidden: user memory is switched off) */}
+          {false && (<>
           <button
             onClick={() => {
               setShowMemories(!showMemories);
@@ -694,6 +695,7 @@ export function Chat() {
               )}
             </div>
           )}
+          </>)}
         </div>
 
         {/* User */}

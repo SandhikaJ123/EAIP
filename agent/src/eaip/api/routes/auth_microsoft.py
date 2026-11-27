@@ -51,7 +51,7 @@ router = APIRouter(prefix="/auth/microsoft", tags=["Auth - Microsoft SSO"])
 
 # Where Microsoft sends the browser back to. This exact string must be
 # registered in the Entra app registration, character for character.
-import os as _os  # EAIP_PUBLIC_API_URL / EAIP_FRONTEND_URL can be set in .env (server address)
+import os as _os
 REDIRECT_URI = _os.getenv("EAIP_PUBLIC_API_URL", "https://localhost:8000").rstrip("/") + "/api/v1/auth/microsoft/callback"
 
 # Where we send the browser once we have issued our own tokens.

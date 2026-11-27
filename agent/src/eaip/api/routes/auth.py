@@ -103,6 +103,7 @@ def _get_permitted_levels(access_level: str) -> list[str]:
         "L1": ["L1"],
         "L2": ["L1", "L2"],
         "L3": ["L1", "L2", "L3"],
+        "L4": ["L1", "L2", "L3", "L4"],
     }
     return level_map.get(access_level, ["L1"])
 
@@ -113,17 +114,20 @@ def _get_permitted_departments(department: str, role_level: int, is_super_admin:
     if is_super_admin:
         return ["*"]  # Wildcard means all departments
     
-    permitted = [department]
-    cross_dept_map = {
-        "MGMT": ["HR", "FIN", "BA", "DEV", "SUP", "QA", "S&M", "MAINT", "GENERAL"],
-        "HR": ["MGMT", "FIN"],
-        "FIN": ["HR", "MGMT"],
-        "BA": ["DEV", "SUP"],
-        "DEV": ["BA", "SUP"],
-        "SUP": ["DEV", "BA"],
-        "QA": ["DEV", "BA"],
-        "S&M": ["MGMT", "BA"],  # Sales & Marketing
-    }
+    permitted = [department, "ALL"]  # COMPANY_WIDE_DEPARTMENT: documents in "ALL" are readable by everyone (level still applies)
+    # STRICT DEPARTMENT ACCESS: each department reads ONLY its own documents.
+    # Super admins still see everything (handled above). Previous cross-department map kept below for reference:
+    # cross_dept_map = {
+    # "MGMT": ["HR", "FIN", "BA", "DEV", "SUP", "QA", "S&M", "MAINT", "GENERAL"],
+    # "HR": ["MGMT", "FIN"],
+    # "FIN": ["HR", "MGMT"],
+    # "BA": ["DEV", "SUP"],
+    # "DEV": ["BA", "SUP"],
+    # "SUP": ["DEV", "BA"],
+    # "QA": ["DEV", "BA"],
+    # "S&M": ["MGMT", "BA"],  # Sales & Marketing
+    # }
+    cross_dept_map = {}
     if department in cross_dept_map:
         permitted.extend(cross_dept_map[department])
     return list(set(permitted))

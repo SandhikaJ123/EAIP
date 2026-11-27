@@ -1065,10 +1065,11 @@ async def send_message(
 
         # Trigger memory extraction in background (every N turns)
         if turn_count % MEMORY_EXTRACTION_INTERVAL == 0:
-            asyncio.create_task(_extract_memories_background(
-                conversation_id=conversation_id,
-                user_id=user.user_id,
-            ))
+            if __import__("os").getenv("EAIP_USER_MEMORY", "false").lower() == "true":  # user memory is OFF unless enabled in .env
+                asyncio.create_task(_extract_memories_background(
+                    conversation_id=conversation_id,
+                    user_id=user.user_id,
+                ))
 
     return StreamingResponse(
         generate_stream(),

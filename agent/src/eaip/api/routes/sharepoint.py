@@ -730,10 +730,10 @@ async def upload_documents_to_sharepoint(
 def _eaip_public_api_url():
     """Base address for SharePoint callbacks (EAIP_PUBLIC_API_URL in .env)."""
     import os
-    return os.getenv("EAIP_PUBLIC_API_URL", "https://localhost:8000").rstrip("/")
+    return os.getenv("EAIP_PUBLIC_API_URL", "http://localhost:8000").rstrip("/")
 
 
 def _eaip_frontend_url():
-    """Address users return to after SharePoint sign-in (EAIP_FRONTEND_URL in .env)."""
+    """Where users return after SharePoint sign-in (EAIP_FRONTEND_URL in .env)."""
     import os
-    return os.getenv("EAIP_FRONTEND_URL", "https://localhost:4554").rstrip("/")
+    return os.getenv("EAIP_FRONTEND_URL", "http://localhost:5900").rstrip("/")

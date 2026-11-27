@@ -1,4 +1,4 @@
-﻿services:
+services:
   qdrant:
     image: qdrant/qdrant:latest
     ports:
@@ -23,8 +23,7 @@
     env_file:
       - .env
     volumes:
-      - ./data:/app/data
-      - ./agent:/app/agent
+      - eaip-data:/app/data
     depends_on:
       - qdrant
       - redis
@@ -33,3 +32,4 @@
 volumes:
   qdrant-data:
   redis-data:
+  eaip-data:

@@ -43,6 +43,7 @@ export default defineConfig(({ mode }) => {
   const legacyApiTarget = env.VITE_API_URL || "http://localhost:8899";
   const legacyApiProxy = { target: legacyApiTarget, changeOrigin: true };
 
+  // EAIP API
   const eaipApiTarget = env.VITE_EAIP_API_URL || "https://localhost:8000";
   const eaipApiProxy = { target: eaipApiTarget, changeOrigin: true, secure: false , agent: new https.Agent({ rejectUnauthorized: false })};
 
