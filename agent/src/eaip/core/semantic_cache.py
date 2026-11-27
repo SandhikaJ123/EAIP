@@ -12,10 +12,14 @@ Features:
 4. Cost savings tracking
 5. Configurable similarity threshold
 
-Example:
+Example (threshold 0.95):
     Q1: "What is the leave policy?"
-    Q2: "Tell me about leave policies"  # Cache HIT (similarity 0.95)
-    Q3: "How many vacation days do I get?"  # Cache HIT (similarity 0.85)
+    Q2: "whats the leave policy"            # Cache HIT  (same question, rephrased)
+    Q3: "How many vacation days do I get?"  # Cache MISS (related topic, different question)
+
+A cached answer is only reused when the scope is exactly the same:
+same department filter and exactly the same selected documents
+(including "no documents selected").
 """
 
 import hashlib
@@ -37,7 +41,10 @@ logger = logging.getLogger(__name__)
 
 # Similarity threshold for cache hit (0.0 - 1.0)
 # Higher = more similar required = fewer false hits
-SIMILARITY_THRESHOLD = 0.80  # Lowered for better hit rate
+# Was 0.80, which reused answers for DIFFERENT questions on the same topic
+# (e.g. "how many EL days?" got the answer to "when am I eligible for EL?").
+# 0.95 only matches questions that mean practically the same thing.
+SIMILARITY_THRESHOLD = 0.95
 
 # Default TTL for cached responses (seconds)
 DEFAULT_TTL_SECONDS = 3600  # 1 hour (increased from 15 min)
@@ -225,6 +232,45 @@ class SemanticCache:
         normalized = " ".join(query.lower().strip().split())
         return hashlib.sha256(normalized.encode()).hexdigest()[:32]
     
+    def _entry_key(
+        self,
+        query: str,
+        department: str = "",
+        doc_ids: Optional[list[str]] = None,
+    ) -> str:
+        """
+        Storage key for an entry: the question PLUS its scope.
+
+        With only the question text as the key, the same question asked in a
+        different scope (another user, department filter or document selection)
+        overwrote the earlier answer. Including the scope gives each its own slot.
+        """
+        scope = f"{department or ''}||{','.join(sorted(doc_ids or []))}"
+        return self._compute_hash(f"{query}||{scope}")
+    
+    @staticmethod
+    def _scope_matches(
+        entry: CacheEntry,
+        department: str = "",
+        doc_ids: Optional[list[str]] = None,
+    ) -> bool:
+        """
+        A cached answer may only be reused for EXACTLY the same scope.
+
+        Both must be equal, in both directions:
+          - the department filter ("" counts as its own scope)
+          - the set of selected documents (no documents counts as its own scope)
+
+        Before, the checks were skipped whenever one side was empty, so an answer
+        built from a selected document could be reused for a question with no
+        document selected (and vice versa).
+        """
+        if (department or "") != (entry.user_department or ""):
+            return False
+        if set(doc_ids or []) != set(entry.doc_ids or []):
+            return False
+        return True
+    
     def _cosine_similarity(self, a: list[float], b: list[float]) -> float:
         """Compute cosine similarity between two embeddings."""
         a_arr = np.array(a)
@@ -250,8 +296,8 @@ class SemanticCache:
         
         Args:
             query_embedding: Embedding of the query to look up
-            department: User's department (must match)
-            doc_ids: Document scope (must match if provided)
+            department: User's department (must match exactly)
+            doc_ids: Document scope (must match exactly, including "none")
             
         Returns:
             (CacheEntry or None, similarity_score)
@@ -271,15 +317,9 @@ class SemanticCache:
             if entry.is_expired():
                 continue
             
-            # Check department match (if specified)
-            if department and entry.user_department and entry.user_department != department:
+            # Department and selected documents must match exactly
+            if not self._scope_matches(entry, department, doc_ids):
                 continue
-            
-            # Check document scope match
-            if doc_ids:
-                # If query is scoped to specific docs, cache must match
-                if set(doc_ids) != set(entry.doc_ids):
-                    continue
             
             # Compute similarity
             similarity = self._cosine_similarity(query_embedding, entry_embedding)
@@ -323,14 +363,13 @@ class SemanticCache:
             self.stats.cache_misses += 1
             return None
         
-        # Try exact hash match first
-        query_hash = self._compute_hash(query)
+        # Try exact match first (same question text AND same scope)
+        query_hash = self._entry_key(query, department, doc_ids)
         exact_entry = self._cache.get(query_hash)
         
         if exact_entry and not exact_entry.is_expired():
-            # Check scope match
-            if (not department or exact_entry.user_department == department) and \
-               (not doc_ids or set(doc_ids) == set(exact_entry.doc_ids)):
+            # Department and selected documents must match exactly
+            if self._scope_matches(exact_entry, department, doc_ids):
                 exact_entry.record_hit()
                 self.stats.cache_hits += 1
                 self.stats.exact_hits += 1
@@ -396,7 +435,7 @@ class SemanticCache:
         if len(self._cache) >= self.max_entries:
             self._evict_oldest()
         
-        query_hash = self._compute_hash(query)
+        query_hash = self._entry_key(query, department, doc_ids)
         
         entry = CacheEntry(
             query_text=query,
@@ -410,6 +449,9 @@ class SemanticCache:
             original_cost_usd=cost_usd or ESTIMATED_LLM_COST_USD,
         )
         
+        # Replace any older entry for the same question + scope (no duplicate embeddings)
+        if query_hash in self._cache:
+            self._embeddings = [(h, e) for h, e in self._embeddings if h != query_hash]
         self._cache[query_hash] = entry
         self._embeddings.append((query_hash, query_embedding))
         self.stats.entries_count = len(self._cache)

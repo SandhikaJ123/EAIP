@@ -3,10 +3,10 @@
  * 
  * Allows users to select documents and departments to scope their queries.
  * Copilot-style UI with:
- * - Source selector (All / Documents / Database)
+ * - Source selector (All / Documents) - currently hidden (SHOW_SOURCE_SELECTOR)
  * - [+ Files] button for multi-select document picker
  * - [+ Views] button for database view picker
- * - Department dropdown
+ * - Department dropdown, placed next to [+ Files]
  * - Selected file/view chips with remove option
  * - Lock toggle for context persistence
  */
@@ -80,8 +80,12 @@ const EXCEL_EXTENSIONS = ['xlsx', 'xls', 'xlsm', 'xlsb', 'csv'];
 const SOURCE_OPTIONS: { value: SourceFilter; label: string; icon: typeof FileText }[] = [
   { value: 'auto', label: 'All', icon: Search },
   { value: 'documents', label: 'Docs', icon: FileText },
-  { value: 'database', label: 'DB', icon: Database },
 ];
+
+// The All / Docs toggle is hidden: database views are not offered in the picker,
+// so 'All' and 'Docs' searched the same documents. Queries use 'auto'.
+// Set to true to show the toggle again.
+const SHOW_SOURCE_SELECTOR = false;
 
 export function ContextPicker({ selection, onSelectionChange }: ContextPickerProps) {
   const [showFilePicker, setShowFilePicker] = useState(false);
@@ -354,23 +358,68 @@ export function ContextPicker({ selection, onSelectionChange }: ContextPickerPro
         'flex items-center gap-2 px-4 py-2 bg-card/50 border-b border-border transition-all',
         !hasSelection && 'py-1.5'
       )}>
-        {/* Source Selector */}
-        <div className="flex items-center rounded-lg bg-muted p-0.5">
-          {SOURCE_OPTIONS.map(opt => (
-            <button
-              key={opt.value}
-              onClick={() => setSourceFilter(opt.value)}
-              className={clsx(
-                'flex items-center gap-1 px-2 py-1 rounded text-xs font-medium transition-colors',
-                selection.source_filter === opt.value
-                  ? 'bg-blue-500/20 text-blue-400'
-                  : 'text-muted-foreground hover:text-foreground'
-              )}
-            >
-              <opt.icon className="w-3 h-3" />
-              {opt.label}
-            </button>
-          ))}
+        {/* Source Selector (All / Docs) - hidden, see SHOW_SOURCE_SELECTOR */}
+        {SHOW_SOURCE_SELECTOR && (
+          <div className="flex items-center rounded-lg bg-muted p-0.5">
+            {SOURCE_OPTIONS.map(opt => (
+              <button
+                key={opt.value}
+                onClick={() => setSourceFilter(opt.value)}
+                className={clsx(
+                  'flex items-center gap-1 px-2 py-1 rounded text-xs font-medium transition-colors',
+                  selection.source_filter === opt.value
+                    ? 'bg-blue-500/20 text-blue-400'
+                    : 'text-muted-foreground hover:text-foreground'
+                )}
+              >
+                <opt.icon className="w-3 h-3" />
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Department Dropdown - first: choosing a department also narrows the [+ Files] list */}
+        <div className="relative" ref={deptDropdownRef}>
+          <button
+            onClick={() => setShowDeptDropdown(!showDeptDropdown)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-muted hover:bg-muted text-sm transition-colors"
+          >
+            <FolderOpen className="w-4 h-4" />
+            <span>{selection.department || 'All Depts'}</span>
+            <ChevronDown className="w-4 h-4" />
+          </button>
+
+          {showDeptDropdown && (
+            <div className="absolute bottom-full left-0 mb-2 w-48 bg-card rounded-xl border border-border shadow-xl z-50 py-1">
+              <button
+                onClick={() => setDepartment(null)}
+                className={clsx(
+                  'w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-muted text-left',
+                  !selection.department && 'text-blue-400'
+                )}
+              >
+                <FolderOpen className="w-4 h-4" />
+                All Departments
+                {!selection.department && <Check className="w-4 h-4 ml-auto" />}
+              </button>
+              <div className="h-px bg-muted my-1" />
+              {departments.map(dept => (
+                <button
+                  key={dept}
+                  onClick={() => setDepartment(dept)}
+                  className={clsx(
+                    'w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-muted text-left',
+                    selection.department === dept && 'text-blue-400'
+                  )}
+                >
+                  <FolderOpen className="w-4 h-4" />
+                  {dept}
+                  {selection.department === dept && <Check className="w-4 h-4 ml-auto" />}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Add Files Button (visible for auto/documents source) */}
@@ -462,7 +511,7 @@ export function ContextPicker({ selection, onSelectionChange }: ContextPickerPro
         )}
 
         {/* Add Views Button (visible for auto/database source) */}
-        {(selection.source_filter === 'auto' || selection.source_filter === 'database') && (
+        {false && (
           <div className="relative" ref={viewPickerRef}>
             <button
               onClick={() => setShowViewPicker(!showViewPicker)}
@@ -654,49 +703,6 @@ export function ContextPicker({ selection, onSelectionChange }: ContextPickerPro
 
         {/* Spacer */}
         <div className="flex-1" />
-
-        {/* Department Dropdown */}
-        <div className="relative" ref={deptDropdownRef}>
-          <button
-            onClick={() => setShowDeptDropdown(!showDeptDropdown)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-muted hover:bg-muted text-sm transition-colors"
-          >
-            <FolderOpen className="w-4 h-4" />
-            <span>{selection.department || 'All Depts'}</span>
-            <ChevronDown className="w-4 h-4" />
-          </button>
-
-          {showDeptDropdown && (
-            <div className="absolute bottom-full right-0 mb-2 w-48 bg-card rounded-xl border border-border shadow-xl z-50 py-1">
-              <button
-                onClick={() => setDepartment(null)}
-                className={clsx(
-                  'w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-muted text-left',
-                  !selection.department && 'text-blue-400'
-                )}
-              >
-                <FolderOpen className="w-4 h-4" />
-                All Departments
-                {!selection.department && <Check className="w-4 h-4 ml-auto" />}
-              </button>
-              <div className="h-px bg-muted my-1" />
-              {departments.map(dept => (
-                <button
-                  key={dept}
-                  onClick={() => setDepartment(dept)}
-                  className={clsx(
-                    'w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-muted text-left',
-                    selection.department === dept && 'text-blue-400'
-                  )}
-                >
-                  <FolderOpen className="w-4 h-4" />
-                  {dept}
-                  {selection.department === dept && <Check className="w-4 h-4 ml-auto" />}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
 
         {/* Clear All Button */}
         {hasSelection && (

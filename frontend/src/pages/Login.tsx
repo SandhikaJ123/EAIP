@@ -8,16 +8,49 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/stores/authStore';
 import { useSettingsStore } from '@/stores/settingsStore';
+import { setEaipTokens } from '@/lib/eaipApi';
 import { Brain, Eye, EyeOff, Loader2 } from 'lucide-react';
+
+const SSO_ERROR_MESSAGES: Record<string, string> = {
+  invalid_state: 'Sign-in session expired. Please try again.',
+  token_exchange_failed: 'Microsoft sign-in could not be completed. Contact your administrator.',
+  no_email: 'That Microsoft account has no email address associated with it.',
+  account_inactive: 'Your account is inactive. Contact your administrator.',
+  missing_code: 'Sign-in was cancelled.',
+  unexpected: 'Something went wrong during sign-in. Please try again.',
+};
 
 export function Login() {
   const navigate = useNavigate();
-  const { login, isAuthenticated, error, clearError } = useAuthStore();
-  
+  const { login, isAuthenticated, error, clearError, checkAuth } = useAuthStore();
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [ssoError, setSsoError] = useState<string | null>(null);
+
+  // Microsoft SSO: the backend redirects back here with tokens in the query
+  // string. Store them the same way password login does, strip them out of the
+  // address bar, then load the user — the effect below handles navigation.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const ssoErrorCode = params.get('sso_error');
+    const access = params.get('access_token');
+    const refresh = params.get('refresh_token');
+
+    if (ssoErrorCode) {
+      setSsoError(SSO_ERROR_MESSAGES[ssoErrorCode] ?? `Sign-in failed (${ssoErrorCode}).`);
+      window.history.replaceState({}, '', '/login');
+      return;
+    }
+
+    if (access && refresh) {
+      setEaipTokens(access, refresh);
+      window.history.replaceState({}, '', '/login');
+      checkAuth();
+    }
+  }, [checkAuth]);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -30,6 +63,7 @@ export function Login() {
     if (!email || !password) return;
 
     setIsSubmitting(true);
+    setSsoError(null);
     clearError();
 
     try {
@@ -169,9 +203,9 @@ export function Login() {
               </div>
 
               {/* Error message */}
-              {error && (
+              {(error || ssoError) && (
                 <div className="p-3 rounded-lg bg-red-500/20 border border-red-500/30 text-red-200 text-sm">
-                  {error}
+                  {error || ssoError}
                 </div>
               )}
 
@@ -192,7 +226,30 @@ export function Login() {
               </button>
             </form>
 
-            
+            {/* Microsoft SSO */}
+            <div className="mt-5">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="flex-1 h-px bg-border" />
+                <span className="text-xs text-muted-foreground">or</span>
+                <div className="flex-1 h-px bg-border" />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  window.location.href = '/api/v1/auth/microsoft/login';
+                }}
+                className="w-full py-3 px-4 rounded-xl bg-muted/50 border border-border text-foreground text-sm font-medium hover:bg-muted focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all flex items-center justify-center gap-2.5"
+              >
+                <svg width="16" height="16" viewBox="0 0 21 21" aria-hidden="true">
+                  <rect x="1" y="1" width="9" height="9" fill="#f25022" />
+                  <rect x="11" y="1" width="9" height="9" fill="#7fba00" />
+                  <rect x="1" y="11" width="9" height="9" fill="#00a4ef" />
+                  <rect x="11" y="11" width="9" height="9" fill="#ffb900" />
+                </svg>
+                Sign in with Microsoft
+              </button>
+            </div>
           </div>
 
           {/* Footer */}

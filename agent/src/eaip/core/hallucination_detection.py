@@ -365,7 +365,7 @@ async def verify_response_grounding(
     
     # Build source text for comparison
     source_text = "\n\n".join([
-        chunk.get("text", "")[:1000]
+        chunk.get("text", "")  # full chunk (was [:1000], which hid numbers later in a chunk)
         for chunk in sources[:5]
     ])
     
@@ -449,12 +449,23 @@ def _verify_grounding_heuristic(
     
     hallucinated = []
     
-    # Check for numbers (potential policy figures)
-    numbers_in_response = re.findall(r'\b\d+(?:,\d{3})*(?:\.\d+)?\s*(?:lakhs?|crores?|days?|hours?|%|percent)?\b', response_lower)
-    for num in numbers_in_response:
-        num_clean = re.sub(r'[,\s]', '', num)
-        if num_clean not in source_lower and len(num_clean) > 1:
-            hallucinated.append(f"Number '{num}' not found in sources")
+    # Check for numbers (potential policy figures).
+    # Compare the NUMBER itself, ignoring thousands separators and spacing, on both
+    # sides. The old check turned "14 days" into "14days" and looked for that in the
+    # source (which says "14 days"), so most correct answers were flagged.
+    response_nc = response_lower.replace(",", "")
+    source_nc = source_lower.replace(",", "")
+    _unit_re = r'\s*(%|percent|lakhs?|crores?|days?|hours?|weeks?|months?|years?)?'
+    _seen_numbers = set()
+    for m in re.finditer(r'(?<![\d.])(\d+(?:\.\d+)?)(?![\d.])' + _unit_re, response_nc):
+        num, unit = m.group(1), m.group(2)
+        if len(num) < 2 and not unit:
+            continue  # bare single digits (e.g. "[Source 1]") are too common to check
+        if num in _seen_numbers:
+            continue
+        _seen_numbers.add(num)
+        if not re.search(r'(?<![\d.])' + re.escape(num) + r'(?![\d.])', source_nc):
+            hallucinated.append(f"Number '{m.group(0).strip()}' not found in sources")
     
     # Check for specific names (potential hallucinated people)
     # Look for "name + title" patterns

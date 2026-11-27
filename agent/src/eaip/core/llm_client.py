@@ -157,6 +157,9 @@ HAIKU_INTENTS = {
     "conversational",    # Simple chat - Haiku is fast enough
     "greeting",          # Hi/hello - definitely fast path
     "followup_simple",   # Simple follow-ups like "yes", "no", "thanks"
+    "query_understanding",  # Query understanding step - Haiku for speed
+    "followup_suggestions",  # Suggested follow-up questions - Haiku for speed
+    "rerank_scoring",  # Reranking relevance scores (0-10) - Haiku for speed
 }
 
 # Complex intents that REQUIRE Sonnet for quality (unchanged behavior):
@@ -231,6 +234,25 @@ def _get_token_cap(intent: str) -> int:
 # ═══════════════════════════════════════════════════════════════════════════════
 
 
+# Shared HTTP client: built once per event loop and reused for every Claude call,
+# instead of building a new client (and a new secure connection) each time.
+_SHARED_HTTP_CLIENTS = None
+
+
+def _get_shared_http_client():
+    import asyncio
+    import weakref
+    global _SHARED_HTTP_CLIENTS
+    if _SHARED_HTTP_CLIENTS is None:
+        _SHARED_HTTP_CLIENTS = weakref.WeakKeyDictionary()
+    loop = asyncio.get_running_loop()
+    client = _SHARED_HTTP_CLIENTS.get(loop)
+    if client is None or client.is_closed:
+        client = httpx.AsyncClient(timeout=60.0)
+        _SHARED_HTTP_CLIENTS[loop] = client
+    return client
+
+
 async def _call_anthropic(
     model: str,
     messages: list[LLMMessage],
@@ -272,28 +294,28 @@ async def _call_anthropic(
     if tools:
         payload["tools"] = tools
     
-    async with httpx.AsyncClient(timeout=60.0) as client:  # Reduced from 120s
-        response = await client.post(url, headers=headers, json=payload)
+    client = _get_shared_http_client()  # reuse one connection (was: new AsyncClient per call)
+    response = await client.post(url, headers=headers, json=payload)
         
-        # Don't retry 4xx errors (client errors like wrong model name)
-        if 400 <= response.status_code < 500:
-            try:
-                error_detail = response.json()
-            except Exception:
-                error_detail = {}
+    # Don't retry 4xx errors (client errors like wrong model name)
+    if 400 <= response.status_code < 500:
+        try:
+            error_detail = response.json()
+        except Exception:
+            error_detail = {}
             
-            error_message = error_detail.get('error', {}).get('message', 'Unknown error')
-            log.error("anthropic_client_error", status=response.status_code, detail=error_detail)
+        error_message = error_detail.get('error', {}).get('message', 'Unknown error')
+        log.error("anthropic_client_error", status=response.status_code, detail=error_detail)
             
-            # ENHANCEMENT: Mark billing/credit errors for immediate fallback
-            # This prevents wasting time on retries that will consistently fail
-            if _is_immediate_fallback_error(error_message):
-                raise BillingError(f"Anthropic API error {response.status_code}: {error_message}")
+        # ENHANCEMENT: Mark billing/credit errors for immediate fallback
+        # This prevents wasting time on retries that will consistently fail
+        if _is_immediate_fallback_error(error_message):
+            raise BillingError(f"Anthropic API error {response.status_code}: {error_message}")
             
-            raise ValueError(f"Anthropic API error {response.status_code}: {error_message}")
+        raise ValueError(f"Anthropic API error {response.status_code}: {error_message}")
         
-        response.raise_for_status()
-        data = response.json()
+    response.raise_for_status()
+    data = response.json()
     
     # Extract content
     content = ""
@@ -536,6 +558,14 @@ async def call_sonnet(
 ) -> tuple[str, float]:
     """Call Sonnet-tier model (smarter, costlier). Default increased for complete responses."""
     return await call_llm(messages, intent="doc_compare", max_tokens=max_tokens, temperature=temperature, tools=tools)
+
+async def call_understanding(
+    messages: list[LLMMessage],
+    max_tokens: int = 800,
+    temperature: float = 0.0,
+) -> tuple[str, float]:
+    """Call Haiku for the query understanding step only."""
+    return await call_llm(messages, intent="query_understanding", max_tokens=max_tokens, temperature=temperature)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

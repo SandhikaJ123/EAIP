@@ -13,6 +13,11 @@ from ..db.models import Document
 
 logger = structlog.get_logger(__name__)
 
+# Fixed namespace for piece ids: the same document + piece number always gives
+# the same id, so re-indexing REPLACES pieces instead of adding duplicates.
+# Never change this value (it would make every piece look new again).
+_POINT_NAMESPACE = uuid.UUID("6f1c2b7e-3d4a-5e8f-9a0b-1c2d3e4f5a6b")
+
 
 async def delete_document_vectors(doc_id: str) -> dict:
     """
@@ -54,6 +59,48 @@ async def index_documents_to_qdrant(documents: list, db=None) -> dict:
         except Exception as e:
             results["errors"].append(str(e))
     return results
+
+
+# Ollama's embedding model (mxbai-embed-large) reads about 512 tokens. A longer piece
+# (e.g. a big table) makes it answer "500 Internal Server Error", and the piece was
+# left out of search. On such an error, embed a shorter version instead; the FULL
+# piece text is still stored for Claude to read.
+_EMBED_FALLBACK_LENGTHS = (1500, 800, 400)
+
+
+def _squeeze_for_embedding(text):
+    """Shrink token-heavy filler: dot leaders in tables of contents, long runs of
+    underscores/dashes/spaces. Only used for the embedding numbers."""
+    import re
+    t = re.sub(r"(?:\.\s*){4,}", " ... ", text)      # ........  ->  ...
+    t = re.sub(r"([_\-=*~])\1{3,}", r"\1", t)          # ______    ->  _
+    t = re.sub(r"[ \t]{2,}", " ", t)                  # many spaces -> one
+    return t.strip()
+
+
+async def _embed_with_fallback(embed_query, text, log, chunk_idx):
+    try:
+        return await embed_query(text)
+    except Exception as first_error:
+        # Only a server error (5xx) means "this text is too much". Anything else,
+        # e.g. Ollama not running, is raised immediately exactly as before.
+        status = getattr(getattr(first_error, "response", None), "status_code", None)
+        if status is None or status < 500:
+            raise
+        squeezed = _squeeze_for_embedding(text)
+        candidates = []
+        if squeezed != text:
+            candidates.append(squeezed)
+        candidates += [squeezed[:n] for n in _EMBED_FALLBACK_LENGTHS if len(squeezed) > n]
+        for candidate in candidates:
+            try:
+                embedding = await embed_query(candidate)
+                log.info("embedding_used_shortened_text", chunk_idx=chunk_idx,
+                         original_length=len(text), used_length=len(candidate))
+                return embedding
+            except Exception:
+                continue
+        raise first_error
 
 
 async def index_single_document_to_qdrant(document: Document, db=None) -> dict:
@@ -135,6 +182,7 @@ async def index_single_document_to_qdrant(document: Document, db=None) -> dict:
         # Step 4: Generate embeddings and upsert to Qdrant in batches
         batch_size = 50
         points_created = 0
+        indexed_ids = []  # ids written in this run (used to remove old pieces afterwards)
         consecutive_failures = 0
         max_consecutive_failures = 5  # Stop after 5 consecutive failures
         
@@ -160,7 +208,7 @@ async def index_single_document_to_qdrant(document: Document, db=None) -> dict:
                 
                 try:
                     # Generate embedding
-                    embedding = await embed_query(chunk_text)
+                    embedding = await _embed_with_fallback(embed_query, chunk_text, log, chunk_idx)
                     
                     # Check if we got a valid embedding (not all zeros)
                     if all(v == 0.0 for v in embedding[:10]):
@@ -175,7 +223,8 @@ async def index_single_document_to_qdrant(document: Document, db=None) -> dict:
                     consecutive_failures = 0
                     
                     # Create point with metadata
-                    point_id = str(uuid.uuid4())
+                    # Fixed id (was uuid4, which made every re-index ADD a new copy)
+                    point_id = str(uuid.uuid5(_POINT_NAMESPACE, f"{document.doc_id}:{chunk_idx}"))
                     point = PointStruct(
                         id=point_id,
                         vector=embedding,
@@ -208,6 +257,7 @@ async def index_single_document_to_qdrant(document: Document, db=None) -> dict:
                     points=points,
                 )
                 points_created += len(points)
+                indexed_ids.extend(str(p.id) for p in points)
                 log.info("batch_indexed", batch_num=i // batch_size + 1, points=len(points))
                 # Progressive update so the frontend progress bar reflects real progress
                 try:
@@ -218,6 +268,26 @@ async def index_single_document_to_qdrant(document: Document, db=None) -> dict:
                 except Exception:
                     pass  # Non-fatal — final update below is authoritative
         
+        # Step 4.5: Remove this document's OLD pieces - only after EVERY piece was
+        # stored. If indexing stopped part-way, the old pieces are kept so the
+        # document stays searchable (a later successful re-index cleans up).
+        if indexed_ids and points_created == len(chunks):
+            try:
+                from qdrant_client.models import Filter, FieldCondition, MatchValue, HasIdCondition
+                client.delete(
+                    collection_name=collection_name,
+                    points_selector=Filter(
+                        must=[FieldCondition(key="doc_id", match=MatchValue(value=document.doc_id))],
+                        must_not=[HasIdCondition(has_id=indexed_ids)],
+                    ),
+                )
+                log.info("old_vectors_removed", kept=len(indexed_ids))
+            except Exception as e:
+                log.warning("old_vector_cleanup_failed", error=str(e))
+        elif points_created:
+            log.warning("old_vector_cleanup_skipped_partial_index",
+                        created=points_created, expected=len(chunks))
+
         # Step 5: Update document status
         doc = db.query(Document).filter(Document.doc_id == document.doc_id).first()
         if doc:

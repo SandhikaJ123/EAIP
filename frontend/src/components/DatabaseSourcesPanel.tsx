@@ -776,7 +776,6 @@ export function DatabaseSourcesPanel({ onViewsUpdated }: DatabaseSourcesPanelPro
                     <option value="L1">L1 - All Staff</option>
                     <option value="L2">L2 - Manager+</option>
                     <option value="L3">L3 - Senior+</option>
-                    <option value="L4">L4 - Admin Only</option>
                   </select>
                 </div>
               </div>

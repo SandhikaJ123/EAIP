@@ -229,7 +229,7 @@ async def get_sharepoint_auth_url(
         raise HTTPException(status_code=404, detail="Configuration not found")
     
     # Build redirect URI (adjust for your deployment)
-    redirect_uri = f"http://localhost:8000/api/v1/sharepoint/callback"
+    redirect_uri = f"{_eaip_public_api_url()}/api/v1/sharepoint/callback"
     
     auth_url = sharepoint_service.get_auth_url(
         config_id=config.id,
@@ -257,19 +257,19 @@ async def sharepoint_oauth_callback(
         logger.error("sharepoint_oauth_error", error=error, description=error_description)
         # Redirect to frontend with error
         return RedirectResponse(
-            url=f"http://localhost:5900/documents?sharepoint_error={error}"
+            url=f"{_eaip_frontend_url()}/documents?sharepoint_error={error}"
         )
     
     # Get config by ID (passed in state)
     config = db.get(SharePointConfig, state)
     if not config:
         return RedirectResponse(
-            url="http://localhost:5900/documents?sharepoint_error=config_not_found"
+            url=f"{_eaip_frontend_url()}/documents?sharepoint_error=config_not_found"
         )
     
     try:
         # Exchange code for tokens
-        redirect_uri = f"http://localhost:8000/api/v1/sharepoint/callback"
+        redirect_uri = f"{_eaip_public_api_url()}/api/v1/sharepoint/callback"
         tokens = await sharepoint_service.exchange_code_for_token(
             config_id=config.id,
             auth_code=code,
@@ -290,13 +290,13 @@ async def sharepoint_oauth_callback(
         
         # Redirect to frontend with success
         return RedirectResponse(
-            url=f"http://localhost:5900/documents?sharepoint_connected={config.id}"
+            url=f"{_eaip_frontend_url()}/documents?sharepoint_connected={config.id}"
         )
         
     except Exception as e:
         logger.error("sharepoint_token_exchange_failed", error=str(e))
         return RedirectResponse(
-            url=f"http://localhost:5900/documents?sharepoint_error=token_exchange_failed"
+            url=f"{_eaip_frontend_url()}/documents?sharepoint_error=token_exchange_failed"
         )
 
 
@@ -725,3 +725,15 @@ async def upload_documents_to_sharepoint(
         failed=results["failed"],
         errors=results["errors"],
     )
+
+
+def _eaip_public_api_url():
+    """Base address for SharePoint callbacks (EAIP_PUBLIC_API_URL in .env)."""
+    import os
+    return os.getenv("EAIP_PUBLIC_API_URL", "https://localhost:8000").rstrip("/")
+
+
+def _eaip_frontend_url():
+    """Address users return to after SharePoint sign-in (EAIP_FRONTEND_URL in .env)."""
+    import os
+    return os.getenv("EAIP_FRONTEND_URL", "https://localhost:4554").rstrip("/")

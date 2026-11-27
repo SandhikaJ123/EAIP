@@ -48,7 +48,7 @@ from collections import Counter
 import httpx
 import structlog
 
-from .llm_client import call_haiku, call_sonnet, stream_haiku
+from .llm_client import call_haiku, call_sonnet, stream_haiku, call_understanding
 from ..config import get_settings
 
 logger = structlog.get_logger()
@@ -1123,7 +1123,7 @@ RESPONSE FORMAT - JSON ONLY
   "secondary_output_format": "word|excel|pdf|email|null",
   "chained": true/false,
   "confidence": 0.0-1.0,
-  "reasoning": "step-by-step reasoning explaining the classification",
+    "reasoning": "one short phrase, maximum 12 words",
   "search_topic": "Core document topic for vector search, stripped of organization/company/bank names. Used to avoid company names dominating the embedding. Examples: 'sysarc leave policy' → 'leave policy', 'ADCB credit risk guidelines' → 'credit risk guidelines', 'what is the SBI loan policy' → 'loan policy', 'tell me about HDFC NPA policy' → 'NPA policy'. If no org name is present in the query, return null. Return null for greetings, analytics, or web queries."
 }
 
@@ -1253,7 +1253,7 @@ _UNDERSTANDING_CACHE: dict[str, QueryUnderstanding] = {}
 _CACHE_MAX_SIZE = 1000
 # Bump this string whenever the system prompt or QueryUnderstanding schema changes —
 # all existing cached entries become cache misses automatically.
-_CACHE_VERSION = "v3-copilot-level-rewriting"
+_CACHE_VERSION = "v4-short-reasoning"
 
 
 def _cache_key(query: str, selected_doc_names: list[str], department: str, has_history: bool) -> str:
@@ -1450,11 +1450,12 @@ Analyze this query completely. Respond with JSON only."""
         try:
             for attempt in range(max_retries + 1):
                 try:
-                    # ENTERPRISE: Use Sonnet for query understanding for better accuracy
-                    # Sonnet provides superior intent classification and entity extraction
+                    # SPEED: Use Haiku (via call_understanding) for query understanding.
+                    # Sonnet took ~9s for this step. If Haiku's confidence is below 0.60,
+                    # the escalation block further down still re-asks Sonnet.
                     # NOTE: Timeout increased to 30s to handle large system prompts (38KB)
                     response, cost = await asyncio.wait_for(
-                        call_sonnet(
+                        call_understanding(
                             messages=[
                                 {"role": "system", "content": _UNIFIED_SYSTEM_PROMPT},
                                 {"role": "user", "content": user_message},

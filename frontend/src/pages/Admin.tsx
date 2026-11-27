@@ -838,7 +838,6 @@ function UsersView({
               <option value="L1">L1 - Basic</option>
               <option value="L2">L2 - Standard</option>
               <option value="L3">L3 - Elevated</option>
-              <option value="L4">L4 - Full</option>
             </select>
           </div>
           <div>
@@ -1365,14 +1364,17 @@ function UsersView({
                   <label className="block text-sm font-medium text-muted-foreground mb-1">
                     Department *
                   </label>
-                  <input
-                    type="text"
+                  <select
                     required
                     value={formData.department}
                     onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-muted border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="Engineering"
-                  />
+                    className="w-full px-4 py-2.5 rounded-xl bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="">Select department</option>
+                    {["MGMT", "HR", "IT", "FIN", "OTHERS", "ADMIN"].map(d => (
+                      <option key={d} value={d}>{d}</option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>
@@ -1422,7 +1424,6 @@ function UsersView({
                     <option value="L1">L1 - Basic</option>
                     <option value="L2">L2 - Standard</option>
                     <option value="L3">L3 - Elevated</option>
-                    <option value="L4">L4 - Full</option>
                   </select>
                 </div>
               </div>

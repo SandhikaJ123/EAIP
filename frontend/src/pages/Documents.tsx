@@ -279,7 +279,7 @@ export function Documents() {
             <Cloud className="w-4 h-4" />
             SharePoint
           </button>
-          {isAdmin && (
+          {false && (
             <button
               onClick={() => setActiveTab('database')}
               className={clsx(
@@ -629,7 +629,6 @@ export function Documents() {
                   <option value="L1">L1 - Public</option>
                   <option value="L2">L2 - Internal</option>
                   <option value="L3">L3 - Confidential</option>
-                  <option value="L4">L4 - Restricted</option>
                 </select>
               </div>
 

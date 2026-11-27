@@ -182,6 +182,10 @@ def _tokenize(text: str) -> list[str]:
         'off', 'over', 'under', 'again', 'further', 'then', 'once', 'here',
         'there', 'any', 'me', 'my', 'your', 'you', 'we', 'our', 'us', 'tell',
         'show', 'give', 'explain', 'describe', 'please', 'help', 'want', 'know',
+        # Document-vocabulary words: present in most corporate document titles,
+        # so they match everything and discriminate nothing.
+        'policy', 'policies', 'document', 'documents', 'procedure', 'procedures',
+        'guideline', 'guidelines', 'manual', 'plan', 'report', 'version',
     }
     
     # Filter
@@ -924,9 +928,9 @@ async def discover_relevant_documents(
         m = info["metadata_score"]
         v = info["vector_score"]
         if m > 0:
-            combined = 0.65 * m + 0.35 * v
+            combined = 0.35 * m + 0.65 * v
         else:
-            combined = 0.5 * v   # pure vector — penalised; needs v >= 0.70 to clear threshold
+            combined = 0.85 * v   # pure vector - mild penalty only; content can still win
         if combined >= MIN_COMBINED_SCORE:
             candidates.append({**info, "relevance_score": round(combined, 4)})
 

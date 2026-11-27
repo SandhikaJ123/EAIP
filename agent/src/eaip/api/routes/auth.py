@@ -103,7 +103,6 @@ def _get_permitted_levels(access_level: str) -> list[str]:
         "L1": ["L1"],
         "L2": ["L1", "L2"],
         "L3": ["L1", "L2", "L3"],
-        "L4": ["L1", "L2", "L3", "L4"],
     }
     return level_map.get(access_level, ["L1"])
 

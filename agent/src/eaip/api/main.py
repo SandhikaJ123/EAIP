@@ -264,13 +264,14 @@ async def request_logging_middleware(request: Request, call_next) -> Response:
 
 
 # Import and register routers
-from .routes import auth, conversations, query, documents, admin, health, sharepoint, db_sources
+from .routes import auth, auth_microsoft, conversations, query, documents, admin, health, sharepoint, db_sources
 from .routes import settings as settings_routes
 
 router = app.router
 
 app.include_router(health.router, tags=["Health"])
 app.include_router(auth.router, prefix="/api/v1/auth", tags=["Authentication"])
+app.include_router(auth_microsoft.router, prefix="/api/v1", tags=["Auth - Microsoft SSO"])
 app.include_router(conversations.router, prefix="/api/v1/conversations", tags=["Conversations"])
 app.include_router(query.router, prefix="/api/v1/query", tags=["Query"])
 app.include_router(documents.router, prefix="/api/v1/documents", tags=["Documents"])

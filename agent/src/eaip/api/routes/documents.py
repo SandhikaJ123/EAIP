@@ -294,31 +294,10 @@ async def list_departments(
     
     Departments are dynamically populated exclusively from SharePoint folder names.
     """
-    from ...db.models import SharePointFolder
-    
+    ALLOWED_DEPARTMENTS = ["MGMT", "HR", "IT", "FIN", "OTHERS", "ADMIN"]
+
     if user.is_super_admin:
-        # Get departments ONLY from SharePoint folders
-        sp_folder_depts = db.query(SharePointFolder.department).distinct().all()
-        sp_folder_names = db.query(SharePointFolder.folder_name).distinct().all()
-        
-        # Only include departments that exist in SharePoint folders
-        all_depts = set()
-        
-        # Add SharePoint folder departments
-        for d in sp_folder_depts:
-            if d[0]:
-                all_depts.add(d[0].upper())
-        
-        # Add SharePoint folder names (folder names become departments)
-        for d in sp_folder_names:
-            if d[0] and d[0].upper() != 'ROOT':  # Skip 'Root' folder
-                all_depts.add(d[0].upper())
-        
-        # Only add GENERAL as fallback if no SharePoint folders exist
-        if not all_depts:
-            all_depts.add("GENERAL")
-        
-        departments = sorted(list(all_depts))
+        departments = ALLOWED_DEPARTMENTS
     else:
         # Non-admin users only see their own department
         departments = [user.department]

@@ -679,6 +679,14 @@ async def document_query(
         "query_type": "factual",
     }
 
+    # The question to ANSWER is what the user typed (raw_query), not the enriched
+    # version used for searching. The enriched version adds extra topics
+    # ("including X, Y, Z"), which made answers list unasked topics as "not found".
+    _answer_question = raw_query.strip() if raw_query and raw_query.strip() else query
+    logger.info("answer_question_selected",
+                used_original=bool(raw_query and raw_query.strip()),
+                answer_question=_answer_question[:80])
+
     try:
         settings = get_settings()
 
@@ -1124,6 +1132,9 @@ Please try:
                 doc_ids=selected_ids,
                 max_chunks_per_doc=50,  # Limit to avoid context overflow
             )
+            # Take pieces from each selected file in turn, so the first file cannot
+            # fill every slot and push the other files out of the summary/comparison.
+            chunks = _interleave_by_document(chunks)
             
             logger.info("retrieved_all_chunks_for_summary", 
                        chunk_count=len(chunks) if chunks else 0)
@@ -1134,7 +1145,7 @@ Please try:
                 result["low_confidence"] = False
                 
                 # Skip to generation (no reranking needed for full document summary)
-                answer, cost = await generate_with_context(query, chunks, user, intent, compressed_history, db)
+                answer, cost = await generate_with_context(_answer_question, chunks, user, intent, compressed_history, db)
                 result["answer"] = answer
                 result["cost_usd"] += cost
                 
@@ -1473,7 +1484,7 @@ Please try:
                 result["cost_usd"] += compression_cost
             
             # Step 3.6: Detect conflicts in retrieved chunks
-            conflicts, conflict_message = check_for_conflicts(chunks)
+            conflicts, conflict_message = [], ''  # DISABLED: false positives on unrelated numbers
             if conflicts:
                 logger.info(
                     "conflicts_detected_in_chunks",
@@ -1507,7 +1518,7 @@ Please try:
         if chunks:
             await _emit_progress(status_queue, "Generating response...", "Calling AI model")
             
-            answer, cost = await generate_with_context(query, chunks, user, intent, compressed_history, db)
+            answer, cost = await generate_with_context(_answer_question, chunks, user, intent, compressed_history, db)
             result["answer"] = answer
             result["cost_usd"] += cost
             
@@ -1615,7 +1626,7 @@ Please try:
                         f"Answer ONLY using exact facts and quotes from the provided documents. "
                         f"If the answer is not explicitly in the documents, say so clearly. "
                         f"Do not add any information not in the sources. "
-                        f"Question: {query}"
+                        f"Question: {_answer_question}"
                     )
                     _retry_answer, _retry_cost = await generate_with_context(
                         _strict_query, chunks, user, intent, compressed_history, db
@@ -2105,6 +2116,30 @@ async def _rerank_with_cohere(query: str, chunks: list[dict], top_k: int) -> lis
     return reranked
 
 
+def _interleave_by_document(chunks: list[dict]) -> list[dict]:
+    """
+    Reorder pieces so documents take turns: A1, B1, C1, A2, B2, C2, ...
+    Each document keeps its own piece order. Used when ALL pieces of several
+    selected files are summarised or compared, so a later limit on the number
+    of pieces cuts every file fairly instead of dropping whole files.
+    """
+    if not chunks:
+        return chunks
+    by_doc: dict = {}
+    for c in chunks:
+        by_doc.setdefault(c.get("doc_id"), []).append(c)
+    if len(by_doc) < 2:
+        return chunks
+    out, i = [], 0
+    longest = max(len(v) for v in by_doc.values())
+    while i < longest:
+        for pieces in by_doc.values():
+            if i < len(pieces):
+                out.append(pieces[i])
+        i += 1
+    return out
+
+
 async def generate_with_context(
     query: str,
     chunks: list[dict],
@@ -2131,7 +2166,10 @@ async def generate_with_context(
     
     # Build context from chunks with smart formatting
     context_parts = []
-    _max_chunks = 12 if intent in ("comparison", "doc_compare", "summary", "doc_summarise", "doc_extract") else 5
+    # Summaries / comparisons need the whole of each selected file: 30 pieces fit two or
+    # three policies completely (was 12, which cut off the second file). Normal
+    # questions keep 5 - more would only add unrelated text.
+    _max_chunks = 30 if intent in ("comparison", "compare", "doc_compare", "summary", "doc_summarise", "doc_extract") else 5
     for i, chunk in enumerate(chunks[:_max_chunks], 1):
         text = chunk.get("text", "")
         # Scan for injection
@@ -2302,32 +2340,23 @@ async def generate_with_context(
    
 2. Do NOT generate alternative content, suggestions, or general guidance when answer is missing
 3. Do NOT cite a document that doesn't contain the specific answer
-4. If partial information exists, clearly mark what IS and IS NOT found
+4. If partial information exists for what the user asked, clearly mark what IS and IS NOT found. Only mention missing information for things the user actually asked about - never list other topics as "not found"
 
-**REQUIRED FORMAT (use HTML for tables and structure):**
+**RESPONSE LENGTH - MATCH THE QUESTION:**
 
-<h2><strong>[Topic/Question Summary]</strong></h2>
+Answer what was asked, then stop. Do not volunteer related information the
+user did not request.
 
-<p>[Direct answer based ONLY on what's in the documents]</p>
+- Single factual question -> one or two sentences, no headings, no table.
+  Example: <p>Privileged accounts rotate every <strong>45 days</strong>. - <em>[Source 1]</em></p>
+- Question about several items, or asking to list or compare -> a short HTML
+  table or bullet list, covering only the items asked about.
+- Broad question ("what is this document about") -> headings are appropriate.
 
-<h3><strong>From the Documents</strong></h3>
-<ul>
-  <li><strong>Key Finding 1</strong>: [Exact info from source] — <em>[Source N]</em></li>
-  <li><strong>Key Finding 2</strong>: [Exact info from source] — <em>[Source N]</em></li>
-</ul>
-
-<h3><strong>Details</strong></h3>
-<table>
-  <thead>
-    <tr><th>Attribute</th><th>Value (from document)</th><th>Source</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Field 1</td><td>Exact value</td><td>[Source N]</td></tr>
-  </tbody>
-</table>
-
-<hr>
-<p>📌 <em>Source: [Document Name(s)]</em></p>
+Only use <h2>/<h3> when the answer genuinely has multiple sections.
+Only add the source footer on multi-section answers.
+Always cite inline as - <em>[Source N]</em>.
+Use HTML <table> tags for tables, never markdown pipe tables.
 
 **FORBIDDEN (WILL BE FLAGGED AS HALLUCINATION):**
 - Do NOT generate SQL queries unless they appear in the documents

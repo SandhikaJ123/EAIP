@@ -470,6 +470,28 @@ async def download_file(
     return save_path
 
 
+_LEVEL_FROM_FOLDER = {
+    "public": "L1", "internal": "L2", "confidential": "L3",
+    "l1": "L1", "l2": "L2", "l3": "L3",
+}
+
+
+def _level_from_path(sp_path: str, default: str) -> str:
+    """Infer access level from the SharePoint folder path.
+
+    Recognises both the descriptive names (Public/Internal/Confidential)
+    and the older L1/L2/L3 form. Falls back to the folder default.
+    """
+    if not sp_path:
+        return default
+    for part in reversed(sp_path.replace("\\", "/").split("/")):
+        token = part.strip().lower()
+        for key, level in _LEVEL_FROM_FOLDER.items():
+            if token == key or token.endswith(f" {key} kb") or token.endswith(f" {key}"):
+                return level
+    return default
+
+
 async def sync_folder(
     config: SharePointConfig,
     folder: SharePointFolder,
@@ -551,9 +573,10 @@ async def sync_folder(
                         doc.file_size = file_info["size"]
                         doc.status = "pending"
                         doc.updated_at = datetime.utcnow()
-                        # IMPORTANT: Update department and access_level from folder settings
-                        doc.department = folder.department
-                        doc.access_level = folder.access_level
+                        # Do NOT overwrite department/access_level on an existing doc.
+                        # A document uploaded from EAIP already carries the values the
+                        # user chose; resetting them to folder defaults silently
+                        # downgrades classification (an L3 doc became L2 this way).
                         # Ensure SharePoint fields are set
                         doc.sharepoint_item_id = file_info["id"]
                         doc.sharepoint_path = file_info["path"]
@@ -561,8 +584,8 @@ async def sync_folder(
                         logger.info("sharepoint_sync_updated_doc", 
                                    filename=file_info["name"], 
                                    doc_id=doc.doc_id,
-                                   department=folder.department,
-                                   access_level=folder.access_level)
+                                   department=doc.department,
+                                   access_level=doc.access_level)
                 else:
                     # Check if document already exists by SharePoint item ID first
                     existing_doc = db.execute(
@@ -587,9 +610,10 @@ async def sync_folder(
                         doc.file_size = file_info["size"]
                         doc.status = "pending"
                         doc.updated_at = datetime.utcnow()
-                        # IMPORTANT: Update department and access_level from folder settings
-                        doc.department = folder.department
-                        doc.access_level = folder.access_level
+                        # Do NOT overwrite department/access_level on an existing doc.
+                        # A document uploaded from EAIP already carries the values the
+                        # user chose; resetting them to folder defaults silently
+                        # downgrades classification (an L3 doc became L2 this way).
                         # Link to SharePoint
                         doc.sharepoint_item_id = file_info["id"]
                         doc.sharepoint_path = file_info["path"]
@@ -597,8 +621,8 @@ async def sync_folder(
                         logger.info("sharepoint_sync_using_existing_doc", 
                                    filename=file_info["name"], 
                                    doc_id=doc.doc_id,
-                                   department=folder.department,
-                                   access_level=folder.access_level)
+                                   department=doc.department,
+                                   access_level=doc.access_level)
                     else:
                         # Create new document (strip extension from title like upload does)
                         doc = Document(
@@ -609,7 +633,7 @@ async def sync_folder(
                             file_type=file_ext.lstrip("."),
                             file_size=file_info["size"],
                             department=folder.department,
-                            access_level=folder.access_level,
+                            access_level=_level_from_path(file_info["path"], folder.access_level),
                             status="pending",
                             uploaded_by=config.created_by,
                             tags=f"sharepoint,{folder.folder_name}",
@@ -975,7 +999,10 @@ async def upload_documents_to_sharepoint(
                     continue
                 
                 # Build folder path: /{Department}/{AccessLevel}/
-                folder_path = f"/{doc.department}/{doc.access_level}"
+                # Level folders use descriptive names: L1=Public, L2=Internal, L3=Confidential
+                _LEVEL_FOLDER = {"L1": "Public", "L2": "Internal", "L3": "Confidential"}
+                _suffix = _LEVEL_FOLDER.get(doc.access_level, doc.access_level)
+                folder_path = f"/{doc.department}/{doc.department} {_suffix} KB"
                 
                 # Get or create folder
                 if folder_path not in folder_cache:

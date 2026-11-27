@@ -55,6 +55,11 @@ class Settings(BaseSettings):
     cohere_api_key: str = Field(default="", description="Cohere API key")
     openai_api_key: str = Field(default="", description="OpenAI API key")
 
+    # --- MICROSOFT SSO LOGIN (optional; password login works without these) --
+    sso_tenant_id: str = Field(default="", description="Entra tenant ID for SSO")
+    sso_client_id: str = Field(default="", description="Entra app client ID for SSO")
+    sso_client_secret: str = Field(default="", description="Entra client secret for SSO")
+
     # GitHub Models
     github_token: str = Field(default="", description="GitHub PAT with models scope")
     github_models_base_url: str = "https://models.inference.ai.azure.com"

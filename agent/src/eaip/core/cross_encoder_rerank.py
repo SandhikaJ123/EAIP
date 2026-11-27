@@ -14,7 +14,7 @@ import asyncio
 import structlog
 from typing import Optional
 
-from .llm_client import call_haiku, LLMMessage
+from .llm_client import call_haiku, call_llm, LLMMessage
 from ..config import get_settings
 
 logger = structlog.get_logger()
@@ -43,7 +43,7 @@ async def rerank_with_llm(
         return []
     
     # Score chunks in parallel batches
-    batch_size = 3
+    batch_size = 10  # score up to 10 chunks at once (was 3, for local models)
     scored_chunks = []
     
     for i in range(0, len(chunks), batch_size):
@@ -93,8 +93,9 @@ Output ONLY a single number 0-10:"""
 
     try:
         messages = [LLMMessage(role="user", content=prompt)]
-        response, cost = await call_haiku(
-            messages=messages,
+        response, cost = await call_llm(
+            messages,
+            intent="rerank_scoring",
             max_tokens=10,
             temperature=0.0,
         )

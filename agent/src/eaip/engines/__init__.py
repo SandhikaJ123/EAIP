@@ -1027,6 +1027,18 @@ _Tip: You can also ask about a document by name, like "Tell me about the PNB-RFQ
     await emit_progress(status_queue, "Checking response cache...")
     
     semantic_cache = get_semantic_cache()
+
+    # Cache scope: a cached answer is only reused for the SAME user with the SAME
+    # permissions and the same department filter. The cache check runs BEFORE the
+    # permission-filtered search, so without this an answer built from a
+    # Confidential document could be returned to a user who may not see it.
+    _cache_user_id = str(getattr(user, "user_id", None) or getattr(user, "id", None) or "")
+    _cache_perm_depts = ",".join(sorted(str(d) for d in (getattr(user, "permitted_departments", None) or [])))
+    _cache_perm_levels = ",".join(sorted(str(l) for l in (getattr(user, "permitted_levels", None) or [])))
+    _cache_scope = (
+        f"{context_department or ''}|user:{_cache_user_id}"
+        f"|depts:{_cache_perm_depts}|levels:{_cache_perm_levels}"
+    )
     cache_hit = None
     
     # Get embedding from understanding if available, otherwise generate it
@@ -1053,7 +1065,7 @@ _Tip: You can also ask about a document by name, like "Tell me about the PNB-RFQ
         cache_hit = await semantic_cache.get(
             query=query,
             query_embedding=query_embedding,
-            department=context_department or "",
+            department=_cache_scope,  # user + permissions + dept filter (was: dropdown dept only)
             doc_ids=context_doc_ids,
         )
         
@@ -1431,7 +1443,7 @@ _Tip: You can also ask about a document by name, like "Tell me about the PNB-RFQ
 
     try:
         # Check for web search FIRST (RBI, SEBI, market data queries)
-        if intent == "web" or _should_search_web(query):
+        if False:  # DISABLED: hardcoded Feb-2024 banking data, intercepts document questions
             # Web Search - for banking/financial web queries
             engine_result = await web_query(
                 query=enriched_query,  # Use LLM-enriched query
@@ -1778,7 +1790,7 @@ _Tip: You can also ask about a document by name, like "Tell me about the PNB-RFQ
                     query=query,
                     query_embedding=query_embedding,
                     response=result,
-                    department=context_department or "",
+                    department=_cache_scope,  # user + permissions + dept filter (was: dropdown dept only)
                     doc_ids=context_doc_ids,
                     latency_ms=latency_ms,
                     cost_usd=result.get("cost_usd", 0.0),
@@ -2275,7 +2287,7 @@ async def _generate_followups_llm(query: str, answer: str, sources: list = None)
     Use Haiku to generate response-specific follow-up suggestions.
     Replaces keyword heuristics — chips are based on THIS answer, not document type.
     """
-    from ..core.llm_client import call_haiku, LLMMessage
+    from ..core.llm_client import call_haiku, call_llm, LLMMessage
 
     doc_context = ""
     if sources:
@@ -2301,7 +2313,7 @@ Rules:
 
     try:
         messages = [LLMMessage(role="user", content=prompt)]
-        response_text, _ = await call_haiku(messages, max_tokens=150, temperature=0.4)
+        response_text, _ = await call_llm(messages, intent="followup_suggestions", max_tokens=150, temperature=0.4)
 
         import json, re
         match = re.search(r'\[.*?\]', response_text, re.DOTALL)
