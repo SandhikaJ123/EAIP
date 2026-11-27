@@ -26,6 +26,8 @@ const EAIP_PROXY_PATHS = [
   "/api/v1/settings",
   "/api/v1/chat",
   "/api/v1/db-sources",
+  "/api/v1/m365",
+  "/api/v1/demi",
   "/health",
 ];
 
