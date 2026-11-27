@@ -7,6 +7,7 @@ const Login = lazy(() => import("@/pages/Login").then((m) => ({ default: m.Login
 const Chat = lazy(() => import("@/pages/Chat").then((m) => ({ default: m.Chat })));
 const Documents = lazy(() => import("@/pages/Documents").then((m) => ({ default: m.Documents })));
 const Admin = lazy(() => import("@/pages/Admin").then((m) => ({ default: m.Admin })));
+const Demi = lazy(() => import("@/pages/Demi").then((m) => ({ default: m.Demi })));
 
 // Legacy pages (kept for backward compatibility — not used in EAIP)
 const Home = lazy(() => import("@/pages/Home").then((m) => ({ default: m.Home })));
@@ -121,6 +122,14 @@ export const router = createBrowserRouter([
     element: (
       <ProtectedRoute>
         {wrap(Documents)}
+      </ProtectedRoute>
+    )
+  },
+  {
+    path: "/demi",
+    element: (
+      <ProtectedRoute>
+        {wrap(Demi)}
       </ProtectedRoute>
     )
   },

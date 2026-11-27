@@ -1369,3 +1369,80 @@ export const eaipDBSourcesApi = {
     );
   },
 };
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Microsoft 365 connection + Demi agent
+// ═══════════════════════════════════════════════════════════════════════════
+
+export interface M365Status {
+  connected: boolean;
+  email?: string | null;
+  display_name?: string | null;
+  scopes?: string[];
+  connected_at?: string | null;
+}
+
+export interface DemiPerson {
+  id: string;
+  name: string | null;
+  email: string | null;
+  job_title?: string | null;
+  department?: string | null;
+}
+
+export type DemiAction =
+  | { type: 'teams_chat'; recipient: DemiPerson; message: string }
+  | {
+      type: 'teams_channel';
+      team: { id: string; name: string | null };
+      channel: { id: string; name: string | null };
+      message: string;
+    };
+
+export type DemiDisplayEntry =
+  | { role: 'user' | 'assistant'; text: string; at?: string }
+  | {
+      role: 'action';
+      status: 'pending' | 'sent' | 'cancelled' | 'failed';
+      action: DemiAction;
+      detail?: string;
+      at?: string;
+    };
+
+export interface DemiSessionView {
+  id: string;
+  title: string | null;
+  display: DemiDisplayEntry[];
+  pending_action: DemiAction | null;
+  updated_at: string | null;
+}
+
+export interface DemiSessionSummary {
+  id: string;
+  title: string;
+  updated_at: string | null;
+}
+
+export const m365Api = {
+  status: () => eaipRequest<M365Status>('/api/v1/m365/status'),
+  connect: () => eaipRequest<{ auth_url: string }>('/api/v1/m365/connect'),
+  disconnect: () => eaipRequest<{ disconnected: boolean }>('/api/v1/m365/disconnect', { method: 'DELETE' }),
+};
+
+export const demiApi = {
+  listSessions: () => eaipRequest<DemiSessionSummary[]>('/api/v1/demi/sessions'),
+  createSession: () => eaipRequest<DemiSessionView>('/api/v1/demi/sessions', { method: 'POST' }),
+  getSession: (id: string) => eaipRequest<DemiSessionView>(`/api/v1/demi/sessions/${id}`),
+  deleteSession: (id: string) =>
+    eaipRequest<{ deleted: boolean }>(`/api/v1/demi/sessions/${id}`, { method: 'DELETE' }),
+  sendMessage: (id: string, text: string) =>
+    eaipRequest<DemiSessionView>(`/api/v1/demi/sessions/${id}/messages`, {
+      method: 'POST',
+      body: JSON.stringify({ text }),
+    }),
+  confirm: (id: string, approve: boolean) =>
+    eaipRequest<DemiSessionView>(`/api/v1/demi/sessions/${id}/confirm`, {
+      method: 'POST',
+      body: JSON.stringify({ approve }),
+    }),
+};

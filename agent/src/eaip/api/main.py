@@ -265,6 +265,7 @@ async def request_logging_middleware(request: Request, call_next) -> Response:
 
 # Import and register routers
 from .routes import auth, auth_microsoft, conversations, query, documents, admin, health, sharepoint, db_sources
+from .routes import m365, demi
 from .routes import settings as settings_routes
 
 router = app.router
@@ -279,6 +280,8 @@ app.include_router(admin.router, prefix="/api/v1/admin", tags=["Admin"])
 app.include_router(sharepoint.router, prefix="/api/v1", tags=["SharePoint"])
 app.include_router(settings_routes.router, prefix="/api/v1/settings", tags=["Settings"])
 app.include_router(db_sources.router, prefix="/api/v1/db-sources", tags=["Database Sources"])
+app.include_router(m365.router, prefix="/api/v1", tags=["Microsoft 365"])
+app.include_router(demi.router, prefix="/api/v1", tags=["Demi Agent"])
 
 
 @app.get("/")

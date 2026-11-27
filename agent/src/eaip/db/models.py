@@ -693,3 +693,56 @@ class ChunkQualityScore(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
     )
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MICROSOFT 365 + DEMI AGENT
+# ═══════════════════════════════════════════════════════════════════════════════
+
+
+class M365Connection(Base):
+    """
+    A user's delegated Microsoft 365 (Graph) connection.
+
+    Tokens are Fernet-encrypted (see services/m365/token_store.py) and act
+    as the user - Demi can only do what this user could do in Teams/Outlook.
+    """
+
+    __tablename__ = "m365_connections"
+
+    user_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), primary_key=True)
+    ms_user_id: Mapped[Optional[str]] = mapped_column(String(64))
+    ms_email: Mapped[Optional[str]] = mapped_column(String(255))
+    ms_display_name: Mapped[Optional[str]] = mapped_column(String(255))
+    scopes: Mapped[Optional[str]] = mapped_column(Text)
+    access_token_enc: Mapped[Optional[str]] = mapped_column(Text)
+    refresh_token_enc: Mapped[Optional[str]] = mapped_column(Text)
+    token_expires_at: Mapped[Optional[datetime]] = mapped_column(DateTime)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
+    )
+
+
+class DemiSession(Base):
+    """
+    One Demi agent conversation.
+
+    `messages` is the exact Claude Messages API history (content blocks kept
+    as returned, append-only). `display` is the simplified transcript shown
+    in the UI. `pending_action` holds a send that is waiting for the user to
+    click Send/Cancel.
+    """
+
+    __tablename__ = "demi_sessions"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
+    user_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), nullable=False, index=True)
+    title: Mapped[Optional[str]] = mapped_column(String(255))
+    messages: Mapped[list] = mapped_column(JSON, default=list)
+    display: Mapped[list] = mapped_column(JSON, default=list)
+    pending_action: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
+    )

@@ -55,6 +55,15 @@ class Settings(BaseSettings):
     cohere_api_key: str = Field(default="", description="Cohere API key")
     openai_api_key: str = Field(default="", description="OpenAI API key")
 
+    # --- MICROSOFT 365 (Teams/Outlook via Graph) + DEMI AGENT -----------------
+    # Uses the same Entra app as SSO (sso_tenant_id / sso_client_id / secret).
+    # Fernet key for encrypting per-user Microsoft 365 tokens at rest. If empty,
+    # a key is derived from jwt_secret_key - set an explicit one in production.
+    m365_token_encryption_key: str = Field(default="", description="Fernet key for M365 token encryption")
+    demi_model: str = Field(default="claude-opus-5-5", description="Claude model used by the Demi agent")
+    demi_effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
+    demi_max_steps: int = 8  # max model calls per user turn
+
     # GitHub Models
     github_token: str = Field(default="", description="GitHub PAT with models scope")
     github_models_base_url: str = "https://models.inference.ai.azure.com"

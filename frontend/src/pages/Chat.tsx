@@ -44,6 +44,7 @@ import {
   AlertCircle,
   Download,
   Edit3,
+  Sparkles,
 } from 'lucide-react';
 import clsx from 'clsx';
 
@@ -632,6 +633,13 @@ export function Chat() {
           >
             <FolderOpen className="w-5 h-5" />
             <span>Documents</span>
+          </button>
+          <button
+            onClick={() => navigate('/demi')}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted-foreground hover:bg-muted transition-colors"
+          >
+            <Sparkles className="w-5 h-5" />
+            <span>Demi</span>
           </button>
           {(user?.is_super_admin || user?.is_dept_admin) && (
             <button
